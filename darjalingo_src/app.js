@@ -556,7 +556,7 @@ React.createElement("main",{"className":"max-w-xl mx-auto px-4 pb-10"},React.cre
 function Grammar(){
 return(
 React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Grammaire de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Repères essentiels en arabe algérien translittéré.")),React.createElement("div",{"className":"grid gap-4"},(GRAMMAR.map(g=>(
-React.createElement("section",{"key":(g.t),"className":"rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"text-lg font-extrabold mb-2"},(g.t)),React.createElement("p",{"className":"text-sm text-stone-600 mb-3"},(g.d)),React.createElement("div",{"className":"grid gap-2"},(g.e.map(([darija,arabic,french])=>(.
+React.createElement("section",{"key":(g.t),"className":"rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"text-lg font-extrabold mb-2"},(g.t)),React.createElement("p",{"className":"text-sm text-stone-600 mb-3"},(g.d)),React.createElement("div",{"className":"grid gap-2"},(g.e.map(([darija,arabic,french])=>(
 React.createElement("div",{"key":(darija),"className":"rounded-xl bg-stone-50 p-3"},React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-lg font-bold text-stone-600 mt-1"},(arabic)),React.createElement("div",{"className":"text-sm text-stone-500"},(french)))
 )))))
 )))),React.createElement("p",{"className":"mt-5 text-xs text-stone-400"},"Repères simplifiés. Les formes varient selon les régions ; les entrées marquées « à valider » dans les leçons restent à confirmer par un locuteur algérien."))
