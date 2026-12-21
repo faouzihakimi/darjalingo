@@ -1,5 +1,5 @@
 window.startDarija=function(data){
-const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET}=data;
+const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET,GRAMMAR_AUDIO={},CONJ_AUDIO={}}=data;
 function createElement(type,props,...children){
 if(props&&typeof type==="string"){
 props=Object.assign({},props);
@@ -190,6 +190,19 @@ const playback=el.play();
 if(playback&&playback.catch)playback.catch(fallback);
 return true;
 }catch(e){return fallback();}
+}
+function playClip(key,src,fallbackText){
+if(!src)return speak(fallbackText);
+try{
+const el=audioCache[key]||(audioCache[key]=new Audio(audioUrl(src)));
+el.currentTime=0;
+const playback=el.play();
+if(playback&&playback.catch)playback.catch(()=>{speak(fallbackText);});
+return true;
+}catch(e){return speak(fallbackText);}
+}
+function audioButton(id,src,fallbackText){
+return React.createElement("button",{type:"button","data-audio-id":id,onClick:(()=>playClip(id,src,fallbackText)),title:"Écouter","aria-label":"Écouter",className:"shrink-0 rounded-full bg-[#84d813] text-white grid place-items-center w-8 h-8 text-sm shadow-[0_4px_0_#58a700] active:translate-y-0.5 active:shadow-none"},"🔊");
 }
 function speak(text){
 try{
@@ -563,9 +576,9 @@ React.createElement("main",{"className":"max-w-xl mx-auto px-4 pb-10"},React.cre
 }
 function Grammar(){
 return(
-React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Grammaire de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Repères essentiels en arabe algérien translittéré.")),React.createElement("div",{"className":"grid gap-4"},(GRAMMAR.map(g=>(
-React.createElement("section",{"key":(g.t),"className":"rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"text-lg font-extrabold mb-2"},(g.t)),React.createElement("p",{"className":"text-sm text-stone-600 mb-3"},(g.d)),React.createElement("div",{"className":"grid gap-2"},(g.e.map(([darija,arabic,french])=>(
-React.createElement("div",{"key":(darija),"className":"rounded-xl bg-stone-50 p-3"},React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-lg font-bold text-stone-600 mt-1"},(arabic)),React.createElement("div",{"className":"text-sm text-stone-500"},(french)))
+React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Grammaire de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Repères essentiels en arabe algérien translittéré.")),React.createElement("div",{"className":"grid gap-4"},(GRAMMAR.map((g,gi)=>(
+React.createElement("section",{"key":(g.t),"className":"rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"text-lg font-extrabold mb-2"},(g.t)),React.createElement("p",{"className":"text-sm text-stone-600 mb-3"},(g.d)),React.createElement("div",{"className":"grid gap-2"},(g.e.map(([darija,arabic,french],ei)=>(
+React.createElement("div",{"key":(darija),"className":"rounded-xl bg-stone-50 p-3 flex items-center gap-3 justify-between"},React.createElement("div",null,React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-lg font-bold text-stone-600 mt-1"},(arabic)),React.createElement("div",{"className":"text-sm text-stone-500"},(french))),audioButton("gram-"+gi+"-"+ei,GRAMMAR_AUDIO["gram-"+gi+"-"+ei],arabic))
 )))))
 )))),React.createElement("p",{"className":"mt-5 text-xs text-stone-400"},"Repères simplifiés. Les formes varient selon les régions ; les entrées marquées « à valider » dans les leçons restent à confirmer par un locuteur algérien."))
 );
@@ -579,8 +592,8 @@ const forms=tense==="future"&&!verb.future?baseForms.map(x=>["ra7 "+x[0],"رَا
 return(
 React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Conjugaison de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Passé, présent et futur : cinq verbes d’action, être et avoir.")),React.createElement("section",{"className":"mb-5 rounded-2xl bg-stone-50 p-4"},React.createElement("p",{"className":"text-sm text-stone-600"},"Présent et futur partagent l’inaccompli pour les verbes d’action. Dans cet onglet, le futur est écrit en entier avec ra7 devant le verbe : ra7 nkoul, ra7 tkoul. Ghadi peut remplacer ra7 dans l’Ouest, et ghedwa précise « demain »."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Faire utilise dir à l’inaccompli et dar à l’accompli. Tdir peut aussi être prononcé ddir selon les régions."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Imparfait : kane conjugué + verbe à l’inaccompli. Être utilise kane au passé et koun au futur. Avoir place kane au passé, ou koun conjugué au futur, devant 3and conjugué."),React.createElement("p",{"className":"mt-3 text-xs text-stone-400"},"Formes simplifiées en translittération. Variantes régionales possibles ; validation par un locuteur algérien recommandée.")),React.createElement("label",{"className":"block mb-4 text-sm font-extrabold","htmlFor":"verb-select"},"Verbe"),React.createElement("select",{"id":"verb-select","value":(verbIndex),"onChange":(e=>setVerbIndex(Number(e.target.value))),"className":"w-full mb-4 rounded-2xl border-2 border-stone-300 bg-white p-3 outline-none focus:border-[#1cb0f6]"},(VERBS.map((v,i)=>React.createElement("option",{"key":(v.inf),"value":(i)},(v.label)," · ",(v.inf))))),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5","role":"group","aria-label":"Temps"},(TENSES.map(([id,label])=>(
 React.createElement("button",{"key":(id),"type":"button","onClick":(()=>setTense(id)),"aria-pressed":(tense===id),"className":("rounded-xl border-2 p-3 font-extrabold "+(tense===id?"bg-[#ddf4ff] border-[#1cb0f6] text-[#1499d6]":"border-stone-200 text-stone-500"))},(label))
-)))),React.createElement("section",{"className":"rounded-2xl border-2 border-stone-200 overflow-hidden"},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("span",{"dir":"rtl","lang":"ar","className":"text-2xl font-extrabold ml-2"},(verb.ar)),React.createElement("span",{"className":"font-extrabold"},(verb.inf)),React.createElement("span",{"className":"text-sm text-stone-500"}," · ",(verb.label))),React.createElement("div",null,(PRONOUNS.map((pronoun,i)=>(
-React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("div",{"className":"text-end"},React.createElement("div",{"className":"text-lg font-extrabold"},(forms[i]&&forms[i][0])),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-base font-bold text-stone-500 mt-0.5"},(forms[i]&&forms[i][1]))))
+)))),React.createElement("section",{"className":"rounded-2xl border-2 border-stone-200 overflow-hidden"},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("span",{"dir":"rtl","lang":"ar","className":"text-2xl font-extrabold ml-2"},(verb.ar)),React.createElement("span",{"className":"font-extrabold"},(verb.inf)),React.createElement("span",{"className":"text-sm text-stone-500"}," · ",(verb.label)),audioButton("conj-"+verb.inf+"-inf",CONJ_AUDIO["conj-"+verb.inf+"-inf"],verb.ar)),React.createElement("div",null,(PRONOUNS.map((pronoun,i)=>(
+React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("div",{"className":"flex items-center gap-3"},React.createElement("div",{"className":"text-end"},React.createElement("div",{"className":"text-lg font-extrabold"},(forms[i]&&forms[i][0])),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-base font-bold text-stone-500 mt-0.5"},(forms[i]&&forms[i][1]))),audioButton("conj-"+verb.inf+"-"+tense+"-"+i,CONJ_AUDIO["conj-"+verb.inf+"-"+tense+"-"+i],forms[i]&&forms[i][1])))
 ))))))
 );
 }

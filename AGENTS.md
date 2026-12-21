@@ -4,7 +4,7 @@
 
 **darjalingo** est une application Web statique d'apprentissage de l'arabe algérien (darija) pour francophones. Elle fonctionne entièrement côté client, sans backend, sans CDN et sans build requis au déploiement.
 
-- **Contenu** : 666 fiches de vocabulaire, 116 phrases, 28 lettres, 111 leçons, 694 audios
+- **Contenu** : 666 fiches de vocabulaire, 116 phrases, 28 lettres, 111 leçons, 883 audios
 - **Onglets** : Leçons, Révisions, Alphabet, Grammaire, Conjugaison
 - **Déploiement** : dépôt du dossier `darjalingo_src/` complet sur Netlify Drop (chemins relatifs)
 
@@ -39,7 +39,9 @@ darjalingo/
 │   │   └── hooks.umd.js
 │   ├── audio/
 │   │   ├── vocab/           # 666 mp3
-│   │   └── alphabet/        # 28 opus
+│   │   ├── alphabet/        # 28 opus
+│   │   ├── grammar/         # 14 mp3 (exemples de l'onglet Grammaire, TTS Mistral)
+│   │   └── conjugation/     # 175 mp3 (infinitifs + formes, TTS Mistral)
 │   └── assets/              # Icônes PWA, splash screens, logo
 ├── controles/               # Rapports de contrôle qualité (hors déploiement)
 │   ├── RAPPORT-TTS.json     # Contrôle texte/audio (314 OK, 380 à écouter)
@@ -68,10 +70,13 @@ darjalingo/
 ### `audio.json`
 ```json
 {
-  "vocab":    { "<id>": { "file": "audio/vocab/<id>.mp3", "sha256": "...", "bytes": 0 } },
-  "alphabet": [ { "file": "audio/alphabet/letter-XX.opus", "sha256": "...", "bytes": 0 } ]
+  "vocab":       { "<id>": { "file": "audio/vocab/<id>.mp3", "sha256": "...", "bytes": 0 } },
+  "alphabet":    [ { "file": "audio/alphabet/letter-XX.opus", "sha256": "...", "bytes": 0 } ],
+  "grammar":     { "gram-<g>-<e>": { "file": "audio/grammar/gram-<g>-<e>.mp3", "sha256": "...", "bytes": 0 } },
+  "conjugation": { "conj-<inf>-<temps>-<i>": { "file": "audio/conjugation/conj-<inf>-<temps>-<i>.mp3", "sha256": "...", "bytes": 0 } }
 }
 ```
+Les audios `grammar`/`conjugation` sont générés par Mistral Voxtral TTS depuis le texte **arabe** de `app.js` (voir `controles/generate-tts-audio.mjs`) et joués via les boutons 🔊 des onglets Grammaire et Conjugaison (`GRAMMAR_AUDIO` / `CONJ_AUDIO` passés à `startDarija` par `bootstrap.js`).
 
 ### `localStorage` — clé `darija-v3`
 Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons terminées, leçons débloquées, statistiques de pratique quotidienne. Version de contenu dans `contentV` (actuellement `2`).
@@ -92,6 +97,13 @@ Un serveur HTTP est requis (le double-clic sur `index.html` ne fonctionne pas à
 ```bash
 python3 -m http.server 8080 --directory darjalingo_src
 # puis ouvrir http://localhost:8080
+```
+
+### Contrôles qualité (Node + jsdom, DOM simulé — pas un navigateur réel)
+```bash
+node controles/controle-app.mjs        # 49 contrôles : syntaxe, JSON, sha256 des 883 audios, rendu des onglets
+node controles/generate-tts-audio.mjs  # régénère les audios grammaire/conjugaison (clé API dans .env, jamais commitée)
+# options : --force (tout régénérer), TTS_VOICE=<voice_id> (défaut voice_479)
 ```
 
 ### Déployer
