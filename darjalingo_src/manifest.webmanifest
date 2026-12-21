@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "darjalingo - Arabe algérien",
+  "short_name": "darjalingo",
+  "description": "Apprendre l'arabe algérien avec des leçons, des flashcards, des révisions et des audios.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#58cc02",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

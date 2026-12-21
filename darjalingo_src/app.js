@@ -1,0 +1,622 @@
+window.startDarija=function(data){
+const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET}=data;
+function createElement(type,props,...children){
+if(props&&typeof type==="string"){
+props=Object.assign({},props);
+if(props.className!==undefined){props.class=props.className;delete props.className;}
+if(props.onChange!==undefined){props.onInput=props.onChange;delete props.onChange;}
+}
+return preact.createElement(type,props,...children);
+}
+const React={createElement,Fragment:preact.Fragment};
+const{useMemo,useState,useEffect}=preactHooks;
+
+const CHUNK=6;
+const CONTENT_VERSION=2;
+const ICONS=["👋","💬","🏃","🔢","☕","👨‍👩‍👧‍👦","❓","🏠","🩺","🧭","🎨","B1"];
+const IV=[0,1,2,4,7,15,30,60];
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;};
+const totalLessons=Math.ceil(VOCAB.length/CHUNK);
+function lessonsForUnit(unit){
+return [...new Set(VOCAB.filter(v=>v.th===unit).map(v=>Math.floor(v.ls/CHUNK)))].sort((a,b)=>a-b);
+}
+let memoryS=null;
+let storageFailed=false;
+function migrateProgress(raw){
+const source=raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{};
+if(source.contentV===CONTENT_VERSION)return source;
+return{
+...source,
+contentV:CONTENT_VERSION,
+done:{},
+skipped:{},
+unlocked:0,
+legacyProgress:source.legacyProgress||{done:source.done||{},skipped:source.skipped||{},unlocked:source.unlocked||0},
+};
+}
+function loadS(){
+if(!storageFailed){
+try{
+const raw=localStorage.getItem("darija-v3");
+if(raw){
+const parsed=JSON.parse(raw);
+if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))return migrateProgress(parsed);
+}
+}catch(e){storageFailed=true;}
+}
+return migrateProgress(memoryS?JSON.parse(JSON.stringify(memoryS)):{});
+}
+function saveS(s){
+s.contentV=CONTENT_VERSION;
+memoryS=JSON.parse(JSON.stringify(s));
+try{localStorage.setItem("darija-v3",JSON.stringify(s));}catch(e){storageFailed=true;}
+}
+function cardState(s,id){
+if(!s.cards)s.cards={};
+if(!s.cards[id])s.cards[id]={box:0,due:today(),n:0,ok:0};
+return s.cards[id];
+}
+function grade(s,id,good){
+if(!s.cards)s.cards={};
+const c=s.cards[id]={...(s.cards[id]||{box:0,due:today(),n:0,ok:0})};
+c.n+=1;
+c.p=Math.max(0,(c.p||0)+(good?-1:2));
+c.box=good?Math.min(c.box+1,IV.length-1):0;
+c.due=today()+IV[c.box];
+if(good)c.ok+=1;
+}
+function gradeFlash(s,id,rating){
+if(!s.cards)s.cards={};
+const c=s.cards[id]={...(s.cards[id]||{box:0,due:today(),n:0,ok:0})};
+c.n+=1;
+c.p=rating===3?0:Math.max(0,(c.p||0)+(rating===0?2:rating===1?1:-1));
+if(rating===0)c.box=0;
+else if(rating===1)c.box=Math.max(0,c.box-1);
+else c.box=Math.min(c.box+(rating===3?2:1),IV.length-1);
+c.due=today()+IV[c.box];
+if(rating>0)c.ok+=1;
+}
+const dueCards=(s)=>{
+const day=today();
+return VOCAB.filter(v=>s.cards&&s.cards[v.i]&&s.cards[v.i].due<=day&&s.cards[v.i].n>0).sort((a,b)=>{
+const x=s.cards[a.i],y=s.cards[b.i];
+return(y.p||0)-(x.p||0)||x.due-y.due||x.box-y.box;
+});
+};
+const label=(v)=>v.fr||"";
+const practiceDayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function shiftPracticeDay(key,delta){
+const [y,m,d]=key.split("-").map(Number);
+const date=new Date(y,m-1,d,12);
+date.setDate(date.getDate()+delta);
+return practiceDayKey(date);
+}
+function recordPractice(s,mode){
+if(mode!=="lesson"&&mode!=="review")return;
+const key=practiceDayKey();
+const count=(s.practice&&s.practice[key])||0;
+s.practice={...(s.practice||{}),[key]:count+1};
+}
+function practiceStats(p){
+p=p||{};
+const total=Object.keys(p).filter(k=>p[k]>0).length;
+let cursor=practiceDayKey();
+if(!p[cursor]){
+cursor=shiftPracticeDay(cursor,-1);
+if(!p[cursor])return{total,streak:0};
+}
+let streak=0;
+while(p[cursor]){streak+=1;cursor=shiftPracticeDay(cursor,-1);}
+return{total,streak};
+}
+function pathInfo(s){
+const done=s.done||{};
+const skipped=s.skipped||{};
+const completed=new Set(Object.keys(done).map(Number));
+UNIT_ORDER.forEach(unit=>{
+if(!skipped[unit])return;
+lessonsForUnit(unit).forEach(k=>completed.add(k));
+});
+const maxCompleted=completed.size?Math.max(...completed):-1;
+const unlockedThrough=Math.max(0,maxCompleted+1,s.unlocked||0);
+const nextLesson=Math.min(maxCompleted+1,unlockedThrough,totalLessons-1);
+return{completed,unlockedThrough,nextLesson,lessonsDone:completed.size};
+}
+function chapterTestPassed(mode,questionCount,goodCount){
+return mode==="chapter"&&questionCount===10&&goodCount>=9;
+}
+function shuffle(a){
+const r=[...a];
+for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}
+return r;
+}
+const B91="!#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|}~";
+const B91_MAP=Object.fromEntries([...B91].map((c,i)=>[c,i]));
+function decodeBase91(text){
+let v=-1,b=0,n=0,out="";
+for(let i=0;i<text.length;i+=1){
+const c=B91_MAP[text[i]];
+if(v<0)v=c;
+else{
+v+=c*91;b|=v<<n;n+=(v&8191)>88?13:14;
+while(n>7){out+=String.fromCharCode(b&255);b>>>=8;n-=8;}
+v=-1;
+}
+}
+if(v>=0)out+=String.fromCharCode((b|v<<n)&255);
+return out;
+}
+function audioUrl(src){
+const marker=";base91,";
+const at=src.indexOf(marker);
+if(at<0)return src;
+const binary=decodeBase91(src.slice(at+marker.length));
+return src.slice(0,at)+";base64,"+btoa(binary);
+}
+const audioCache={};
+function playCard(v,onError){
+const src=v&&AUDIO[v.i];
+const fallbackText=v&&(v.tts||v.ar);
+if(src){
+try{
+const el=audioCache[v.i]||(audioCache[v.i]=new Audio(audioUrl(src)));
+el.currentTime=0;
+const playback=el.play();
+if(playback&&playback.catch)playback.catch(()=>{
+if(!speak(fallbackText)&&onError)onError();
+});
+return true;
+}catch(e){}
+}
+const ok=speak(fallbackText);
+if(!ok&&onError)onError();
+return ok;
+}
+function playAlphabet(i,onError){
+const letter=ALPHABET[i];
+if(!letter)return false;
+const fallback=()=>{
+const ok=speak(letter.say);
+if(!ok&&onError)onError();
+return ok;
+};
+const src=ALPHABET_AUDIO[i];
+if(!src)return fallback();
+try{
+const key="alphabet"+i;
+const el=audioCache[key]||(audioCache[key]=new Audio(audioUrl(src)));
+el.currentTime=0;
+const playback=el.play();
+if(playback&&playback.catch)playback.catch(fallback);
+return true;
+}catch(e){return fallback();}
+}
+function speak(text){
+try{
+if(!text||!window.speechSynthesis)return false;
+window.speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(text);
+const voices=window.speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith("ar"));
+const voice=voices.find(v=>v.lang.toLowerCase().replace("_","-")==="ar-dz")||voices[0];
+u.lang=voice?voice.lang:"ar-DZ";
+u.rate=0.85;
+if(voice)u.voice=voice;
+window.speechSynthesis.speak(u);
+return true;
+}catch(e){return false;}
+}
+const cleanTok=(t)=>t.replace(/[.,!?؟…"'()]/g,"");
+const textKey=(s)=>(s||"").trim().toLowerCase();
+function vocabDistractors(c){
+const pool=VOCAB.filter(o=>o.i!==c.i&&label(o)&&textKey(label(o))!==textKey(label(c))&&textKey(o.la)!==textKey(c.la)&&textKey(o.ar)!==textKey(c.ar));
+const ranked=pool.map(o=>({
+o,
+score:(o.th===c.th?0:10000)+Math.abs((o.ls||0)-(c.ls||0)),
+})).sort((a,b)=>a.score-b.score);
+return shuffle(ranked.slice(0,12).map(x=>x.o)).slice(0,3);
+}
+const FR_STOP=new Set("le la les un une des du de et ou a au aux ce cet cette ces mon ma mes ton ta tes son sa ses notre vos leur leurs je tu il elle on nous vous ils elles me te se y en est sont etre fait faire plus tres bien avec sans pour par sur sous dans chez qui que quoi quand comment pourquoi pas ne si oui".split(" "));
+function frWords(s){
+const normalized=(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+return new Set((normalized.match(/[a-z]+/g)||[]).filter(w=>w.length>2&&!FR_STOP.has(w)));
+}
+function sentenceDistractors(s,n=3){
+const target=frWords(s.f);
+const ranked=SENTENCES.filter(o=>o!==s&&textKey(o.f)!==textKey(s.f)).map(o=>{
+const overlap=[...frWords(o.f)].filter(w=>target.has(w)).length;
+const distance=Math.abs((o.l||0)-(s.l||0));
+return{o,score:distance*2-overlap*6+(o.l===s.l?0:1)};
+}).sort((a,b)=>a.score-b.score);
+return shuffle(ranked.slice(0,Math.max(12,n*3)).map(x=>x.o)).slice(0,n);
+}
+function exFor(c,objectiveOnly=false){
+const kinds=["fr2dar","dar2fr"];
+if(c.ar&&!c.i.startsWith("b1-"))kinds.push("listen");
+if(!objectiveOnly)kinds.push("flash");
+const kind=kinds[Math.floor(Math.random()*kinds.length)];
+if(kind==="flash")return{c,kind,q:label(c)};
+const others=vocabDistractors(c);
+if(others.length<3)return objectiveOnly?null:{c,kind:"flash",q:label(c)};
+if(kind==="fr2dar"){
+return{c,kind,q:label(c),opts:shuffle([c,...others]).map(o=>({t:o.la||o.ar||label(o),v:o.i===c.i}))};
+}else if(kind==="dar2fr"){
+return{c,kind,q:c.la,qAr:c.ar,opts:shuffle([c,...others]).map(o=>({t:label(o),v:o.i===c.i}))};
+}
+return{c,kind:"listen",opts:shuffle([c,...others]).map(o=>({t:label(o),v:o.i===c.i}))};
+}
+function sentenceEx(lessonIdx){
+const eligible=SENTENCES.filter(s=>s.l<=lessonIdx);
+if(!eligible.length)return null;
+const s=eligible[Math.floor(Math.random()*eligible.length)];
+if(Math.random()<0.5){
+const toks=s.d.split(/\s+/).map(cleanTok).filter(Boolean);
+const targetKeys=new Set(toks.map(t=>t.toLowerCase()));
+const distractPool=shuffle(sentenceDistractors(s,6).flatMap(o=>o.d.split(/\s+/).map(cleanTok)))
+.filter((t,i,arr)=>t&&!targetKeys.has(t.toLowerCase())&&arr.findIndex(x=>x.toLowerCase()===t.toLowerCase())===i)
+.slice(0,Math.min(3,1+Math.floor(Math.random()*3)));
+return{kind:"s_dar",s,toks:shuffle([...toks,...distractPool]),target:toks};
+}
+const distract=sentenceDistractors(s);
+if(distract.length<3)return null;
+return{kind:"s_fr",s,opts:shuffle([s,...distract]).map(o=>({t:o.f,v:o===s}))};
+}
+function makeLessonExercises(lessonIdx,seenIds){
+const newCards=VOCAB.filter(v=>Math.floor(v.ls/CHUNK)===lessonIdx);
+const reviewPool=lessonIdx>0?VOCAB.filter(v=>Math.floor(v.ls/CHUNK)<lessonIdx&&(!seenIds||seenIds[v.i])):[];
+const exs=[];
+newCards.forEach(c=>{const e=exFor(c);if(e)exs.push(e);});
+const rev=shuffle(reviewPool);
+const nRev=Math.min(rev.length,Math.max(2,exs.length));
+for(let k=0;k<nRev&&k<rev.length;k++){const e=exFor(rev[k]);if(e)exs.push(e);}
+const nSent=Math.min(2,Math.max(0,Math.min(2,Math.floor((lessonIdx+2)/2))));
+for(let k=0;k<nSent;k++){const e=sentenceEx(lessonIdx);if(e)exs.push(e);}
+return shuffle(exs);
+}
+function ProgressBar({v}){
+return React.createElement("div",{"className":"h-4 rounded-full bg-stone-200 overflow-hidden"},React.createElement("div",{"className":"h-full rounded-full bg-[#58CC02] transition-all duration-500","style":({width:`${Math.round(v * 100)}%`})}));
+}
+function ShareStreak({lessonNumber,days}){
+const [copied,setCopied]=useState(false);
+const text=`darjalingo · Leçon ${lessonNumber} · Série de ${days} jour${days === 1 ? "" : "s"} 🔥 · https://darjalingo.netlify.app/`;
+async function copy(){
+let ok=false;
+try{await navigator.clipboard.writeText(text);ok=true;}catch(e){
+try{
+const el=document.createElement("textarea");
+el.value=text;document.body.appendChild(el);el.select();
+ok=document.execCommand("copy");el.remove();
+}catch(err){}
+}
+if(ok){setCopied(true);setTimeout(()=>setCopied(false),1800);}
+}
+return(
+React.createElement("div",{"className":"mb-6 rounded-2xl border-2 border-stone-200 p-3"},React.createElement("div",{"className":"text-xs font-bold uppercase text-stone-400 mb-2"},"Partage de série"),React.createElement("div",{"className":"flex gap-2"},React.createElement("input",{"aria-label":"Texte de partage","readOnly":true,"value":(text),"onFocus":(e=>e.target.select()),"className":"min-w-0 grow rounded-xl border-2 border-stone-200 px-3 py-2 text-sm font-semibold text-stone-600 outline-none"}),React.createElement("button",{"onClick":(copy),"className":"shrink-0 rounded-xl bg-[#1cb0f6] px-4 py-2 font-extrabold text-white shadow-[0_3px_0_#1499d6] active:translate-y-0.5 active:shadow-none"},(copied?"Copié":"Copier"))))
+);
+}
+function PlayBtn({v,size}){
+return(
+React.createElement("button",{"onClick":(()=>playCard(v)),"title":"Écouter","aria-label":"Écouter","className":("shrink-0 rounded-full bg-[#84d813] text-white grid place-items-center shadow-[0_4px_0_#58a700] active:translate-y-0.5 active:shadow-none "+(size||"w-12 h-12 text-xl"))},"🔊")
+);
+}
+function Lesson({lessonIdx,mode,onExit,unit}){
+const [s,setS]=useState(loadS);
+const exs=useMemo(()=>{
+if(mode==="chapter"){
+const cards=shuffle(VOCAB.filter(v=>v.th===unit));
+return shuffle(cards.map(c=>exFor(c,true)).filter(Boolean).slice(0,10));
+}
+if(mode==="review"){
+const cards=dueCards(loadS()).slice(0,15);
+return cards.map(c=>exFor(c)).filter(Boolean);
+}
+return makeLessonExercises(lessonIdx,(loadS().cards||{}));
+},[lessonIdx,mode,unit]);
+const [idx,setIdx]=useState(0);
+const [picked,setPicked]=useState(null);
+const [revealed,setRevealed]=useState(false);
+const [chosen,setChosen]=useState([]);
+const [done,setDone]=useState(false);
+const [goodCount,setGoodCount]=useState(0);
+const [lastGood,setLastGood]=useState(false);
+const ex=exs[idx];
+const chosenTokens=chosen.map(i=>ex&&ex.toks?ex.toks[i]:"");
+useEffect(()=>{
+if(ex&&ex.kind==="listen")playCard(ex.c);
+setChosen([]);
+setRevealed(false);
+},[idx]);
+if(!exs.length)return(
+React.createElement("div",{"className":"max-w-xl mx-auto p-8 text-center"},React.createElement("p",{"className":"text-lg text-stone-500 mb-6"},(mode==="review"?"Aucune fiche à réviser pour le moment. Reviens plus tard.":"Leçon indisponible.")),React.createElement("button",{"onClick":(onExit),"className":"rounded-2xl bg-[#58CC02] text-white font-extrabold uppercase tracking-wide px-8 py-3 shadow-[0_5px_0_#46a302]"},"Retour"))
+);
+function isGood(){
+if(ex.kind==="s_dar"){
+const a=chosenTokens.map(cleanTok).map(t=>t.toLowerCase());
+const b=ex.target.map(t=>t.toLowerCase());
+return a.length===b.length&&a.every((t,i)=>t===b[i]);
+}
+return false;
+}
+function answer(good){
+const ns={...s,cards:{...(s.cards||{})}};
+if(ex.c)grade(ns,ex.c.i,good);
+saveS(ns);setS(ns);
+if(good)setGoodCount(g=>g+1);
+setLastGood(good);
+setPicked(true);
+}
+function answerFlash(rating){
+const ns={...s,cards:{...(s.cards||{})}};
+gradeFlash(ns,ex.c.i,rating);
+saveS(ns);setS(ns);
+if(rating>0)setGoodCount(g=>g+1);
+setLastGood(rating>0);
+setPicked(true);
+}
+function chapterPassed(){
+return chapterTestPassed(mode,exs.length,goodCount);
+}
+function next(){
+setPicked(null);setRevealed(false);
+if(idx+1>=exs.length){
+const ns={...s};
+if(mode==="lesson"){
+ns.done={...(ns.done||{})};
+ns.done[lessonIdx]=(ns.done[lessonIdx]||0)+1;
+}
+if(chapterPassed()){
+const unitCards=VOCAB.filter(v=>v.th===unit);
+const lastLesson=Math.max(...unitCards.map(v=>Math.floor(v.ls/CHUNK)));
+ns.skipped={...(ns.skipped||{}),[unit]:true};
+ns.unlocked=Math.max(ns.unlocked||0,lastLesson+1);
+ns.cards={...(ns.cards||{})};
+unitCards.forEach(v=>{
+const c=cardState(ns,v.i);
+if(c.n===0){c.n=1;c.box=Math.max(c.box,1);c.due=today()+IV[c.box];}
+});
+}
+recordPractice(ns,mode);
+saveS(ns);setS(ns);
+setDone(true);
+}else setIdx(idx+1);
+}
+if(done){
+const acc=Math.round((goodCount/exs.length)*100);
+const passed=mode!=="chapter"||chapterPassed();
+const practice=practiceStats(s.practice);
+const shareLesson=lessonIdx+1;
+return(
+React.createElement("div",{"className":"max-w-xl mx-auto p-6 pt-16 text-center"},React.createElement("div",{"className":"text-7xl mb-4"},(passed&&acc>=70?"🎉":"💪")),React.createElement("h2",{"className":"text-3xl font-extrabold mb-2"},(mode==="chapter"?(passed?"Chapitre validé !":"Test échoué"):mode==="review"?"Révision terminée !":"Leçon terminée !")),React.createElement("p",{"className":"text-lg text-stone-500 mb-2"},(goodCount)," / ",(exs.length)," réponses justes (",(acc),"%)"),(mode==="chapter"&&React.createElement("p",{"className":"text-stone-500 mb-4"},(passed?"Chapitre sauté. Les leçons suivantes sont débloquées.":"9 bonnes réponses sur 10 sont requises."))),React.createElement("div",{"className":"grid grid-cols-2 gap-3 my-6"},React.createElement("div",{"className":"rounded-2xl bg-[#fff4e5] p-4 font-bold text-[#ff9600]"},React.createElement("div",{"className":"text-2xl"},(practice.total)," j"),React.createElement("div",{"className":"text-xs"},"de pratique")),React.createElement("div",{"className":"rounded-2xl bg-[#ddf4ff] p-4 font-bold text-[#1cb0f6]"},(acc),"% juste")),(mode==="lesson"&&React.createElement(ShareStreak,{"lessonNumber":(shareLesson),"days":(practice.streak)})),React.createElement("button",{"onClick":(onExit),"className":"w-full rounded-2xl bg-[#58CC02] text-white font-extrabold text-lg uppercase tracking-wide py-4 shadow-[0_6px_0_#46a302] active:translate-y-1 active:shadow-none"},(mode==="chapter"&&!passed?"Retour":"Continuer")))
+);
+}
+const needsCheck=ex.kind==="s_dar";
+const ready=chosen.length>0;
+return(
+React.createElement("div",{"className":("max-w-xl mx-auto px-4 "+(ex.kind==="flash"?"pb-72":"pb-44"))},React.createElement("div",{"className":"flex items-center gap-4 py-4"},React.createElement("button",{"onClick":(onExit),"aria-label":"Fermer la leçon","className":"text-2xl text-stone-400"},"✕"),React.createElement(ProgressBar,{"v":((idx+(picked!==null?1:0))/exs.length)})),(mode==="chapter"&&React.createElement("p",{"className":"pb-2 text-center text-sm font-semibold text-stone-500"},"Test du chapitre : 9 bonnes réponses sur 10 requises.")),(ex.kind==="listen"?(
+React.createElement("div",{"className":"text-center py-10"},React.createElement("p",{"className":"text-stone-500 mb-6 font-semibold"},"Écoute et choisis la traduction"),React.createElement("div",{"className":"flex justify-center mb-4"},React.createElement("div",{"className":"scale-150"},React.createElement(PlayBtn,{"v":(ex.c)}))),React.createElement("button",{"onClick":(()=>playCard(ex.c)),"className":"text-sm text-[#1cb0f6] underline font-bold"},"Rejouer"))
+):ex.kind==="s_dar"?(
+React.createElement("div",{"className":"py-8"},React.createElement("p",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},"Traduis en darija"),React.createElement("h2",{"className":"text-2xl font-extrabold mb-6"},"« ",(ex.s.f)," »"),React.createElement("div",{"className":"min-h-[3rem] rounded-2xl border-2 border-dashed border-stone-300 p-3 mb-6 flex flex-wrap gap-2 items-center"},(chosen.length===0&&React.createElement("span",{"className":"text-stone-300 font-semibold"},"Touche les mots ci-dessous…")),(chosenTokens.map((t,i)=>(
+React.createElement("button",{"key":(i),"disabled":(picked!==null),"onClick":(()=>setChosen(chosen.filter((_,j)=>j!==i))),"className":"rounded-xl bg-[#ddf4ff] border-2 border-[#84d8ff] px-3 py-2 font-bold"},(t))
+)))),(picked!==null&&(
+React.createElement("p",{"className":("p-3 rounded-xl font-bold mb-4 "+(lastGood?"bg-[#e5f4dd] text-[#58a700]":"bg-[#ffdfe0] text-[#ff4b4b]"))},(ex.s.d)," — ",(ex.s.f))
+)),React.createElement("div",{"className":"flex flex-wrap gap-2"},(ex.toks.map((t,i)=>chosen.includes(i)&&!picked?null:(
+React.createElement("button",{"key":(i),"disabled":(picked!==null),"onClick":(()=>setChosen([...chosen,i])),"className":("rounded-xl border-2 px-3 py-2 font-bold "+(picked!==null&&ex.target.includes(t)?"bg-[#e5f4dd] border-[#a5ed6a]":"bg-white border-stone-300 shadow-[0_3px_0_#e5e5e5]"))},(t))
+)))))
+):ex.kind==="s_fr"?(
+React.createElement("div",{"className":"py-8"},React.createElement("p",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},"Que veut dire cette phrase ?"),React.createElement("h2",{"className":"text-3xl font-extrabold mb-6"},(ex.s.d)),(ex.s.check&&React.createElement("p",{"className":"text-sm text-stone-400 -mt-4 mb-6"},"Phrase composée, à valider.")))
+):(
+React.createElement("div",{"className":"py-8"},React.createElement("p",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},(ex.kind==="flash"?"Flashcard : traduit en darija":"Comment dit-on en darija ?")),React.createElement("h2",{"className":"text-3xl font-extrabold mb-3"},(ex.kind==="dar2fr"&&React.createElement("span",{"dir":"rtl","className":"block text-2xl text-stone-400 mb-1"},(ex.qAr))),(ex.q)),(ex.kind==="flash"&&React.createElement("p",{"className":"text-stone-500 font-semibold"},"Pense à la réponse, puis affiche-la pour t’évaluer.")),(ex.kind==="dar2fr"&&React.createElement(PlayBtn,{"v":(ex.c),"size":"w-10 h-10"})))
+)),(ex.kind==="flash"?(
+React.createElement("div",{"className":("rounded-3xl border-2 p-6 text-center "+(revealed?"border-[#84d8ff] bg-[#f0f9ff]":"border-stone-200 bg-stone-50"))},(revealed?(
+React.createElement(preact.Fragment,null,React.createElement("div",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},"Réponse"),React.createElement("div",{"className":"text-3xl font-extrabold"},(ex.c.la||"—")),(ex.c.ar&&React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-3xl font-extrabold mt-3"},(ex.c.ar))),(ex.c.check&&React.createElement("div",{"className":"mt-2 text-sm text-stone-500"},"Forme à valider.")),React.createElement("div",{"className":"mt-5 flex justify-center"},React.createElement(PlayBtn,{"v":(ex.c),"size":"w-12 h-12 text-xl"})))
+):React.createElement("div",{"className":"py-6 text-5xl font-extrabold text-stone-300"},"?")))
+):(ex.kind==="fr2dar"||ex.kind==="dar2fr"||ex.kind==="listen"||ex.kind==="s_fr")?(
+React.createElement("div",{"className":"grid gap-3"},(ex.opts.map((o,k)=>{
+const isPick=picked!==null;
+const cls=!isPick?"bg-white border-stone-300 hover:bg-[#f7f7f7] hover:border-stone-400 shadow-[0_4px_0_#e5e5e5]"
+:o.v?"bg-[#e5f4dd] border-[#58CC02] text-[#58a700] shadow-none"
+:"bg-white border-stone-200 text-stone-400 shadow-none";
+return(
+React.createElement("button",{"key":(k),"disabled":(isPick),"onClick":(()=>answer(o.v)),"className":("flex items-center gap-3 rounded-2xl border-2 p-4 text-lg font-bold border-b-4 text-start "+cls)},React.createElement("span",{"className":"w-8 h-8 rounded-xl border-2 border-stone-200 grid place-items-center text-sm text-stone-400 shrink-0"},(k+1)),(o.t))
+);
+})))
+):null),((picked!==null||(ex.kind==="flash"&&revealed))&&ex.c&&ex.c.ex&&(
+React.createElement("div",{"className":"mt-4 p-4 rounded-2xl bg-[#fff4e5] text-sm"},React.createElement("span",{"className":"font-extrabold"},"Exemple : "),React.createElement("span",{"className":"font-semibold"},(ex.c.ex[0])),React.createElement("span",{"className":"text-stone-500"}," — ",(ex.c.ex[1])))
+)),(ex.kind==="flash"&&!revealed&&(
+React.createElement("div",{"style":({bottom:"calc(5rem + env(safe-area-inset-bottom))"}),"className":"fixed inset-x-0 z-30 p-4 bg-white border-t-2 border-stone-200"},React.createElement("div",{"className":"max-w-xl mx-auto"},React.createElement("button",{"onClick":(()=>setRevealed(true)),"className":"w-full rounded-2xl bg-[#1cb0f6] text-white font-extrabold uppercase tracking-wide py-4 text-lg shadow-[0_6px_0_#1499d6] active:translate-y-1 active:shadow-none"},"Afficher la réponse")))
+)),(ex.kind==="flash"&&revealed&&picked===null&&(
+React.createElement("div",{"style":({bottom:"calc(5rem + env(safe-area-inset-bottom))"}),"className":"fixed inset-x-0 z-30 p-4 bg-white border-t-2 border-stone-200"},React.createElement("div",{"className":"max-w-xl mx-auto"},React.createElement("p",{"className":"text-center text-sm font-bold text-stone-500 mb-2"},"Comment était ta réponse ?"),React.createElement("div",{"className":"grid grid-cols-2 sm:grid-cols-4 gap-2"},([
+{r:0,t:"À revoir",c:"bg-[#ff4b4b] shadow-[0_4px_0_#e63c3c]"},
+{r:1,t:"Difficile",c:"bg-[#ff9600] shadow-[0_4px_0_#d97f00]"},
+{r:2,t:"Bien",c:"bg-[#1cb0f6] shadow-[0_4px_0_#1499d6]"},
+{r:3,t:"Facile",c:"bg-[#58CC02] shadow-[0_4px_0_#46a302]"},
+].map(b=>(
+React.createElement("button",{"key":(b.r),"onClick":(()=>answerFlash(b.r)),"className":("rounded-xl text-white font-extrabold py-3 active:translate-y-0.5 active:shadow-none "+b.c)},(b.t))
+))))))
+)),(needsCheck&&(
+React.createElement("div",{"style":({bottom:"calc(5rem + env(safe-area-inset-bottom))"}),"className":"fixed inset-x-0 z-30 p-4 bg-white border-t-2 border-stone-200"},React.createElement("div",{"className":"max-w-xl mx-auto"},(picked===null?(
+React.createElement("button",{"disabled":(!ready),"onClick":(()=>answer(isGood())),"className":("w-full rounded-2xl font-extrabold uppercase tracking-wide py-4 text-lg "+(!ready?"bg-stone-200 text-stone-400":"bg-[#58CC02] text-white shadow-[0_6px_0_#46a302] active:translate-y-1 active:shadow-none"))},"Vérifier")
+):(
+React.createElement("button",{"onClick":(next),"className":("w-full rounded-2xl font-extrabold uppercase tracking-wide py-4 text-lg text-white active:translate-y-1 active:shadow-none "+(lastGood?"bg-[#58CC02] shadow-[0_6px_0_#46a302]":"bg-[#ff4b4b] shadow-[0_6px_0_#e63c3c]"))},"Continuer")
+))))
+)),(!needsCheck&&picked!==null&&(
+React.createElement("div",{"style":({bottom:"calc(5rem + env(safe-area-inset-bottom))"}),"className":"fixed inset-x-0 z-30 p-4 bg-white border-t-2 border-stone-200"},React.createElement("div",{"className":"max-w-xl mx-auto"},React.createElement("button",{"onClick":(next),"className":("w-full rounded-2xl font-extrabold uppercase tracking-wide py-4 text-lg text-white active:translate-y-1 active:shadow-none "+(lastGood?"bg-[#58CC02] shadow-[0_6px_0_#46a302]":"bg-[#ff4b4b] shadow-[0_6px_0_#e63c3c]"))},"Continuer")))
+)))
+);
+}
+function WordList({unit,onExit}){
+const cards=useMemo(()=>VOCAB.filter(v=>v.th===unit),[]);
+const sents=useMemo(()=>{
+const lessonIds=new Set(lessonsForUnit(unit));
+return SENTENCES.filter(s=>lessonIds.has(s.l));
+},[unit]);
+const [q,setQ]=useState("");
+const shown=cards.filter(c=>!q||(label(c)+" "+(c.la||"")+" "+(c.ar||"")).toLowerCase().includes(q.toLowerCase()));
+return(
+React.createElement("div",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("div",{"className":"flex items-center gap-3 py-4"},React.createElement("button",{"onClick":(onExit),"aria-label":"Retour","className":"text-2xl text-stone-400"},"←"),React.createElement("h2",{"className":"text-2xl font-extrabold"},(ICONS[UNIT_ORDER.indexOf(unit)]),"  ",(unit))),React.createElement("input",{"value":(q),"onChange":(e=>setQ(e.target.value)),"placeholder":"Rechercher…","className":"w-full mb-4 rounded-2xl border-2 border-stone-300 p-3 outline-none focus:border-[#1cb0f6]"}),React.createElement("div",{"className":"grid gap-2"},(shown.map(c=>(
+React.createElement("div",{"key":(c.i),"className":"flex items-center gap-3 rounded-2xl border-2 border-stone-200 p-3 bg-white"},React.createElement(PlayBtn,{"v":(c),"size":"w-10 h-10"}),React.createElement("div",{"className":"grow"},React.createElement("div",{"className":"font-extrabold"},(c.la||"—"),"  ",(c.ar&&React.createElement("span",{"dir":"rtl","className":"text-stone-500 font-bold"},(c.ar)))),React.createElement("div",{"className":"text-sm text-stone-500"},(label(c))),(c.check&&React.createElement("div",{"className":"text-xs text-stone-400 mt-1"},"Forme à valider.")),(c.ex&&React.createElement("div",{"className":"text-xs text-[#ff9600] mt-1"},(c.ex[0]),"  ",React.createElement("span",{"className":"text-stone-400"},"— ",(c.ex[1]))))))
+)))),(sents.length>0&&(
+React.createElement("div",{"className":"mt-6"},React.createElement("h3",{"className":"font-extrabold mb-2"},"Phrases d'entraînement"),React.createElement("div",{"className":"grid gap-2"},(sents.map((s,i)=>(
+React.createElement("div",{"key":(i),"className":"rounded-2xl border-2 border-stone-200 p-3 bg-[#f7f7f7]"},React.createElement("div",{"className":"font-bold"},(s.d)),React.createElement("div",{"className":"text-sm text-stone-500"},(s.f)),(s.check&&React.createElement("div",{"className":"text-xs text-stone-400 mt-1"},"Phrase composée, à valider.")))
+)))))
+)))
+);
+}
+function Alphabet({onExit}){
+const [message,setMessage]=useState("");
+function listen(text,v,i){
+let ok=false;
+if(i!==undefined)ok=playAlphabet(i,()=>setMessage("La lecture audio est indisponible sur cet appareil."));
+else if(v&&AUDIO[v.i])ok=playCard(v,()=>setMessage("La lecture audio est indisponible sur cet appareil."));
+else ok=speak(text);
+setMessage(ok?"":"La lecture audio est indisponible sur cet appareil.");
+}
+return(
+React.createElement("div",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("div",{"className":"flex items-center gap-3 py-4"},React.createElement("button",{"onClick":(onExit),"aria-label":"Retour","className":"text-2xl text-stone-400"},"←"),React.createElement("div",null,React.createElement("h1",{"className":"text-2xl font-extrabold"},"Prononciation de l’alphabet"),React.createElement("p",{"className":"text-sm text-stone-500"},"28 lettres de l’arabe"))),React.createElement("p",{"className":"mb-4 rounded-2xl bg-[#ddf4ff] p-3 text-sm text-[#1499d6]"},"Les noms sont lus par les audios Mistral intégrés. Les indications françaises sont approximatives. Arabizi : 3 = ع, 5 = خ, 7 = ح."),(message&&React.createElement("p",{"role":"status","className":"mb-4 rounded-2xl bg-[#ffdfe0] p-3 text-sm font-bold text-[#ff4b4b]"},(message))),React.createElement("div",{"className":"grid grid-cols-2 gap-3 sm:grid-cols-3"},(ALPHABET.map((l,i)=>{
+const w=l.v?VOCAB.find(x=>x.i===l.v):l;
+return(
+React.createElement("section",{"key":(l.c),"data-letter":(l.c),"className":"rounded-2xl border-2 border-stone-200 bg-white p-3 text-center"},React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-5xl font-extrabold"},(l.c)),React.createElement("h2",{"className":"mt-1 font-extrabold"},(l.n)),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-sm text-stone-500"},(l.say)),React.createElement("p",{"className":"mt-2 min-h-[3rem] text-sm text-stone-600"},(l.p)),React.createElement("button",{"onClick":(()=>listen(l.say,null,i)),"aria-label":("Écouter le nom de "+l.n),"className":"mt-2 w-full rounded-xl bg-[#1cb0f6] px-2 py-2 text-sm font-extrabold text-white"},"Nom"),React.createElement("div",{"className":"mt-3 rounded-xl bg-stone-50 p-2"},React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-xl font-bold"},(w.ar||w.ex)),React.createElement("div",{"className":"text-sm font-semibold"},(w.la)),React.createElement("div",{"className":"text-xs text-stone-500"},(label(w))),React.createElement("button",{"onClick":(()=>listen(w.ar||w.ex,w)),"aria-label":("Écouter l’exemple "+w.la),"className":"mt-2 w-full rounded-xl bg-[#58CC02] px-2 py-2 text-sm font-extrabold text-white"},"Exemple")))
+);
+}))))
+);
+}
+function Path({go,progress={}}){
+const s=progress;
+const{nextLesson,lessonsDone,unlockedThrough,completed}=pathInfo(s);
+const practice=practiceStats(s.practice);
+const cardsStrong=Object.values(s.cards||{}).filter(c=>c.box>=3).length;
+const units=UNIT_ORDER.map(t=>{
+const cards=VOCAB.filter(v=>v.th===t);
+const lessons=lessonsForUnit(t);
+const skipped=!!(s.skipped&&s.skipped[t]);
+const unitDone=skipped||(lessons.length>0&&lessons.every(k=>completed.has(k)));
+return{t,n:cards.length,lessons,skipped,unitDone};
+});
+const currentUnit=(units.find(u=>!u.unitDone)||{}).t;
+function lessonState(k){
+if(completed.has(k))return"done";
+if(k<=unlockedThrough)return"open";
+return"locked";
+}
+return(
+React.createElement("div",{"className":"max-w-xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"flex items-center justify-between py-5"},React.createElement("div",{"className":"flex items-center gap-2"},React.createElement("img",{"src":"./assets/logo.png","alt":"Logo darjalingo","width":"48","height":"48","className":"w-12 h-12 rounded-xl bg-white"}),React.createElement("div",null,React.createElement("h1",{"className":"text-2xl font-extrabold text-[#58CC02]"},"darjalingo"),React.createElement("p",{"className":"text-xs font-semibold text-stone-500"},"Arabe algérien"))),React.createElement("span",{"className":"bg-[#fff4e5] text-[#ff9600] font-extrabold rounded-xl px-3 py-1.5"},"🔥 ",(practice.streak)," j")),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-4 text-center"},React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(lessonsDone),"/",(totalLessons)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},"leçons")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(practice.total)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},"jours de pratique")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(cardsStrong)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},"acquises"))),React.createElement(ShareStreak,{"lessonNumber":(nextLesson+1),"days":(practice.streak)}),(units.map(({t,n,lessons,skipped,unitDone})=>{
+return(
+React.createElement("div",{"key":(t),"className":"mb-6"},React.createElement("div",{"className":("flex items-center gap-3 mb-3 rounded-2xl p-3 border-2 border-b-4 "+(unitDone?"bg-[#e5f4dd] border-[#a5ed6a]":"bg-[#f7f7f7] border-stone-200"))},React.createElement("div",{"className":"w-12 h-12 rounded-xl bg-white grid place-items-center text-2xl shadow-sm"},(ICONS[UNIT_ORDER.indexOf(t)]||"📘")),React.createElement("div",{"className":"grow"},React.createElement("div",{"className":"font-extrabold text-lg"},(t)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},(n)," fiches · ",(lessons.length)," leçon(s)")),React.createElement("button",{"onClick":(()=>go({type:"list",unit:t})),"className":"rounded-xl px-3 py-2 font-bold text-stone-400 hover:bg-white"},"👁"),(unitDone&&React.createElement("span",{"className":"text-2xl"},"🏆"))),React.createElement("div",{"className":"flex flex-wrap gap-3 px-1"},(lessons.map(k=>{
+const st=skipped?"done":lessonState(k);
+const isNext=k===nextLesson&&st!=="done";
+return(
+React.createElement("button",{"key":(k),"disabled":(st==="locked"),"onClick":(()=>go({type:"lesson",lesson:k,mode:"lesson"})),"title":("Leçon "+(k+1)),"className":("relative w-16 h-16 rounded-full grid place-items-center text-xl font-extrabold border-b-[6px] transition-transform "+
+(st==="done"?"bg-[#58CC02] border-[#46a302] text-white"
+:st==="open"?"bg-[#84d813] border-[#58a700] text-white"
+:"bg-stone-200 border-stone-300 text-stone-400 cursor-not-allowed")+
+(isNext?" ring-4 ring-[#84d813] ring-offset-2 animate-pulse":""))},(st==="done"?"★":st==="locked"?"🔒":(k+1)))
+);
+}))),(t===currentUnit&&(
+React.createElement("button",{"onClick":(()=>go({type:"lesson",lesson:-1,mode:"chapter",unit:t})),"className":"mt-3 w-full rounded-2xl border-2 border-[#84d8ff] bg-[#ddf4ff] p-3 text-start font-bold text-[#1499d6]"},"Passer le chapitre : test de 10 questions, 1 erreur maximum")
+)))
+);
+})),React.createElement("p",{"className":"text-center text-xs text-stone-400 mt-6"},(VOCAB.length)," fiches · ",(SENTENCES.length)," phrases d'entraînement · vocabulaire cumulatif"),React.createElement("p",{"className":"text-center text-xs text-stone-400 mt-2"},"Version B1 : formes à valider signalées. Ancien parcours archivé et réinitialisé ; progression des fiches conservée."))
+);
+}
+const TABS=[["lessons","Leçons"],["review","Révisions"],["alphabet","Alphabet"],["grammar","Grammaire"],["conjugation","Conjugaison"]];
+const GRAMMAR=[
+{t:"Négation",d:"ma se place avant le verbe et ch après.",e:[["Ma-nefhem-ch.","Je ne comprends pas."],["Ma-fhemt-ch.","Je n’ai pas compris."]]},
+{t:"État et action en cours",d:"ra- s’accorde avec la personne : rani, rak, raki, rah, rahi, rana, rakoum, rahoum.",e:[["Rani nakhdem.","Je travaille ou je suis en train de travailler."],["Khoya rah yekhdem.","Mon frère travaille."]]},
+{t:"Avoir",d:"3and- + suffixe : 3andi, 3andek, 3andou, 3andha, 3andna, 3andkoum, 3andhoum.",e:[["3andi wahed tomobil jdid.","J’ai une voiture neuve."],["3andek l-waqt?","As-tu le temps ?"]]},
+{t:"Possession",d:"Le suffixe se fixe au nom : -i, -ek, -ou, -ha, -na, -koum, -houm.",e:[["dari","ma maison"],["darek","ta maison"],["darha","sa maison"]]},
+{t:"Questions",d:"wach : quoi ; shkoon : qui ; ween : où ; wuqtaash : quand ; wa'laah : pourquoi ; keefaash : comment ; sh-Haal : combien.",e:[["Wassmek?","Comment t’appelles-tu ?"],["WEEN RAHI DAR?","Où est la maison ?"]]},
+{t:"Genre et accord",d:"Beaucoup d’adjectifs ont une forme masculine et une forme féminine.",e:[["mli7 / mli7a","bon / bonne"],["kbir / kbira","grand / grande"],["El-mekla mli7a.","La nourriture est bonne."]]},
+];
+const PRONOUNS=["je","tu (m.)","tu (f.)","il","elle","nous","vous","ils / elles"];
+const TENSES=[["past","Passé"],["present","Présent"],["future","Futur"]];
+const VERBS=[
+{label:"parler",inf:"hder",ar:"هدر",past:["hdart","hdart","hdarti","hder","hedrat","hderna","hdertu","hedru"],present:["nhder","thder","thderi","yhder","thder","nhderu","thderu","yhderu"]},
+{label:"manger",inf:"kal",ar:"كال",past:["klit","klit","kliti","kal","kalat","klina","klitu","kalu"],present:["nkoul","tkoul","tkouli","ykoul","tkoul","nkoulou","tkoulou","ykoulou"]},
+{label:"travailler",inf:"khedem",ar:"خدم",past:["khedmet","khedmet","khedmeti","khedem","khedmat","khedemna","khedemtu","khedmu"],present:["nakhdem","takhdem","takhdemi","ykhdem","takhdem","nakhdemu","takhdemu","ykhdemu"]},
+{label:"aller",inf:"ra7",ar:"روح",past:["ra7t","ra7t","ra7ti","ra7","ra7at","ra7na","ra7tu","ra7u"],present:["nro7","tro7","tro7i","yro7","tro7","nro7u","tro7u","yro7u"]},
+{label:"faire",inf:"dir",ar:"دير",past:["dert","dert","derti","dar","daret","derna","dertu","daru"],present:["ndir","tdir","tdiri","ydir","tdir","ndirou","tdirou","ydirou"]},
+{label:"être",inf:"kane",ar:"كان",past:["kount","kount","kounti","kane","kanet","kounna","kountou","kanou"],present:["rani","rak","raki","rah","rahi","rana","rakoum","rahoum"],future:["nkoun","tkoun","tkouni","ykoun","tkoun","nkounou","tkounou","ykounou"]},
+{label:"avoir",inf:"3and",ar:"عند",past:["kane 3andi","kane 3andek","kane 3andek","kane 3andou","kane 3andha","kane 3andna","kane 3andkoum","kane 3andhoum"],present:["3andi","3andek","3andek","3andou","3andha","3andna","3andkoum","3andhoum"],future:["nkoun 3andi","tkoun 3andek","tkouni 3andek","ykoun 3andou","tkoun 3andha","nkounou 3andna","tkounou 3andkoum","ykounou 3andhoum"]},
+];
+function TabIcon({tab}){
+const props={width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor"};
+if(tab==="lessons")return React.createElement("svg",Object.assign({},(props),{"aria-hidden":"true","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round"}),React.createElement("path",{"d":"M3 5.5A2.5 2.5 0 0 1 5.5 3H11v16H5.5A2.5 2.5 0 0 0 3 21.5z"}),React.createElement("path",{"d":"M21 5.5A2.5 2.5 0 0 0 18.5 3H13v16h5.5a2.5 2.5 0 0 1 2.5 2.5z"}));
+if(tab==="review")return React.createElement("svg",Object.assign({},(props),{"aria-hidden":"true","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round"}),React.createElement("path",{"d":"M20 7v5h-5"}),React.createElement("path",{"d":"M4 17v-5h5"}),React.createElement("path",{"d":"M6.1 8a7 7 0 0 1 11.8-1L20 12M4 12l2.1 5a7 7 0 0 0 11.8-1"}));
+if(tab==="alphabet")return React.createElement("svg",Object.assign({},(props),{"aria-hidden":"true","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round"}),React.createElement("path",{"d":"M5 19 12 4l7 15M8 14h8"}),React.createElement("path",{"d":"M4 22h16"}));
+if(tab==="grammar")return React.createElement("svg",Object.assign({},(props),{"aria-hidden":"true","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round"}),React.createElement("path",{"d":"M4 6h16M4 11h11M4 16h16M4 21h8"}),React.createElement("circle",{"cx":"19","cy":"11","r":"1"}));
+return React.createElement("svg",Object.assign({},(props),{"aria-hidden":"true","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round"}),React.createElement("rect",{"x":"3","y":"4","width":"18","height":"16","rx":"2"}),React.createElement("path",{"d":"M3 10h18M9 4v16"}));
+}
+function TabBar({tab,onChange}){
+return(
+React.createElement("nav",{"aria-label":"Navigation principale","style":({height:"calc(5rem + env(safe-area-inset-bottom))",paddingBottom:"env(safe-area-inset-bottom)"}),"className":"fixed bottom-0 inset-x-0 z-40 rounded-t-3xl border-t-2 border-stone-200 bg-white"},React.createElement("div",{"className":"max-w-2xl mx-auto grid h-full grid-cols-5 gap-1 px-2 pt-2"},(TABS.map(([id,label])=>(
+React.createElement("button",{"key":(id),"type":"button","onClick":(()=>onChange(id)),"aria-current":(tab===id?"page":undefined),"style":({minHeight:"3.5rem"}),"className":("flex flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-xs leading-4 font-extrabold "+(tab===id?"bg-[#ddf4ff] text-[#1499d6]":"bg-white text-stone-500"))},React.createElement(TabIcon,{"tab":(id)}),React.createElement("span",null,(label)))
+)))))
+);
+}
+function ReviewHome({progress,go}){
+const s=progress||{};
+const due=dueCards(s).length;
+const practice=practiceStats(s.practice);
+const strong=Object.values(s.cards||{}).filter(c=>c.box>=3).length;
+return(
+React.createElement("main",{"className":"max-w-xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Révisions"),React.createElement("p",{"className":"text-sm text-stone-500"},"Basé sur un système de révisions espacées : les fiches difficiles reviennent plus souvent, les fiches bien maîtrisées plus rarement.")),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5 text-center"},React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(due)),React.createElement("div",{"className":"text-xs text-stone-500"},"à revoir")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(strong)),React.createElement("div",{"className":"text-xs text-stone-500"},"acquises")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(practice.streak)),React.createElement("div",{"className":"text-xs text-stone-500"},"jours de suite"))),React.createElement("button",{"disabled":(!due),"onClick":(()=>go({type:"lesson",lesson:-1,mode:"review"})),"className":("w-full rounded-2xl border-2 border-b-4 p-4 text-lg font-extrabold "+(due?"bg-[#ddf4ff] border-[#84d8ff] text-[#1499d6]":"bg-stone-100 border-stone-200 text-stone-400"))},(due?"Commencer la révision":"Aucune fiche due aujourd’hui")),React.createElement("section",{"className":"mt-6 rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"font-extrabold mb-2"},"Comment ça marche ?"),React.createElement("p",{"className":"text-sm text-stone-600"},"Chaque réponse ajuste le prochain rappel. Les fiches difficiles reviennent plus souvent, les fiches acquises plus tard.")))
+);
+}
+function Grammar(){
+return(
+React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Grammaire de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Repères essentiels en arabe algérien translittéré.")),React.createElement("div",{"className":"grid gap-4"},(GRAMMAR.map(g=>(
+React.createElement("section",{"key":(g.t),"className":"rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"text-lg font-extrabold mb-2"},(g.t)),React.createElement("p",{"className":"text-sm text-stone-600 mb-3"},(g.d)),React.createElement("div",{"className":"grid gap-2"},(g.e.map(([darija,french])=>(
+React.createElement("div",{"key":(darija),"className":"rounded-xl bg-stone-50 p-3"},React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"className":"text-sm text-stone-500"},(french)))
+)))))
+)))),React.createElement("p",{"className":"mt-5 text-xs text-stone-400"},"Repères simplifiés. Les formes varient selon les régions ; les entrées marquées « à valider » dans les leçons restent à confirmer par un locuteur algérien."))
+);
+}
+function Conjugation(){
+const [verbIndex,setVerbIndex]=useState(0);
+const [tense,setTense]=useState("present");
+const verb=VERBS[verbIndex];
+const baseForms=verb[tense]||verb.present;
+const forms=tense==="future"?baseForms.map(x=>"ra7 "+x):baseForms;
+return(
+React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Conjugaison de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Passé, présent et futur : cinq verbes d’action, être et avoir.")),React.createElement("section",{"className":"mb-5 rounded-2xl bg-stone-50 p-4"},React.createElement("p",{"className":"text-sm text-stone-600"},"Présent et futur partagent l’inaccompli pour les verbes d’action. Dans cet onglet, le futur est écrit en entier avec ra7 devant le verbe : ra7 nkoul, ra7 tkoul. Ghadi peut remplacer ra7 dans l’Ouest, et ghedwa précise « demain »."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Faire utilise dir à l’inaccompli et dar à l’accompli. Tdir peut aussi être prononcé ddir selon les régions."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Imparfait : kane conjugué + verbe à l’inaccompli. Être utilise kane au passé et koun au futur. Avoir place kane au passé, ou koun conjugué au futur, devant 3and conjugué."),React.createElement("p",{"className":"mt-3 text-xs text-stone-400"},"Formes simplifiées en translittération. Variantes régionales possibles ; validation par un locuteur algérien recommandée.")),React.createElement("label",{"className":"block mb-4 text-sm font-extrabold","htmlFor":"verb-select"},"Verbe"),React.createElement("select",{"id":"verb-select","value":(verbIndex),"onChange":(e=>setVerbIndex(Number(e.target.value))),"className":"w-full mb-4 rounded-2xl border-2 border-stone-300 bg-white p-3 outline-none focus:border-[#1cb0f6]"},(VERBS.map((v,i)=>React.createElement("option",{"key":(v.inf),"value":(i)},(v.label)," · ",(v.inf))))),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5","role":"group","aria-label":"Temps"},(TENSES.map(([id,label])=>(
+React.createElement("button",{"key":(id),"type":"button","onClick":(()=>setTense(id)),"aria-pressed":(tense===id),"className":("rounded-xl border-2 p-3 font-extrabold "+(tense===id?"bg-[#ddf4ff] border-[#1cb0f6] text-[#1499d6]":"border-stone-200 text-stone-500"))},(label))
+)))),React.createElement("section",{"className":"rounded-2xl border-2 border-stone-200 overflow-hidden"},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("span",{"dir":"rtl","lang":"ar","className":"text-2xl font-extrabold ml-2"},(verb.ar)),React.createElement("span",{"className":"font-extrabold"},(verb.inf)),React.createElement("span",{"className":"text-sm text-stone-500"}," · ",(verb.label))),React.createElement("div",null,(PRONOUNS.map((pronoun,i)=>(
+React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("span",{"className":"text-lg font-extrabold text-end"},(forms[i])))
+))))),React.createElement("section",{"className":"mt-5 rounded-2xl border-2 border-stone-200 overflow-hidden","data-feminine-forms":true},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("h2",{"className":"text-lg font-extrabold"},"Formes au féminin")),React.createElement("div",null,([[2,"tu (f.)"],[4,"elle"],[7,"elles"]].map(([index,pronoun])=>(
+React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("span",{"className":"text-lg font-extrabold text-end","data-feminine-form":(pronoun)},(forms[index])))
+)))),React.createElement("p",{"className":"bg-stone-50 px-4 py-3 text-xs text-stone-500"},"Je, nous et vous utilisent la même forme verbale qu’au masculin. La forme de « elles » est identique à celle de « ils ».")))
+);
+}
+function App(){
+const [tab,setTab]=useState("lessons");
+const [view,setView]=useState({type:"home"});
+const [progress,setProgress]=useState(loadS);
+function refreshProgress(){setProgress(loadS());}
+function changeTab(next){
+setTab(next);
+setView({type:"home"});
+refreshProgress();
+}
+function exitToHome(){
+refreshProgress();
+setView({type:"home"});
+}
+useEffect(()=>{
+window.addEventListener("storage",refreshProgress);
+window.addEventListener("focus",refreshProgress);
+return()=>{
+window.removeEventListener("storage",refreshProgress);
+window.removeEventListener("focus",refreshProgress);
+};
+},[]);
+let page;
+if(view.type==="lesson")page=React.createElement(Lesson,{"key":(view.lesson+"-"+view.mode+"-"+(view.unit||"")),"lessonIdx":(view.lesson),"mode":(view.mode),"unit":(view.unit),"onExit":(exitToHome)});
+else if(view.type==="list")page=React.createElement(WordList,{"unit":(view.unit),"onExit":(exitToHome)});
+else if(tab==="lessons")page=React.createElement(Path,{"go":(setView),"progress":(progress)});
+else if(tab==="review")page=React.createElement(ReviewHome,{"progress":(progress),"go":(setView)});
+else if(tab==="alphabet")page=React.createElement(Alphabet,{"onExit":(()=>changeTab("lessons"))});
+else if(tab==="grammar")page=React.createElement(Grammar,null);
+else page=React.createElement(Conjugation,null);
+return React.createElement("div",{"className":"min-h-screen bg-white text-stone-900","style":({paddingBottom:"calc(7rem + env(safe-area-inset-bottom))"})},(page),React.createElement(TabBar,{"tab":(tab),"onChange":(changeTab)}));
+}
+preact.render(React.createElement(App),document.getElementById('root'));
+};

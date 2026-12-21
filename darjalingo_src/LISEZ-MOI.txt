@@ -1,0 +1,12 @@
+darjalingo - Netlify Drop
+
+Décompresser l'archive, puis déposer le dossier darjalingo complet sur Netlify Drop.
+Ne pas déposer index.html seul. Conserver data, vendor, audio, assets et manifest.webmanifest avec index.html.
+Aucun build, aucun compte API et aucun CDN ne sont requis.
+
+Contenu : 666 fiches, 116 phrases, 28 lettres, 666 audios de vocabulaire et 28 audios d'alphabet.
+La progression utilise la clé locale darija-v3 et reste dans le navigateur.
+
+Contrôle TTS automatique : 314 correspondances textuelles et 380 cas à écouter humainement sur 694 audios.
+Un cas à vérifier n'est pas nécessairement une erreur : la transcription automatique est peu fiable sur les mots isolés et le darija.
+Les rapports détaillés sont dans le dossier controles de l'archive, hors du dossier à déployer.

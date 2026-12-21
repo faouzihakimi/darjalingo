@@ -1,0 +1,464 @@
+{
+  "ok": true,
+  "checks": 83,
+  "date": "2026-12-20",
+  "intervalsDays": [
+    0,
+    1,
+    2,
+    4,
+    7,
+    15,
+    30,
+    60
+  ],
+  "rules": {
+    "error": "Niveau 0, rappel le jour même, priorité +2, aucune réussite comptée.",
+    "aRevoir": "Niveau 0, rappel le jour même, priorité +2, aucune réussite comptée.",
+    "difficile": "Un niveau en moins, priorité +1, rappel compté comme réussi.",
+    "bien": "Un niveau de plus, priorité -1, rappel compté comme réussi.",
+    "facile": "Deux niveaux de plus, priorité réinitialisée, rappel compté comme réussi.",
+    "selection": "Fiches déjà vues et dues seulement ; tri par priorité décroissante, échéance puis niveau ; maximum 15 par session."
+  },
+  "observed": {
+    "error": {
+      "box": 0,
+      "due": 20807,
+      "n": 5,
+      "ok": 3,
+      "p": 4
+    },
+    "aRevoir": {
+      "box": 0,
+      "due": 20807,
+      "n": 3,
+      "ok": 1,
+      "p": 6
+    },
+    "difficile": {
+      "box": 2,
+      "due": 20809,
+      "n": 2,
+      "ok": 2,
+      "p": 2
+    }
+  },
+  "results": [
+    {
+      "name": "Point de montage de test identifiable",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Intervalles SRS attendus",
+      "ok": true,
+      "detail": "0, 1, 2, 4, 7, 15, 30, 60"
+    },
+    {
+      "name": "SRS QCM réussi depuis le niveau 0",
+      "ok": true,
+      "detail": "{\"box\":1,\"due\":20808,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS erreur QCM depuis le niveau 0",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS QCM réussi depuis le niveau 1",
+      "ok": true,
+      "detail": "{\"box\":2,\"due\":20809,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS erreur QCM depuis le niveau 1",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS QCM réussi depuis le niveau 2",
+      "ok": true,
+      "detail": "{\"box\":3,\"due\":20811,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS erreur QCM depuis le niveau 2",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS QCM réussi depuis le niveau 3",
+      "ok": true,
+      "detail": "{\"box\":4,\"due\":20814,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS erreur QCM depuis le niveau 3",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS QCM réussi depuis le niveau 4",
+      "ok": true,
+      "detail": "{\"box\":5,\"due\":20822,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS erreur QCM depuis le niveau 4",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS QCM réussi depuis le niveau 5",
+      "ok": true,
+      "detail": "{\"box\":6,\"due\":20837,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS erreur QCM depuis le niveau 5",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS QCM réussi depuis le niveau 6",
+      "ok": true,
+      "detail": "{\"box\":7,\"due\":20867,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS erreur QCM depuis le niveau 6",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS QCM réussi depuis le niveau 7",
+      "ok": true,
+      "detail": "{\"box\":7,\"due\":20867,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS erreur QCM depuis le niveau 7",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS flash note 0 depuis le niveau 0",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS flash note 1 depuis le niveau 0",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":3,\"p\":4}"
+    },
+    {
+      "name": "SRS flash note 2 depuis le niveau 0",
+      "ok": true,
+      "detail": "{\"box\":1,\"due\":20808,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS flash note 3 depuis le niveau 0",
+      "ok": true,
+      "detail": "{\"box\":2,\"due\":20809,\"n\":5,\"ok\":3,\"p\":0}"
+    },
+    {
+      "name": "SRS flash note 0 depuis le niveau 1",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS flash note 1 depuis le niveau 1",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":3,\"p\":4}"
+    },
+    {
+      "name": "SRS flash note 2 depuis le niveau 1",
+      "ok": true,
+      "detail": "{\"box\":2,\"due\":20809,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS flash note 3 depuis le niveau 1",
+      "ok": true,
+      "detail": "{\"box\":3,\"due\":20811,\"n\":5,\"ok\":3,\"p\":0}"
+    },
+    {
+      "name": "SRS flash note 0 depuis le niveau 2",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS flash note 1 depuis le niveau 2",
+      "ok": true,
+      "detail": "{\"box\":1,\"due\":20808,\"n\":5,\"ok\":3,\"p\":4}"
+    },
+    {
+      "name": "SRS flash note 2 depuis le niveau 2",
+      "ok": true,
+      "detail": "{\"box\":3,\"due\":20811,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS flash note 3 depuis le niveau 2",
+      "ok": true,
+      "detail": "{\"box\":4,\"due\":20814,\"n\":5,\"ok\":3,\"p\":0}"
+    },
+    {
+      "name": "SRS flash note 0 depuis le niveau 3",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS flash note 1 depuis le niveau 3",
+      "ok": true,
+      "detail": "{\"box\":2,\"due\":20809,\"n\":5,\"ok\":3,\"p\":4}"
+    },
+    {
+      "name": "SRS flash note 2 depuis le niveau 3",
+      "ok": true,
+      "detail": "{\"box\":4,\"due\":20814,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS flash note 3 depuis le niveau 3",
+      "ok": true,
+      "detail": "{\"box\":5,\"due\":20822,\"n\":5,\"ok\":3,\"p\":0}"
+    },
+    {
+      "name": "SRS flash note 0 depuis le niveau 4",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS flash note 1 depuis le niveau 4",
+      "ok": true,
+      "detail": "{\"box\":3,\"due\":20811,\"n\":5,\"ok\":3,\"p\":4}"
+    },
+    {
+      "name": "SRS flash note 2 depuis le niveau 4",
+      "ok": true,
+      "detail": "{\"box\":5,\"due\":20822,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS flash note 3 depuis le niveau 4",
+      "ok": true,
+      "detail": "{\"box\":6,\"due\":20837,\"n\":5,\"ok\":3,\"p\":0}"
+    },
+    {
+      "name": "SRS flash note 0 depuis le niveau 5",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS flash note 1 depuis le niveau 5",
+      "ok": true,
+      "detail": "{\"box\":4,\"due\":20814,\"n\":5,\"ok\":3,\"p\":4}"
+    },
+    {
+      "name": "SRS flash note 2 depuis le niveau 5",
+      "ok": true,
+      "detail": "{\"box\":6,\"due\":20837,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS flash note 3 depuis le niveau 5",
+      "ok": true,
+      "detail": "{\"box\":7,\"due\":20867,\"n\":5,\"ok\":3,\"p\":0}"
+    },
+    {
+      "name": "SRS flash note 0 depuis le niveau 6",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS flash note 1 depuis le niveau 6",
+      "ok": true,
+      "detail": "{\"box\":5,\"due\":20822,\"n\":5,\"ok\":3,\"p\":4}"
+    },
+    {
+      "name": "SRS flash note 2 depuis le niveau 6",
+      "ok": true,
+      "detail": "{\"box\":7,\"due\":20867,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS flash note 3 depuis le niveau 6",
+      "ok": true,
+      "detail": "{\"box\":7,\"due\":20867,\"n\":5,\"ok\":3,\"p\":0}"
+    },
+    {
+      "name": "SRS flash note 0 depuis le niveau 7",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":2,\"p\":5}"
+    },
+    {
+      "name": "SRS flash note 1 depuis le niveau 7",
+      "ok": true,
+      "detail": "{\"box\":6,\"due\":20837,\"n\":5,\"ok\":3,\"p\":4}"
+    },
+    {
+      "name": "SRS flash note 2 depuis le niveau 7",
+      "ok": true,
+      "detail": "{\"box\":7,\"due\":20867,\"n\":5,\"ok\":3,\"p\":2}"
+    },
+    {
+      "name": "SRS flash note 3 depuis le niveau 7",
+      "ok": true,
+      "detail": "{\"box\":7,\"due\":20867,\"n\":5,\"ok\":3,\"p\":0}"
+    },
+    {
+      "name": "Fiches dues triées par difficulté, ancienneté puis niveau",
+      "ok": true,
+      "detail": "alg-0010, alg-0033, alg-0019, alg-0008, alg-0032"
+    },
+    {
+      "name": "Fiches futures, nouvelles et inconnues exclues",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Onglet révision pour limite de session",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Commencer une session de dix-huit fiches dues",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Session SRS limitée aux quinze fiches prioritaires",
+      "ok": true,
+      "detail": "dar-0004, dar-0002, dar-0000, alg-0020, dar-0044, dar-0042, dar-0039, dar-0038, alg-0170, alg-0012, alg-0014, alg-0032, alg-0000, alg-0033, alg-0010"
+    },
+    {
+      "name": "Accueil SRS ne propose que la fiche due",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Onglet révision pour erreur QCM",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton de révision actif avec une fiche due",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Commencer la révision avec erreur QCM",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Session QCM construite depuis la fiche due",
+      "ok": true,
+      "detail": "fr2dar"
+    },
+    {
+      "name": "Quatre réponses QCM disponibles",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "Bouton trouvé: Mauvaise réponse QCM en révision",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Erreur QCM interactive renvoyée aujourd’hui",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":5,\"ok\":3,\"p\":4}"
+    },
+    {
+      "name": "Erreur QCM non comptée comme réussite",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Fiche en erreur prioritaire à la session suivante",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Terminer la révision avec erreur QCM",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Session en erreur terminée et pratique enregistrée",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Onglet révision pour evaluations flash",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Commencer la révision flash",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Session flash triée et limitée aux fiches dues",
+      "ok": true,
+      "detail": "dar-0038, dar-0039"
+    },
+    {
+      "name": "Bouton trouvé: Afficher première fiche flash",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Évaluer première fiche À revoir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "À revoir interactif renvoyé aujourd’hui sans réussite",
+      "ok": true,
+      "detail": "{\"box\":0,\"due\":20807,\"n\":3,\"ok\":1,\"p\":6}"
+    },
+    {
+      "name": "À revoir non compté comme réussite",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "À revoir reste prioritaire pour la session suivante",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Passer à la fiche difficile",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Afficher fiche difficile",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Évaluer fiche Difficile",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Difficile interactif descend un niveau et rapproche le rappel",
+      "ok": true,
+      "detail": "{\"box\":2,\"due\":20809,\"n\":2,\"ok\":2,\"p\":2}"
+    },
+    {
+      "name": "Difficile compté comme rappel réussi",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Fiche difficile future exclue jusqu’à son échéance",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Bouton trouvé: Terminer la révision flash",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Session flash terminée et pratique enregistrée",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "note": "Tests Node, SSR Preact et DOM simulé. Aucun test dans un vrai navigateur."
+}
