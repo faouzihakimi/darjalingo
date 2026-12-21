@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-21T14:23:49.627Z",
+  "node": "v22.14.0",
+  "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
+  "total": 44,
+  "reussis": 44,
+  "echoues": 0,
+  "resultats": [
+    {
+      "name": "Syntaxe app.js (node --check)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Syntaxe bootstrap.js (node --check)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Lecture des 5 fichiers JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Structures de base (tableaux + audio.vocab/alphabet)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Identifiants de fiches uniques",
+      "ok": true,
+      "detail": "666 fiches"
+    },
+    {
+      "name": "Manifeste audio : motif de fichier valide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Thèmes des fiches présents dans unit-order.json",
+      "ok": true,
+      "detail": "666 fiches OK"
+    },
+    {
+      "name": "Index de leçon ls dans [0, 665]",
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "Renvois alphabet → fiches vocab (ou repli ex/la/fr prévu par l'app)",
+      "ok": true,
+      "detail": "28 lettres OK"
+    },
+    {
+      "name": "Chaque fiche vocab a une entrée audio",
+      "ok": true,
+      "detail": "666 fiches couvertes"
+    },
+    {
+      "name": "Fiches : aucune forme « h-der » (trait d'union) restante",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fiches : formes « tahder » / « nahdersh » / « ahder » présentes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Intégrité audio (sha256 + taille des fichiers)",
+      "ok": true,
+      "detail": "666 mp3 vocab + 28 opus alphabet vérifiés"
+    },
+    {
+      "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
+      "ok": true,
+      "detail": "1178 caractères rendus"
+    },
+    {
+      "name": "Grammaire : exemple « Wassmek? » rendu en واش سميتك؟",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Grammaire : ancienne graphie واسمك؟ absente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Grammaire : négation ما نفهمش rendue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Grammaire : action en cours راني نخدم rendue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Grammaire : avoir عندي واحد توموبيل جديد rendu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Grammaire : possession داري/دارك/دارها rendues",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Grammaire : genre مليح / مليحة rendu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Conjugaison : tense par défaut = « Présent » (aria-pressed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Conjugaison : section « Formes au féminin » absente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Conjugaison : passé de « parler » affiché (هَدَرْتْ)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Parler (présent) : nahder / tahder / yahder rendus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Parler (présent) : nahderu / tahderi / yahderu rendus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Parler (présent) : anciennes formes nhder/thder/yhder absentes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Parler (futur) : « ra7 nahder » affiché",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Aller (passé) : infinitif راح affiché",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Aller (passé) : رَحْتْ rendu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Aller (passé) : رَحْتِي / رَحْنَا / رَحْتُوا rendus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Aller (passé) : رَاحْ / رَاحَتْ / رَاحُوا rendus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Aller (passé) : ancienne graphie رُحْت absente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Aller (présent) : نَرُوحْ / تَرُوحْ / يَرُوحْ rendus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Aller (futur) : رَاحْ devant le verbe (ex. رَاحْ نَرُوحْ)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Aller (futur) : translittération « ra7 nro7 » affichée",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Aller (futur) : ancienne graphie رَايح absente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Avoir (futur) : يَكُونْ عِنْدُو rendu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Avoir (futur) : ancienne graphie عِنْدُوهْ absente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Avoir (passé) : كَانَ عِنْدُو rendu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Avoir (présent) : عِنْدِي / عِنْدُو / عِنْدَهَا rendus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Être (présent) : رَانِي / رَاكْ / رَاهُمْ rendus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Alphabet : 28 lettres rendues",
+      "ok": true,
+      "detail": "28 lettres"
+    },
+    {
+      "name": "Alphabet : lettre ظ (dha) et son exemple ظلم rendus (repli sans champ v)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
