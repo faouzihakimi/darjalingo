@@ -1,5 +1,5 @@
 window.startDarija=function(data){
-const{VOCAB,SENTENCES,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET}=data;
+const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET}=data;
 function createElement(type,props,...children){
 if(props&&typeof type==="string"){
 props=Object.assign({},props);
@@ -172,6 +172,24 @@ const playback=el.play();
 if(playback&&playback.catch)playback.catch(fallback);
 return true;
 }catch(e){return fallback();}
+}
+function playCard(v,onError){
+const src=v&&AUDIO&&AUDIO[v.i];
+const fallbackText=v&&(v.ar||v.la);
+if(src){
+try{
+const el=audioCache[v.i]||(audioCache[v.i]=new Audio(audioUrl(src)));
+el.currentTime=0;
+const playback=el.play();
+if(playback&&playback.catch)playback.catch(()=>{
+if(!speak(fallbackText)&&onError)onError();
+});
+return true;
+}catch(e){}
+}
+const ok=speak(fallbackText);
+if(!ok&&onError)onError();
+return ok;
 }
 function speak(text){
 try{
@@ -426,7 +444,7 @@ const [q,setQ]=useState("");
 const shown=cards.filter(c=>!q||(label(c)+" "+(c.la||"")+" "+(c.ar||"")).toLowerCase().includes(q.toLowerCase()));
 return(
 React.createElement("div",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("div",{"className":"flex items-center gap-3 py-4"},React.createElement("button",{"onClick":(onExit),"aria-label":"Retour","className":"text-2xl text-stone-400"},"←"),React.createElement("h2",{"className":"text-2xl font-extrabold"},(ICONS[UNIT_ORDER.indexOf(unit)]),"  ",(unit))),React.createElement("input",{"value":(q),"onChange":(e=>setQ(e.target.value)),"placeholder":"Rechercher…","className":"w-full mb-4 rounded-2xl border-2 border-stone-300 p-3 outline-none focus:border-[#1cb0f6]"}),React.createElement("div",{"className":"grid gap-2"},(shown.map(c=>(
-React.createElement("div",{"key":(c.i),"className":"rounded-2xl border-2 border-stone-200 p-3 bg-white"},React.createElement("div",{"className":"grow"},React.createElement("div",{"className":"font-extrabold"},(c.la||"—"),"  ",(c.ar&&React.createElement("span",{"dir":"rtl","className":"text-stone-500 font-bold"},(c.ar)))),React.createElement("div",{"className":"text-sm text-stone-500"},(label(c))),(c.check&&React.createElement("div",{"className":"text-xs text-stone-400 mt-1"},"Forme à valider.")),(c.ex&&React.createElement("div",{"className":"text-xs text-[#ff9600] mt-1"},(c.ex[0]),"  ",React.createElement("span",{"className":"text-stone-400"},"— ",(c.ex[1]))))))
+React.createElement("div",{"key":(c.i),"className":"rounded-2xl border-2 border-stone-200 p-3 bg-white flex items-center gap-3"},React.createElement("div",{"className":"grow"},React.createElement("div",{"className":"font-extrabold"},(c.la||"—"),"  ",(c.ar&&React.createElement("span",{"dir":"rtl","className":"text-stone-500 font-bold"},(c.ar)))),React.createElement("div",{"className":"text-sm text-stone-500"},(label(c))),(c.check&&React.createElement("div",{"className":"text-xs text-stone-400 mt-1"},"Forme à valider.")),(c.ex&&React.createElement("div",{"className":"text-xs text-[#ff9600] mt-1"},(c.ex[0]),"  ",React.createElement("span",{"className":"text-stone-400"},"— ",(c.ex[1]))))),(AUDIO[c.i]&&React.createElement("button",{"onClick":(()=>playCard(c)),"title":"Écouter","aria-label":"Écouter","className":"shrink-0 rounded-full bg-[#84d813] text-white grid place-items-center w-10 h-10 text-lg shadow-[0_4px_0_#58a700] active:translate-y-0.5 active:shadow-none"},"🔊")))
 )))),(sents.length>0&&(
 React.createElement("div",{"className":"mt-6"},React.createElement("h3",{"className":"font-extrabold mb-2"},"Phrases d'entraînement"),React.createElement("div",{"className":"grid gap-2"},(sents.map((s,i)=>(
 React.createElement("div",{"key":(i),"className":"rounded-2xl border-2 border-stone-200 p-3 bg-[#f7f7f7]"},React.createElement("div",{"className":"font-bold"},(s.d)),(s.ar&&React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-lg font-bold text-stone-600 mt-1"},(s.ar))),React.createElement("div",{"className":"text-sm text-stone-500"},(s.f)),(s.check&&React.createElement("div",{"className":"text-xs text-stone-400 mt-1"},"Phrase composée, à valider.")))

@@ -45,9 +45,17 @@
  },
  {
   "i": "alg-0033",
-  "fr": "dieu merci",
+  "fr": "dieu merci (variante 1, forme contractée)",
   "ar": "الحمد لله",
   "la": "7amdullah",
+  "th": "Salutations & politesse",
+  "ls": 4
+ },
+ {
+  "i": "alg-0033b",
+  "fr": "dieu merci (variante 2, forme classique)",
+  "ar": "الْحَمْدُ لِلَّهِ",
+  "la": "l-7amdu l-ilah",
   "th": "Salutations & politesse",
   "ls": 4
  },

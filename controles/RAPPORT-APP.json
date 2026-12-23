@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-23T15:46:44.540Z",
+  "date": "2026-12-23T16:48:31.001Z",
   "node": "v22.14.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 44,
-  "reussis": 44,
+  "total": 45,
+  "reussis": 45,
   "echoues": 0,
   "resultats": [
     {
@@ -22,14 +22,14 @@
       "detail": ""
     },
     {
-      "name": "Structures de base (tableaux + audio.alphabet)",
+      "name": "Structures de base (tableaux + audio.alphabet, audio.vocab optionnel)",
       "ok": true,
       "detail": ""
     },
     {
       "name": "Identifiants de fiches uniques",
       "ok": true,
-      "detail": "671 fiches"
+      "detail": "672 fiches"
     },
     {
       "name": "Manifeste audio : motif de fichier valide (miroir bootstrap.js)",
@@ -39,7 +39,7 @@
     {
       "name": "Thèmes des fiches présents dans unit-order.json",
       "ok": true,
-      "detail": "671 fiches OK"
+      "detail": "672 fiches OK"
     },
     {
       "name": "Index de leçon ls dans [0, 665]",
@@ -62,9 +62,9 @@
       "detail": ""
     },
     {
-      "name": "Intégrité audio alphabet (sha256 + taille des fichiers)",
+      "name": "Intégrité audio (sha256 + taille des fichiers)",
       "ok": true,
-      "detail": "28 opus alphabet vérifiés"
+      "detail": "204 fichiers vérifiés (176 vocab + 28 alphabet)"
     },
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
@@ -225,6 +225,11 @@
       "name": "Alphabet : lettre ظ (dha) et son exemple ظلم rendus (repli sans champ v)",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "UnitBrowser : boutons 🔊 uniquement sur les fiches avec audio",
+      "ok": true,
+      "detail": "51 boutons pour 51 fiches avec audio dans l'unité"
     }
   ]
 }

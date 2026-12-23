@@ -4,7 +4,7 @@
 
 **darjalingo** est une application Web statique d'apprentissage de l'arabe algérien (darija) pour francophones. Elle fonctionne entièrement côté client, sans backend, sans CDN et sans build requis au déploiement.
 
-- **Contenu** : 671 fiches de vocabulaire, 116 phrases, 28 lettres, 111 leçons, 28 audios (alphabet uniquement)
+- **Contenu** : 671 fiches de vocabulaire, 116 phrases, 28 lettres, 111 leçons, 203 audios (28 alphabet + 175 vocab : 136 humains Premiers_200 + 39 TTS chapitre 1)
 - **Onglets** : Leçons, Révisions, Alphabet, Grammaire, Conjugaison
 - **Déploiement** : dépôt du dossier `darjalingo_src/` complet sur Netlify Drop (chemins relatifs)
 
@@ -12,7 +12,7 @@
 
 - **Frontend** : Preact + preact/hooks, servis localement depuis `darjalingo_src/vendor/` (aucun CDN)
 - **Point d'entrée** : `darjalingo_src/index.html` charge `vendor/preact.min.js`, `vendor/hooks.umd.js`, `app.js`, puis `bootstrap.js`
-- **Bootstrapping** : `bootstrap.js` fetch les 5 fichiers JSON dans `data/`, valide leur structure, puis appelle `window.startDarija({ VOCAB, SENTENCES, UNIT_ORDER, ALPHABET, ALPHABET_AUDIO })`
+- **Bootstrapping** : `bootstrap.js` fetch les 5 fichiers JSON dans `data/`, valide leur structure, puis appelle `window.startDarija({ VOCAB, SENTENCES, UNIT_ORDER, ALPHABET, AUDIO, ALPHABET_AUDIO })` (`AUDIO` = entrées `audio.vocab`, pilote 10 fiches)
 - **Application** : `app.js` expose `window.startDarija` — toute l'interface et la logique y résident (composants Preact, SRS, conjugaison, routage par onglets)
 - **Styles** : `styles.css` (minifié, une seule ligne)
 - **Données** : fichiers JSON dans `darjalingo_src/data/`
@@ -38,7 +38,8 @@ darjalingo/
 │   │   ├── preact.min.js
 │   │   └── hooks.umd.js
 │   ├── audio/
-│   │   └── alphabet/        # 28 opus (seuls audios conservés)
+│   │   ├── alphabet/        # 28 opus (enregistrements d'origine)
+│   │   └── vocab/           # 175 mp3 : 136 humains Premiers_200 + 39 TTS (chapitre 1, atempo 0.85)
 │   └── assets/              # Icônes PWA, splash screens, logo
 ├── controles/               # Rapports de contrôle qualité (hors déploiement)
 │   ├── RAPPORT-TTS.json     # Contrôle texte/audio (314 OK, 380 à écouter)
@@ -85,10 +86,12 @@ Règles de format :
 ### `audio.json`
 ```json
 {
+  "vocab":    { "<id>": { "file": "audio/vocab/<id>.mp3", "sha256": "...", "bytes": 0 } },
   "alphabet": [ { "file": "audio/alphabet/letter-XX.opus", "sha256": "...", "bytes": 0 } ]
 }
 ```
-Seuls les audios de l'alphabet sont conservés (28 fichiers opus). Les audios vocab/grammaire/conjugaison ont été supprimés ; la prononciation des fiches et exemples repose sur la synthèse vocale du navigateur (`speechSynthesis`, repli `speak()` dans `app.js`).
+- `alphabet` : 28 opus d'origine, joués dans l'onglet Alphabet.
+- `vocab` : 175 fiches (136 audios humains `Premiers_200` trimmés via ffmpeg + 39 TTS `voxtral-mini-tts-3-0` voix `voice_479` avec `atempo=0.85`, chapitre 1). Réutilisation directe autorisée par le locuteur ; **clonage de voix interdit**. Priorité de source : audio Premiers_200 > guides `refs/` > transcription. L'API TTS n'accepte **aucun** paramètre de débit (`rate`/`speed`/`instruction` refusés) : le rate se règle en post-traitement `ffmpeg atempo` depuis les bruts conservés (`/tmp/darija-refs/tts_raw/`). Validation en cours : `controles/validation-ch1.html`. Les fiches sans entrée `vocab` n'ont pas de bouton 🔊 ; `playCard()` bascule sur `speak()`.
 
 ### `localStorage` — clé `darija-v3`
 Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons terminées, leçons débloquées, statistiques de pratique quotidienne. Version de contenu dans `contentV` (actuellement `2`).

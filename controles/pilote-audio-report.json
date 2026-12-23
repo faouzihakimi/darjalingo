@@ -1,0 +1,122 @@
+[
+ {
+  "id": "alg-0008",
+  "fr": "bonjour (matin)",
+  "source": "algerian_darija",
+  "fname": "SbaaH il-KheyR_77941937_151129_1435_50.mp3",
+  "dur_orig": 4.95,
+  "dur_trim": 3.92,
+  "speech_ratio": 0.74,
+  "mp3_bytes": 31872,
+  "peak": 27927,
+  "file": "out/alg-0008.mp3"
+ },
+ {
+  "id": "dar-0000",
+  "fr": "salut",
+  "source": "algerian_darija",
+  "fname": "saha_77941936_151129_1437_36.mp3",
+  "dur_orig": 3.71,
+  "dur_trim": 2.94,
+  "speech_ratio": 0.73,
+  "mp3_bytes": 24000,
+  "peak": 27580,
+  "file": "out/dar-0000.mp3"
+ },
+ {
+  "id": "alg-0005",
+  "fr": "non",
+  "source": "algerian_darija",
+  "fname": "laala_77943718_151129_1721_46.mp3",
+  "dur_orig": 4.96,
+  "dur_trim": 2.46,
+  "speech_ratio": 0.45,
+  "mp3_bytes": 20160,
+  "peak": 30202,
+  "file": "out/alg-0005.mp3"
+ },
+ {
+  "id": "dar-0007",
+  "fr": "oui",
+  "source": "algerian_darija",
+  "fname": "eeh_77943717_151129_1721_42.mp3",
+  "dur_orig": 5.2,
+  "dur_trim": 2.48,
+  "speech_ratio": 0.43,
+  "mp3_bytes": 20352,
+  "peak": 27286,
+  "file": "out/dar-0007.mp3"
+ },
+ {
+  "id": "alg-0010",
+  "fr": "merci",
+  "source": "premiers_200",
+  "fname": "saha_77941936_151129_1437_36.mp3",
+  "dur_orig": 3.71,
+  "dur_trim": 2.94,
+  "speech_ratio": 0.73,
+  "mp3_bytes": 24000,
+  "peak": 27580,
+  "file": "out/alg-0010.mp3"
+ },
+ {
+  "id": "dar-0038",
+  "fr": "bienvenue",
+  "source": "algerian_darija",
+  "fname": "maRHba_77941935_151129_1435_33.mp3",
+  "dur_orig": 3.86,
+  "dur_trim": 3.04,
+  "speech_ratio": 0.73,
+  "mp3_bytes": 24768,
+  "peak": 28716,
+  "file": "out/dar-0038.mp3"
+ },
+ {
+  "id": "alg-0000",
+  "fr": "bonne nuit",
+  "source": "premiers_200",
+  "fname": "ankidroid_audiorec1247757050446942395.mp3",
+  "dur_orig": 0.96,
+  "dur_trim": 0.96,
+  "speech_ratio": 0.94,
+  "mp3_bytes": 8064,
+  "peak": 18390,
+  "file": "out/alg-0000.mp3"
+ },
+ {
+  "id": "dar-0040",
+  "fr": "au revoir",
+  "source": "algerian_darija",
+  "fname": "tibqa 'ala KheyR_77941939_151129_1435_59.mp3",
+  "dur_orig": 5.43,
+  "dur_trim": 4.5,
+  "speech_ratio": 0.79,
+  "mp3_bytes": 36480,
+  "peak": 28627,
+  "file": "out/dar-0040.mp3"
+ },
+ {
+  "id": "dar-0042",
+  "fr": "ça va merci, et toi ?",
+  "source": "algerian_darija",
+  "fname": "labaas, winta_77941941_151129_1436_09.mp3",
+  "dur_orig": 5.94,
+  "dur_trim": 4.46,
+  "speech_ratio": 0.71,
+  "mp3_bytes": 36096,
+  "peak": 27093,
+  "file": "out/dar-0042.mp3"
+ },
+ {
+  "id": "alg-0009",
+  "fr": "ça va ? (variante 1)",
+  "source": "premiers_200",
+  "fname": "108_Wesh-rak.mp3",
+  "dur_orig": 1.43,
+  "dur_trim": 1.43,
+  "speech_ratio": 0.97,
+  "mp3_bytes": 11904,
+  "peak": 20748,
+  "file": "out/alg-0009.mp3"
+ }
+]

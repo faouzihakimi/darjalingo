@@ -51,15 +51,17 @@ try {
 }
 
 // Contrôles miroir de bootstrap.js
-check('Structures de base (tableaux + audio.alphabet)',
+check('Structures de base (tableaux + audio.alphabet, audio.vocab optionnel)',
   Array.isArray(VOCAB) && Array.isArray(SENTENCES) && Array.isArray(UNIT_ORDER) &&
-  Array.isArray(ALPHABET) && audio && Array.isArray(audio.alphabet));
+  Array.isArray(ALPHABET) && audio && Array.isArray(audio.alphabet) &&
+  (audio.vocab === undefined || typeof audio.vocab === 'object'));
 check('Identifiants de fiches uniques',
   new Set(VOCAB.map(v => v && v.i)).size === VOCAB.length,
   `${VOCAB.length} fiches`);
-const audioEntries = [...audio.alphabet];
+const vocabAudio = audio.vocab && typeof audio.vocab === 'object' ? audio.vocab : {};
+const audioEntries = [...Object.values(vocabAudio), ...audio.alphabet];
 check('Manifeste audio : motif de fichier valide (miroir bootstrap.js)',
-  audioEntries.every(e => e && typeof e.file === 'string' && /^(audio\/alphabet\/)[A-Za-z0-9._-]+$/.test(e.file)));
+  audioEntries.every(e => e && typeof e.file === 'string' && /^(audio\/(vocab|alphabet)\/)[A-Za-z0-9._-]+$/.test(e.file)));
 
 // Contrôles supplémentaires (schémas AGENTS.md)
 const themes = new Set(UNIT_ORDER);
@@ -85,8 +87,16 @@ check('Fiches : formes « tahder » / « nahdersh » / « ahder » présentes',
   laFields.some(t => t.includes('nahdersh')) &&
   laFields.some(t => t.includes('ahder bla3qel')));
 
-// Intégrité des fichiers audio (sha256 + taille) — alphabet uniquement
+// Intégrité des fichiers audio (sha256 + taille) — vocab + alphabet
 let audioOk = 0; const audioBad = [];
+for (const [id, e] of Object.entries(vocabAudio)) {
+  const p = path.join(ROOT, e.file);
+  if (!existsSync(p)) { audioBad.push(id + ' (fichier absent)'); continue; }
+  const buf = readFileSync(p);
+  const sha = createHash('sha256').update(buf).digest('hex');
+  if (sha !== e.sha256 || buf.length !== e.bytes) audioBad.push(id + ' (sha256/taille)');
+  else audioOk++;
+}
 for (const e of audio.alphabet) {
   const p = path.join(ROOT, e.file);
   if (!existsSync(p)) { audioBad.push(e.file + ' (fichier absent)'); continue; }
@@ -95,9 +105,9 @@ for (const e of audio.alphabet) {
   if (sha !== e.sha256 || buf.length !== e.bytes) audioBad.push(e.file + ' (sha256/taille)');
   else audioOk++;
 }
-check('Intégrité audio alphabet (sha256 + taille des fichiers)', audioBad.length === 0,
+check('Intégrité audio (sha256 + taille des fichiers)', audioBad.length === 0,
   audioBad.length ? audioBad.slice(0, 5).join(', ') + (audioBad.length > 5 ? ` … +${audioBad.length - 5}` : '')
-    : `${audioOk} opus alphabet vérifiés`);
+    : `${audioOk} fichiers vérifiés (${Object.keys(vocabAudio).length} vocab + ${audio.alphabet.length} alphabet)`);
 
 /* ---------- 3. Rendu de l'application (jsdom, DOM simulé) ---------- */
 let dom, root;
@@ -110,7 +120,8 @@ try {
     vm.runInContext(readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
   }
   const ALPHABET_AUDIO = audio.alphabet.map(e => './' + e.file);
-  dom.window.startDarija({ VOCAB, SENTENCES, UNIT_ORDER, ALPHABET, ALPHABET_AUDIO });
+  const AUDIO = Object.fromEntries(Object.entries(vocabAudio).map(([id, e]) => [id, './' + e.file]));
+  dom.window.startDarija({ VOCAB, SENTENCES, UNIT_ORDER, ALPHABET, AUDIO, ALPHABET_AUDIO });
   await tick();
   root = dom.window.document.getElementById('root');
   check('Démarrage startDarija + rendu initial (onglet Leçons)', root.textContent.trim().length > 100,
@@ -227,6 +238,18 @@ try {
   check('Alphabet : 28 lettres rendues', letters.length === 28, `${letters.length} lettres`);
   check('Alphabet : lettre ظ (dha) et son exemple ظلم rendus (repli sans champ v)',
     t.includes('ظ') && t.includes('ظلم'));
+
+  /* --- Navigateur d'unités : boutons audio conditionnels (pilote audios Anki) --- */
+  clickButton('Leçons'); await tick();
+  // Le 1er bouton « 👁 » ouvre la liste de la 1re unité (UNIT_ORDER[0] = Salutations & politesse)
+  const unitBtn = [...root.querySelectorAll('button')].find(b => b.textContent.trim() === '👁');
+  if (!unitBtn) throw new Error('Bouton « 👁 » de la 1re unité introuvable');
+  unitBtn.click(); await tick();
+  const audioBtns = [...root.querySelectorAll('button[title="Écouter"]')];
+  const expectedWithAudio = VOCAB.filter(v => v.th === UNIT_ORDER[0] && vocabAudio[v.i]).length;
+  check('UnitBrowser : boutons 🔊 uniquement sur les fiches avec audio',
+    expectedWithAudio > 0 && audioBtns.length === expectedWithAudio,
+    `${audioBtns.length} boutons pour ${expectedWithAudio} fiches avec audio dans l\'unité`);
 } catch (e) {
   check('Parcours des onglets Grammaire/Conjugaison', false, e.message);
 }
