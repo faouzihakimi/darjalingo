@@ -1,5 +1,5 @@
 window.startDarija=function(data){
-const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET,GRAMMAR_AUDIO={},CONJ_AUDIO={}}=data;
+const{VOCAB,SENTENCES,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET}=data;
 function createElement(type,props,...children){
 if(props&&typeof type==="string"){
 props=Object.assign({},props);
@@ -16,7 +16,7 @@ const CONTENT_VERSION=2;
 const ICONS=["👋","💬","🏃","🔢","☕","👨‍👩‍👧‍👦","❓","🏠","🩺","🧭","🎨","B1"];
 const IV=[0,1,2,4,7,15,30,60];
 const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;};
-const totalLessons=Math.ceil(VOCAB.length/CHUNK);
+const totalLessons=Math.max(...VOCAB.map(v=>Math.floor(v.ls/CHUNK)))+1;
 function lessonsForUnit(unit){
 return [...new Set(VOCAB.filter(v=>v.th===unit).map(v=>Math.floor(v.ls/CHUNK)))].sort((a,b)=>a-b);
 }
@@ -154,24 +154,6 @@ const binary=decodeBase91(src.slice(at+marker.length));
 return src.slice(0,at)+";base64,"+btoa(binary);
 }
 const audioCache={};
-function playCard(v,onError){
-const src=v&&AUDIO[v.i];
-const fallbackText=v&&(v.tts||v.ar);
-if(src){
-try{
-const el=audioCache[v.i]||(audioCache[v.i]=new Audio(audioUrl(src)));
-el.currentTime=0;
-const playback=el.play();
-if(playback&&playback.catch)playback.catch(()=>{
-if(!speak(fallbackText)&&onError)onError();
-});
-return true;
-}catch(e){}
-}
-const ok=speak(fallbackText);
-if(!ok&&onError)onError();
-return ok;
-}
 function playAlphabet(i,onError){
 const letter=ALPHABET[i];
 if(!letter)return false;
@@ -190,19 +172,6 @@ const playback=el.play();
 if(playback&&playback.catch)playback.catch(fallback);
 return true;
 }catch(e){return fallback();}
-}
-function playClip(key,src,fallbackText){
-if(!src)return speak(fallbackText);
-try{
-const el=audioCache[key]||(audioCache[key]=new Audio(audioUrl(src)));
-el.currentTime=0;
-const playback=el.play();
-if(playback&&playback.catch)playback.catch(()=>{speak(fallbackText);});
-return true;
-}catch(e){return speak(fallbackText);}
-}
-function audioButton(id,src,fallbackText){
-return React.createElement("button",{type:"button","data-audio-id":id,onClick:(()=>playClip(id,src,fallbackText)),title:"Écouter","aria-label":"Écouter",className:"shrink-0 rounded-full bg-[#84d813] text-white grid place-items-center w-8 h-8 text-sm shadow-[0_4px_0_#58a700] active:translate-y-0.5 active:shadow-none"},"🔊");
 }
 function speak(text){
 try{
@@ -244,7 +213,6 @@ return shuffle(ranked.slice(0,Math.max(12,n*3)).map(x=>x.o)).slice(0,n);
 }
 function exFor(c,objectiveOnly=false){
 const kinds=["fr2dar","dar2fr"];
-if(c.ar&&!c.i.startsWith("b1-"))kinds.push("listen");
 if(!objectiveOnly)kinds.push("flash");
 const kind=kinds[Math.floor(Math.random()*kinds.length)];
 if(kind==="flash")return{c,kind,q:label(c)};
@@ -255,7 +223,7 @@ return{c,kind,q:label(c),opts:shuffle([c,...others]).map(o=>({t:o.la||label(o),a
 }else if(kind==="dar2fr"){
 return{c,kind,q:c.la,qAr:c.ar,opts:shuffle([c,...others]).map(o=>({t:label(o),v:o.i===c.i}))};
 }
-return{c,kind:"listen",opts:shuffle([c,...others]).map(o=>({t:label(o),v:o.i===c.i}))};
+return null;
 }
 function sentenceEx(lessonIdx){
 const eligible=SENTENCES.filter(s=>s.l<=lessonIdx);
@@ -306,11 +274,6 @@ return(
 React.createElement("div",{"className":"mb-6 rounded-2xl border-2 border-stone-200 p-3"},React.createElement("div",{"className":"text-xs font-bold uppercase text-stone-400 mb-2"},"Partage de série"),React.createElement("div",{"className":"flex gap-2"},React.createElement("input",{"aria-label":"Texte de partage","readOnly":true,"value":(text),"onFocus":(e=>e.target.select()),"className":"min-w-0 grow rounded-xl border-2 border-stone-200 px-3 py-2 text-sm font-semibold text-stone-600 outline-none"}),React.createElement("button",{"onClick":(copy),"className":"shrink-0 rounded-xl bg-[#1cb0f6] px-4 py-2 font-extrabold text-white shadow-[0_3px_0_#1499d6] active:translate-y-0.5 active:shadow-none"},(copied?"Copié":"Copier"))))
 );
 }
-function PlayBtn({v,size}){
-return(
-React.createElement("button",{"onClick":(()=>playCard(v)),"title":"Écouter","aria-label":"Écouter","className":("shrink-0 rounded-full bg-[#84d813] text-white grid place-items-center shadow-[0_4px_0_#58a700] active:translate-y-0.5 active:shadow-none "+(size||"w-12 h-12 text-xl"))},"🔊")
-);
-}
 function Lesson({lessonIdx,mode,onExit,unit}){
 const [s,setS]=useState(loadS);
 const exs=useMemo(()=>{
@@ -334,7 +297,6 @@ const [lastGood,setLastGood]=useState(false);
 const ex=exs[idx];
 const chosenTokens=chosen.map(i=>ex&&ex.toks?ex.toks[i]:"");
 useEffect(()=>{
-if(ex&&ex.kind==="listen")playCard(ex.c);
 setChosen([]);
 setRevealed(false);
 },[idx]);
@@ -404,9 +366,7 @@ React.createElement("div",{"className":"max-w-xl mx-auto p-6 pt-16 text-center"}
 const needsCheck=ex.kind==="s_dar";
 const ready=chosen.length>0;
 return(
-React.createElement("div",{"className":("max-w-xl mx-auto px-4 "+(ex.kind==="flash"?"pb-72":"pb-44"))},React.createElement("div",{"className":"flex items-center gap-4 py-4"},React.createElement("button",{"onClick":(onExit),"aria-label":"Fermer la leçon","className":"text-2xl text-stone-400"},"✕"),React.createElement(ProgressBar,{"v":((idx+(picked!==null?1:0))/exs.length)})),(mode==="chapter"&&React.createElement("p",{"className":"pb-2 text-center text-sm font-semibold text-stone-500"},"Test du chapitre : 9 bonnes réponses sur 10 requises.")),(ex.kind==="listen"?(
-React.createElement("div",{"className":"text-center py-10"},React.createElement("p",{"className":"text-stone-500 mb-6 font-semibold"},"Écoute et choisis la traduction"),React.createElement("div",{"className":"flex justify-center mb-4"},React.createElement("div",{"className":"scale-150"},React.createElement(PlayBtn,{"v":(ex.c)}))),React.createElement("button",{"onClick":(()=>playCard(ex.c)),"className":"text-sm text-[#1cb0f6] underline font-bold"},"Rejouer"))
-):ex.kind==="s_dar"?(
+React.createElement("div",{"className":("max-w-xl mx-auto px-4 "+(ex.kind==="flash"?"pb-72":"pb-44"))},React.createElement("div",{"className":"flex items-center gap-4 py-4"},React.createElement("button",{"onClick":(onExit),"aria-label":"Fermer la leçon","className":"text-2xl text-stone-400"},"✕"),React.createElement(ProgressBar,{"v":((idx+(picked!==null?1:0))/exs.length)})),(mode==="chapter"&&React.createElement("p",{"className":"pb-2 text-center text-sm font-semibold text-stone-500"},"Test du chapitre : 9 bonnes réponses sur 10 requises.")),(ex.kind==="s_dar"?(
 React.createElement("div",{"className":"py-8"},React.createElement("p",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},"Traduis en darija"),React.createElement("h2",{"className":"text-2xl font-extrabold mb-6"},"« ",(ex.s.f)," »"),React.createElement("div",{"className":"min-h-[3rem] rounded-2xl border-2 border-dashed border-stone-300 p-3 mb-6 flex flex-wrap gap-2 items-center"},(chosen.length===0&&React.createElement("span",{"className":"text-stone-300 font-semibold"},"Touche les mots ci-dessous…")),(chosenTokens.map((t,i)=>(
 React.createElement("button",{"key":(i),"disabled":(picked!==null),"onClick":(()=>setChosen(chosen.filter((_,j)=>j!==i))),"className":"rounded-xl bg-[#ddf4ff] border-2 border-[#84d8ff] px-3 py-2 font-bold"},(t))
 )))),(picked!==null&&(
@@ -417,12 +377,12 @@ React.createElement("button",{"key":(i),"disabled":(picked!==null),"onClick":(()
 ):ex.kind==="s_fr"?(
 React.createElement("div",{"className":"py-8"},React.createElement("p",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},"Que veut dire cette phrase ?"),React.createElement("h2",{"className":"text-3xl font-extrabold mb-2"},(ex.s.d)),(ex.s.ar&&React.createElement("p",{"dir":"rtl","lang":"ar","className":"text-2xl font-bold text-stone-500 mb-6"},(ex.s.ar))),(ex.s.check&&React.createElement("p",{"className":"text-sm text-stone-400 -mt-4 mb-6"},"Phrase composée, à valider.")))
 ):(
-React.createElement("div",{"className":"py-8"},React.createElement("p",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},(ex.kind==="flash"?"Flashcard : traduit en darija":"Comment dit-on en darija ?")),React.createElement("h2",{"className":"text-3xl font-extrabold mb-3"},(ex.kind==="dar2fr"&&React.createElement("span",{"dir":"rtl","className":"block text-2xl text-stone-400 mb-1"},(ex.qAr))),(ex.q)),(ex.kind==="flash"&&React.createElement("p",{"className":"text-stone-500 font-semibold"},"Pense à la réponse, puis affiche-la pour t’évaluer.")),(ex.kind==="dar2fr"&&React.createElement(PlayBtn,{"v":(ex.c),"size":"w-10 h-10"})))
+React.createElement("div",{"className":"py-8"},React.createElement("p",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},(ex.kind==="flash"?"Flashcard : traduit en darija":"Comment dit-on en darija ?")),React.createElement("h2",{"className":"text-3xl font-extrabold mb-3"},(ex.kind==="dar2fr"&&React.createElement("span",{"dir":"rtl","className":"block text-2xl text-stone-400 mb-1"},(ex.qAr))),(ex.q)),(ex.kind==="flash"&&React.createElement("p",{"className":"text-stone-500 font-semibold"},"Pense à la réponse, puis affiche-la pour t’évaluer.")))
 )),(ex.kind==="flash"?(
 React.createElement("div",{"className":("rounded-3xl border-2 p-6 text-center "+(revealed?"border-[#84d8ff] bg-[#f0f9ff]":"border-stone-200 bg-stone-50"))},(revealed?(
-React.createElement(preact.Fragment,null,React.createElement("div",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},"Réponse"),React.createElement("div",{"className":"text-3xl font-extrabold"},(ex.c.la||"—")),(ex.c.ar&&React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-3xl font-extrabold mt-3"},(ex.c.ar))),(ex.c.check&&React.createElement("div",{"className":"mt-2 text-sm text-stone-500"},"Forme à valider.")),React.createElement("div",{"className":"mt-5 flex justify-center"},React.createElement(PlayBtn,{"v":(ex.c),"size":"w-12 h-12 text-xl"})))
+React.createElement(preact.Fragment,null,React.createElement("div",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},"Réponse"),React.createElement("div",{"className":"text-3xl font-extrabold"},(ex.c.la||"—")),(ex.c.ar&&React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-3xl font-extrabold mt-3"},(ex.c.ar))),(ex.c.check&&React.createElement("div",{"className":"mt-2 text-sm text-stone-500"},"Forme à valider.")))
 ):React.createElement("div",{"className":"py-6 text-5xl font-extrabold text-stone-300"},"?")))
-):(ex.kind==="fr2dar"||ex.kind==="dar2fr"||ex.kind==="listen"||ex.kind==="s_fr")?(
+):(ex.kind==="fr2dar"||ex.kind==="dar2fr"||ex.kind==="s_fr")?(
 React.createElement("div",{"className":"grid gap-3"},(ex.opts.map((o,k)=>{
 const isPick=picked!==null;
 const cls=!isPick?"bg-white border-stone-300 hover:bg-[#f7f7f7] hover:border-stone-400 shadow-[0_4px_0_#e5e5e5]"
@@ -466,7 +426,7 @@ const [q,setQ]=useState("");
 const shown=cards.filter(c=>!q||(label(c)+" "+(c.la||"")+" "+(c.ar||"")).toLowerCase().includes(q.toLowerCase()));
 return(
 React.createElement("div",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("div",{"className":"flex items-center gap-3 py-4"},React.createElement("button",{"onClick":(onExit),"aria-label":"Retour","className":"text-2xl text-stone-400"},"←"),React.createElement("h2",{"className":"text-2xl font-extrabold"},(ICONS[UNIT_ORDER.indexOf(unit)]),"  ",(unit))),React.createElement("input",{"value":(q),"onChange":(e=>setQ(e.target.value)),"placeholder":"Rechercher…","className":"w-full mb-4 rounded-2xl border-2 border-stone-300 p-3 outline-none focus:border-[#1cb0f6]"}),React.createElement("div",{"className":"grid gap-2"},(shown.map(c=>(
-React.createElement("div",{"key":(c.i),"className":"flex items-center gap-3 rounded-2xl border-2 border-stone-200 p-3 bg-white"},React.createElement(PlayBtn,{"v":(c),"size":"w-10 h-10"}),React.createElement("div",{"className":"grow"},React.createElement("div",{"className":"font-extrabold"},(c.la||"—"),"  ",(c.ar&&React.createElement("span",{"dir":"rtl","className":"text-stone-500 font-bold"},(c.ar)))),React.createElement("div",{"className":"text-sm text-stone-500"},(label(c))),(c.check&&React.createElement("div",{"className":"text-xs text-stone-400 mt-1"},"Forme à valider.")),(c.ex&&React.createElement("div",{"className":"text-xs text-[#ff9600] mt-1"},(c.ex[0]),"  ",React.createElement("span",{"className":"text-stone-400"},"— ",(c.ex[1]))))))
+React.createElement("div",{"key":(c.i),"className":"rounded-2xl border-2 border-stone-200 p-3 bg-white"},React.createElement("div",{"className":"grow"},React.createElement("div",{"className":"font-extrabold"},(c.la||"—"),"  ",(c.ar&&React.createElement("span",{"dir":"rtl","className":"text-stone-500 font-bold"},(c.ar)))),React.createElement("div",{"className":"text-sm text-stone-500"},(label(c))),(c.check&&React.createElement("div",{"className":"text-xs text-stone-400 mt-1"},"Forme à valider.")),(c.ex&&React.createElement("div",{"className":"text-xs text-[#ff9600] mt-1"},(c.ex[0]),"  ",React.createElement("span",{"className":"text-stone-400"},"— ",(c.ex[1]))))))
 )))),(sents.length>0&&(
 React.createElement("div",{"className":"mt-6"},React.createElement("h3",{"className":"font-extrabold mb-2"},"Phrases d'entraînement"),React.createElement("div",{"className":"grid gap-2"},(sents.map((s,i)=>(
 React.createElement("div",{"key":(i),"className":"rounded-2xl border-2 border-stone-200 p-3 bg-[#f7f7f7]"},React.createElement("div",{"className":"font-bold"},(s.d)),(s.ar&&React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-lg font-bold text-stone-600 mt-1"},(s.ar))),React.createElement("div",{"className":"text-sm text-stone-500"},(s.f)),(s.check&&React.createElement("div",{"className":"text-xs text-stone-400 mt-1"},"Phrase composée, à valider.")))
@@ -479,7 +439,6 @@ const [message,setMessage]=useState("");
 function listen(text,v,i){
 let ok=false;
 if(i!==undefined)ok=playAlphabet(i,()=>setMessage("La lecture audio est indisponible sur cet appareil."));
-else if(v&&AUDIO[v.i])ok=playCard(v,()=>setMessage("La lecture audio est indisponible sur cet appareil."));
 else ok=speak(text);
 setMessage(ok?"":"La lecture audio est indisponible sur cet appareil.");
 }
@@ -578,7 +537,7 @@ function Grammar(){
 return(
 React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Grammaire de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Repères essentiels en arabe algérien translittéré.")),React.createElement("div",{"className":"grid gap-4"},(GRAMMAR.map((g,gi)=>(
 React.createElement("section",{"key":(g.t),"className":"rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"text-lg font-extrabold mb-2"},(g.t)),React.createElement("p",{"className":"text-sm text-stone-600 mb-3"},(g.d)),React.createElement("div",{"className":"grid gap-2"},(g.e.map(([darija,arabic,french],ei)=>(
-React.createElement("div",{"key":(darija),"className":"rounded-xl bg-stone-50 p-3 flex items-center gap-3 justify-between"},React.createElement("div",null,React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-lg font-bold text-stone-600 mt-1"},(arabic)),React.createElement("div",{"className":"text-sm text-stone-500"},(french))),audioButton("gram-"+gi+"-"+ei,GRAMMAR_AUDIO["gram-"+gi+"-"+ei],arabic))
+React.createElement("div",{"key":(darija),"className":"rounded-xl bg-stone-50 p-3"},React.createElement("div",null,React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-lg font-bold text-stone-600 mt-1"},(arabic)),React.createElement("div",{"className":"text-sm text-stone-500"},(french))))
 )))))
 )))),React.createElement("p",{"className":"mt-5 text-xs text-stone-400"},"Repères simplifiés. Les formes varient selon les régions ; les entrées marquées « à valider » dans les leçons restent à confirmer par un locuteur algérien."))
 );
@@ -592,8 +551,8 @@ const forms=tense==="future"&&!verb.future?baseForms.map(x=>["ra7 "+x[0],"رَا
 return(
 React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Conjugaison de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Passé, présent et futur : cinq verbes d’action, être et avoir.")),React.createElement("section",{"className":"mb-5 rounded-2xl bg-stone-50 p-4"},React.createElement("p",{"className":"text-sm text-stone-600"},"Présent et futur partagent l’inaccompli pour les verbes d’action. Dans cet onglet, le futur est écrit en entier avec ra7 devant le verbe : ra7 nkoul, ra7 tkoul. Ghadi peut remplacer ra7 dans l’Ouest, et ghedwa précise « demain »."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Faire utilise dir à l’inaccompli et dar à l’accompli. Tdir peut aussi être prononcé ddir selon les régions."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Imparfait : kane conjugué + verbe à l’inaccompli. Être utilise kane au passé et koun au futur. Avoir place kane au passé, ou koun conjugué au futur, devant 3and conjugué."),React.createElement("p",{"className":"mt-3 text-xs text-stone-400"},"Formes simplifiées en translittération. Variantes régionales possibles ; validation par un locuteur algérien recommandée.")),React.createElement("label",{"className":"block mb-4 text-sm font-extrabold","htmlFor":"verb-select"},"Verbe"),React.createElement("select",{"id":"verb-select","value":(verbIndex),"onChange":(e=>setVerbIndex(Number(e.target.value))),"className":"w-full mb-4 rounded-2xl border-2 border-stone-300 bg-white p-3 outline-none focus:border-[#1cb0f6]"},(VERBS.map((v,i)=>React.createElement("option",{"key":(v.inf),"value":(i)},(v.label)," · ",(v.inf))))),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5","role":"group","aria-label":"Temps"},(TENSES.map(([id,label])=>(
 React.createElement("button",{"key":(id),"type":"button","onClick":(()=>setTense(id)),"aria-pressed":(tense===id),"className":("rounded-xl border-2 p-3 font-extrabold "+(tense===id?"bg-[#ddf4ff] border-[#1cb0f6] text-[#1499d6]":"border-stone-200 text-stone-500"))},(label))
-)))),React.createElement("section",{"className":"rounded-2xl border-2 border-stone-200 overflow-hidden"},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("span",{"dir":"rtl","lang":"ar","className":"text-2xl font-extrabold ml-2"},(verb.ar)),React.createElement("span",{"className":"font-extrabold"},(verb.inf)),React.createElement("span",{"className":"text-sm text-stone-500"}," · ",(verb.label)),audioButton("conj-"+verb.inf+"-inf",CONJ_AUDIO["conj-"+verb.inf+"-inf"],verb.ar)),React.createElement("div",null,(PRONOUNS.map((pronoun,i)=>(
-React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("div",{"className":"flex items-center gap-3"},React.createElement("div",{"className":"text-end"},React.createElement("div",{"className":"text-lg font-extrabold"},(forms[i]&&forms[i][0])),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-base font-bold text-stone-500 mt-0.5"},(forms[i]&&forms[i][1]))),audioButton("conj-"+verb.inf+"-"+tense+"-"+i,CONJ_AUDIO["conj-"+verb.inf+"-"+tense+"-"+i],forms[i]&&forms[i][1])))
+)))),React.createElement("section",{"className":"rounded-2xl border-2 border-stone-200 overflow-hidden"},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("span",{"dir":"rtl","lang":"ar","className":"text-2xl font-extrabold ml-2"},(verb.ar)),React.createElement("span",{"className":"font-extrabold"},(verb.inf)),React.createElement("span",{"className":"text-sm text-stone-500"}," · ",(verb.label))),React.createElement("div",null,(PRONOUNS.map((pronoun,i)=>(
+React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("div",{"className":"text-end"},React.createElement("div",{"className":"text-lg font-extrabold"},(forms[i]&&forms[i][0])),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-base font-bold text-stone-500 mt-0.5"},(forms[i]&&forms[i][1]))))
 ))))))
 );
 }

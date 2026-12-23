@@ -1,0 +1,737 @@
+{
+  "cible": "unité « Salutations & politesse »",
+  "modele": "voxtral-mini-transcribe-3-0",
+  "date": "2026-12-21T15:29:14.254Z",
+  "total": 49,
+  "exacts": 25,
+  "suspects_forts": [
+    "alg-0000",
+    "alg-0032",
+    "alg-0170",
+    "dar-0004",
+    "dar-0043",
+    "dar-0005",
+    "alg-0005",
+    "dar-0023",
+    "alg-0030"
+  ],
+  "suspects_faibles": [
+    "alg-0012",
+    "dar-0044",
+    "dar-0040",
+    "dar-0139",
+    "dar-0136",
+    "dar-0041",
+    "alg-0077",
+    "alg-0009",
+    "b1-001"
+  ],
+  "infos": [
+    "dar-0000",
+    "dar-0002",
+    "dar-0001",
+    "dar-0003",
+    "alg-0011",
+    "dar-0007"
+  ],
+  "erreurs": [],
+  "resultats": [
+    {
+      "id": "alg-0017",
+      "fr": "que la paix soit sur vous (salutation)",
+      "la": "es-salam-u 3leykum",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "السلام عليكم",
+      "transcrit": "السلام عليكم.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "alg-0010",
+      "fr": "merci",
+      "la": "sa7a",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "صحة",
+      "transcrit": "صحة.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "alg-0008",
+      "fr": "bonjour (matin)",
+      "la": "sba7 el-5ir",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "صباح الخير",
+      "transcrit": "صباح الخير.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "alg-0019",
+      "fr": "et que la paix soit sur vous aussi (réponse)",
+      "la": "wa 3leykum es-salam",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "و عليكم السلام",
+      "transcrit": "وعليكم السلام.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "alg-0033",
+      "fr": "dieu merci",
+      "la": "7amdullah",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "الحمد لله",
+      "transcrit": "الحمد لله.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "alg-0000",
+      "fr": "bonne nuit",
+      "la": "leila sa3ida",
+      "exact": false,
+      "latin": false,
+      "gravite": "fort",
+      "variante_retenue": "ليلة سعيدة",
+      "attendu": "ليلة سعيدة",
+      "transcrit": "ليلنا سعيد.",
+      "mots_en_trop": [
+        "ليلنا",
+        "سعيد"
+      ],
+      "mots_manquants": [
+        "ليله",
+        "سعيده"
+      ]
+    },
+    {
+      "id": "alg-0032",
+      "fr": "au revoir",
+      "la": "b9a.i | b9aw 3la 5ir, b es-slama",
+      "exact": false,
+      "latin": false,
+      "gravite": "fort",
+      "variante_retenue": "بقى على خير",
+      "attendu": "بقى على خير",
+      "transcrit": "فالبقى على خير.",
+      "mots_en_trop": [
+        "فالبقي"
+      ],
+      "mots_manquants": [
+        "بقي"
+      ]
+    },
+    {
+      "id": "alg-0014",
+      "fr": "pardon",
+      "la": "sme7 l-i / sem7ey l-i | sem7ou l-i",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "سمح لي",
+      "transcrit": "سمح لي.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "alg-0170",
+      "fr": "félicitations",
+      "la": "mabruk",
+      "exact": false,
+      "latin": false,
+      "gravite": "fort",
+      "variante_retenue": "مابروك",
+      "attendu": "مابروك",
+      "transcrit": "ما براوة؟",
+      "mots_en_trop": [
+        "ما",
+        "براوه"
+      ],
+      "mots_manquants": [
+        "مابروك"
+      ]
+    },
+    {
+      "id": "alg-0012",
+      "fr": "de rien",
+      "la": "bla mziyya",
+      "exact": false,
+      "latin": false,
+      "gravite": "faible",
+      "variante_retenue": "بلا مزيـّة",
+      "attendu": "بلا مزيـّة",
+      "transcrit": "بالمزية.",
+      "mots_en_trop": [
+        "بالمزيه"
+      ],
+      "mots_manquants": [
+        "بلا",
+        "مزيه"
+      ]
+    },
+    {
+      "id": "dar-0038",
+      "fr": "bienvenue",
+      "la": "mar7ba",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "مَرْحْبَا",
+      "transcrit": "مرحبا.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0039",
+      "fr": "bonjour (matin)",
+      "la": "sbaa7 il-5eyr",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "صْبَاحْ الخيرْ",
+      "transcrit": "صباح الخير.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0042",
+      "fr": "ça va merci, et toi ?",
+      "la": "labaas, winta?",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "لَبَاسْ و انْتَ؟",
+      "transcrit": "لباس وأنت؟",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "alg-0020",
+      "fr": "bonsoir, bon après-midi",
+      "la": "mess el-5ir",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "مس الخير",
+      "transcrit": "مس الخير.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0044",
+      "fr": "merci pour ton aide",
+      "la": "ya3teek is-sa7a kee 3aawint-nee",
+      "exact": false,
+      "latin": false,
+      "gravite": "faible",
+      "variante_retenue": "يَعْطيكْ الصَحَّة كي عَاوُنْتْني",
+      "attendu": "يَعْطيكْ الصَحَّة كي عَاوُنْتْني",
+      "transcrit": "يعطيكي الصحة كي عاونتني.",
+      "mots_en_trop": [
+        "يعطيكي"
+      ],
+      "mots_manquants": [
+        "يعطيك"
+      ]
+    },
+    {
+      "id": "dar-0000",
+      "fr": "salut",
+      "la": "saha",
+      "exact": false,
+      "latin": true,
+      "gravite": "info",
+      "attendu": "صَحَ",
+      "transcrit": "साहा",
+      "mots_en_trop": [],
+      "mots_manquants": [],
+      "note": "transcrit en alphabet latin — comparaison arabe impossible"
+    },
+    {
+      "id": "dar-0004",
+      "fr": "merci",
+      "la": "sa7a",
+      "exact": false,
+      "latin": false,
+      "gravite": "fort",
+      "variante_retenue": "صَحَ",
+      "attendu": "صَحَ",
+      "transcrit": "ساحة.",
+      "mots_en_trop": [
+        "ساحه"
+      ],
+      "mots_manquants": [
+        "صح"
+      ]
+    },
+    {
+      "id": "dar-0040",
+      "fr": "au revoir",
+      "la": "tib9a 3ala 5eyr",
+      "exact": false,
+      "latin": false,
+      "gravite": "faible",
+      "variante_retenue": "تْبْقَ عْلَ خيرْ",
+      "attendu": "تْبْقَ عْلَ خيرْ",
+      "transcrit": "تبقى على خير.",
+      "mots_en_trop": [
+        "تبقي",
+        "علي"
+      ],
+      "mots_manquants": [
+        "تبق",
+        "عل"
+      ]
+    },
+    {
+      "id": "dar-0043",
+      "fr": "enchanté de te rencontrer",
+      "la": "ma3reefit 5eyr",
+      "exact": false,
+      "latin": false,
+      "gravite": "fort",
+      "variante_retenue": "مَعْرِفِتْ خيرْ",
+      "attendu": "مَعْرِفِتْ خيرْ",
+      "transcrit": "معرفة خير.",
+      "mots_en_trop": [
+        "معرفه"
+      ],
+      "mots_manquants": [
+        "معرفت"
+      ]
+    },
+    {
+      "id": "dar-0002",
+      "fr": "merci beaucoup / félicitations",
+      "la": "oo-raasik",
+      "exact": false,
+      "latin": true,
+      "gravite": "info",
+      "attendu": "اورَاسَكْ",
+      "transcrit": "Ura sik.",
+      "mots_en_trop": [],
+      "mots_manquants": [],
+      "note": "transcrit en alphabet latin — comparaison arabe impossible"
+    },
+    {
+      "id": "dar-0001",
+      "fr": "s'il te plaît",
+      "la": "ta3iishi",
+      "exact": false,
+      "latin": true,
+      "gravite": "info",
+      "attendu": "تعيشي",
+      "transcrit": "Taisi.",
+      "mots_en_trop": [],
+      "mots_manquants": [],
+      "note": "transcrit en alphabet latin — comparaison arabe impossible"
+    },
+    {
+      "id": "dar-0006",
+      "fr": "excuse-moi / pardon",
+      "la": "ismahh li",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "اسمح لي",
+      "transcrit": "اسمح لي.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0145",
+      "fr": "non merci",
+      "la": "lala sa7a",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "لا صحة",
+      "transcrit": "لا، صحة.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0146",
+      "fr": "oui s'il te plaît",
+      "la": "ih sa7a",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "إيه صحة",
+      "transcrit": "إيه صحة؟",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0003",
+      "fr": "félicitations",
+      "la": "mabruuk",
+      "exact": false,
+      "latin": true,
+      "gravite": "info",
+      "attendu": "مبروك",
+      "transcrit": "Мабрук.",
+      "mots_en_trop": [],
+      "mots_manquants": [],
+      "note": "transcrit en alphabet latin — comparaison arabe impossible"
+    },
+    {
+      "id": "dar-0137",
+      "fr": "c'était agréable de te parler",
+      "la": "9asserna mli7",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "قصرنا مليح",
+      "transcrit": "قصرنا مليح.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0139",
+      "fr": "ça ne fait rien",
+      "la": "ma3liche",
+      "exact": false,
+      "latin": false,
+      "gravite": "faible",
+      "variante_retenue": "معليش",
+      "attendu": "معليش",
+      "transcrit": "معلش؟",
+      "mots_en_trop": [
+        "معلش"
+      ],
+      "mots_manquants": [
+        "معليش"
+      ]
+    },
+    {
+      "id": "alg-0011",
+      "fr": "ça va",
+      "la": "la-bas, b khir",
+      "exact": false,
+      "latin": true,
+      "gravite": "info",
+      "attendu": "لاباس",
+      "transcrit": "Dibas.",
+      "mots_en_trop": [],
+      "mots_manquants": [],
+      "note": "transcrit en alphabet latin — comparaison arabe impossible"
+    },
+    {
+      "id": "alg-0034",
+      "fr": "réponse à \"bsa7tek\"",
+      "la": "yesselmek",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "يسلمك",
+      "transcrit": "يسلمك.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0012",
+      "fr": "bonne nuit",
+      "la": "tasbi-hu ala 5ayr",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "تصبح على خير",
+      "transcrit": "تصبح على خير.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0135",
+      "fr": "dis bonjour à ton père",
+      "la": "sallem 3la bebek.",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "سلم على باباك",
+      "transcrit": "سلم على باباك.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0136",
+      "fr": "dis à ta mère de prendre soin d'elle",
+      "la": "9oll lyemmak tethalla.",
+      "exact": false,
+      "latin": false,
+      "gravite": "faible",
+      "variante_retenue": "قول ليمّاك تتحلّى",
+      "attendu": "قول ليمّاك تتحلّى",
+      "transcrit": "قول لياماك تتحلّى.",
+      "mots_en_trop": [
+        "لياماك"
+      ],
+      "mots_manquants": [
+        "ليماك"
+      ]
+    },
+    {
+      "id": "dar-0041",
+      "fr": "comment vas-tu ?",
+      "la": "waash raak? (m) / waash raaki (f)",
+      "exact": false,
+      "latin": false,
+      "gravite": "faible",
+      "variante_retenue": "وَاشْ رَاكْ؟",
+      "attendu": "وَاشْ رَاكْ؟ (m) / وَاشْ رَاكِ؟ (f)",
+      "transcrit": "واشرك.",
+      "mots_en_trop": [
+        "واشرك"
+      ],
+      "mots_manquants": [
+        "واش",
+        "راك"
+      ]
+    },
+    {
+      "id": "alg-0015",
+      "fr": "bon appétit ; profite",
+      "la": "bsa7t-ek",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "بصحتك",
+      "transcrit": "بصحتك.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "alg-0048",
+      "fr": "bon appétit (pl.)",
+      "la": "bsa7tkum",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "بصحتكم",
+      "transcrit": "بصحتكم.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "alg-0077",
+      "fr": "c'est pas grave",
+      "la": "ma3lich",
+      "exact": false,
+      "latin": false,
+      "gravite": "faible",
+      "variante_retenue": "ماعليش",
+      "attendu": "ماعليش",
+      "transcrit": "معليش.",
+      "mots_en_trop": [
+        "معليش"
+      ],
+      "mots_manquants": [
+        "ماعليش"
+      ]
+    },
+    {
+      "id": "alg-0009",
+      "fr": "ça va ?",
+      "la": "wach rak.i",
+      "exact": false,
+      "latin": false,
+      "gravite": "faible",
+      "variante_retenue": "واش راك",
+      "attendu": "واش راك",
+      "transcrit": "واشرك.",
+      "mots_en_trop": [
+        "واشرك"
+      ],
+      "mots_manquants": [
+        "واش",
+        "راك"
+      ]
+    },
+    {
+      "id": "dar-0005",
+      "fr": "ok / d'accord",
+      "la": "ma3leeh",
+      "exact": false,
+      "latin": false,
+      "gravite": "fort",
+      "variante_retenue": "معليه",
+      "attendu": "معليه",
+      "transcrit": "معلي.",
+      "mots_en_trop": [
+        "معلي"
+      ],
+      "mots_manquants": [
+        "معليه"
+      ]
+    },
+    {
+      "id": "alg-0005",
+      "fr": "non",
+      "la": "lala",
+      "exact": false,
+      "latin": false,
+      "gravite": "fort",
+      "variante_retenue": "لالا",
+      "attendu": "لالا",
+      "transcrit": "لا، لن.",
+      "mots_en_trop": [
+        "لا",
+        "لن"
+      ],
+      "mots_manquants": [
+        "لالا"
+      ]
+    },
+    {
+      "id": "dar-0008",
+      "fr": "non",
+      "la": "laala",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "لاَلاَ",
+      "transcrit": "لا، لا.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0023",
+      "fr": "ok, pas de problème",
+      "la": "ma3leeh maa kaash mooshkil",
+      "exact": false,
+      "latin": false,
+      "gravite": "fort",
+      "variante_retenue": "معليه ما كَاشْ مُشْكِلْ",
+      "attendu": "معليه ما كَاشْ مُشْكِلْ",
+      "transcrit": "معلي ما كاش مشكل.",
+      "mots_en_trop": [
+        "معلي"
+      ],
+      "mots_manquants": [
+        "معليه"
+      ]
+    },
+    {
+      "id": "dar-0141",
+      "fr": "je suis content pour toi",
+      "la": "fra7tlek",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "فرحتلك",
+      "transcrit": "فرحت لك.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "dar-0011",
+      "fr": "pas de souci",
+      "la": "maa taklaksh (m) / maa taklakeesh (f)",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "ما تقلقش (m) / ما تقلقيش (f)",
+      "transcrit": "ما تقلقش.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "alg-0030",
+      "fr": "oui avec plaisir",
+      "la": "ih sa7a",
+      "exact": false,
+      "latin": false,
+      "gravite": "fort",
+      "variante_retenue": "إيه صحة",
+      "attendu": "إيه صحة",
+      "transcrit": "إي صحت.",
+      "mots_en_trop": [
+        "اي",
+        "صحت"
+      ],
+      "mots_manquants": [
+        "ايه",
+        "صحه"
+      ]
+    },
+    {
+      "id": "b1-001",
+      "fr": "comment dit-on … en darija ?",
+      "la": "kifash n9awlu … b-d-darija ?",
+      "exact": false,
+      "latin": false,
+      "gravite": "faible",
+      "variante_retenue": "كيفاش نقولو … بالدارجة؟",
+      "attendu": "كيفاش نقولو … بالدارجة؟",
+      "transcrit": "كيف شنقولوا بالدارجة؟",
+      "mots_en_trop": [
+        "كيف",
+        "شنقولوا"
+      ],
+      "mots_manquants": [
+        "كيفاش",
+        "نقولو"
+      ]
+    },
+    {
+      "id": "dar-0007",
+      "fr": "oui",
+      "la": "eeh",
+      "exact": false,
+      "latin": true,
+      "gravite": "info",
+      "attendu": "إيهْ",
+      "transcrit": "Eh.",
+      "mots_en_trop": [],
+      "mots_manquants": [],
+      "note": "transcrit en alphabet latin — comparaison arabe impossible"
+    },
+    {
+      "id": "b1-004",
+      "fr": "je voudrais…",
+      "la": "n7ebb…",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "نحب…",
+      "transcrit": "نحب.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "b1-003",
+      "fr": "peux-tu répéter ?",
+      "la": "9der t3awed ?",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "قدر تعاود؟",
+      "transcrit": "قدر تعاود؟",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    },
+    {
+      "id": "b1-002",
+      "fr": "je ne sais pas",
+      "la": "ma n3refsh",
+      "exact": true,
+      "latin": false,
+      "gravite": null,
+      "attendu": "ما نعرفش",
+      "transcrit": "ما نعرفش.",
+      "mots_en_trop": [],
+      "mots_manquants": []
+    }
+  ]
+}

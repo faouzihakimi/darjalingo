@@ -20,7 +20,8 @@ const SRC = path.join(ROOT, 'darjalingo_src');
 const MODEL = 'voxtral-mini-tts-3-0';
 const VOICE = process.env.TTS_VOICE || 'voice_479';
 const CONCURRENCY = 5;
-const FORCE = process.argv.includes('--force');
+const ONLY = process.argv.slice(2).filter(a => a !== '--force');
+const FORCE = process.argv.includes('--force') || ONLY.length > 0;
 
 /* ---------- clé API (jamais affichée) ---------- */
 const envText = fs.readFileSync(path.join(ROOT, '.env'), 'utf8');
@@ -54,7 +55,22 @@ for (const v of VERBS) {
     });
   }
 }
+const allItems = items.slice();
+items.length = 0;
+items.push(...(ONLY.length ? allItems.filter(i => ONLY.includes(i.id)) : allItems));
+if (ONLY.length) console.log(`Filtre : ${items.length} fichier(s) ciblé(s) sur ${allItems.length}`);
 console.log(`Manifeste : ${items.length} textes (${items.filter(i => i.bucket === 'grammar').length} grammaire, ${items.filter(i => i.bucket === 'conjugation').length} conjugaison)`);
+
+/* ---------- lexique de prononciation darija (phoneme_hints) ---------- */
+const hintsPath = path.join(HERE, 'phoneme-hints.json');
+const HINTS = fs.existsSync(hintsPath) ? JSON.parse(fs.readFileSync(hintsPath, 'utf8')) : {};
+function hintsFor(input) {
+  const out = {};
+  for (const w of input.split(/[\s،,.!?؟…«»"'()\-]+/).filter(Boolean)) {
+    if (HINTS[w] && !w.startsWith('_')) out[w] = HINTS[w];
+  }
+  return Object.keys(out).length ? out : undefined;
+}
 
 /* ---------- synthèse ---------- */
 function relPath(item) { return `audio/${item.bucket}/${item.id}.mp3`; }
@@ -63,12 +79,13 @@ async function synth(item) {
   const file = path.join(SRC, relPath(item));
   if (!FORCE && fs.existsSync(file) && fs.statSync(file).size > 100) return { id: item.id, skipped: true };
   fs.mkdirSync(path.dirname(file), { recursive: true });
+  const hints = hintsFor(item.ar);
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
       const res = await fetch('https://api.mistral.ai/v1/audio/speech', {
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, input: item.ar, voice_id: VOICE, response_format: 'mp3' })
+        body: JSON.stringify({ model: MODEL, input: item.ar, voice_id: VOICE, ...(hints ? { phoneme_hints: hints } : {}), response_format: 'mp3' })
       });
       if (res.status === 429 || res.status >= 500) throw new Error('HTTP ' + res.status + ' (réessai)');
       if (!res.ok) throw new Error('HTTP ' + res.status + ' : ' + (await res.text()).slice(0, 200));

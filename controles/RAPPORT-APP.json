@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-21T15:16:42.137Z",
+  "date": "2026-12-23T15:46:44.540Z",
   "node": "v22.14.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 49,
-  "reussis": 49,
+  "total": 44,
+  "reussis": 44,
   "echoues": 0,
   "resultats": [
     {
@@ -22,14 +22,14 @@
       "detail": ""
     },
     {
-      "name": "Structures de base (tableaux + audio.vocab/alphabet)",
+      "name": "Structures de base (tableaux + audio.alphabet)",
       "ok": true,
       "detail": ""
     },
     {
       "name": "Identifiants de fiches uniques",
       "ok": true,
-      "detail": "666 fiches"
+      "detail": "671 fiches"
     },
     {
       "name": "Manifeste audio : motif de fichier valide (miroir bootstrap.js)",
@@ -39,7 +39,7 @@
     {
       "name": "Thèmes des fiches présents dans unit-order.json",
       "ok": true,
-      "detail": "666 fiches OK"
+      "detail": "671 fiches OK"
     },
     {
       "name": "Index de leçon ls dans [0, 665]",
@@ -52,11 +52,6 @@
       "detail": "28 lettres OK"
     },
     {
-      "name": "Chaque fiche vocab a une entrée audio",
-      "ok": true,
-      "detail": "666 fiches couvertes"
-    },
-    {
       "name": "Fiches : aucune forme « h-der » (trait d'union) restante",
       "ok": true,
       "detail": ""
@@ -67,14 +62,9 @@
       "detail": ""
     },
     {
-      "name": "Audio grammaire/conjugaison déclarés (14 + 175)",
+      "name": "Intégrité audio alphabet (sha256 + taille des fichiers)",
       "ok": true,
-      "detail": "14 grammaire, 175 conjugaison"
-    },
-    {
-      "name": "Intégrité audio (sha256 + taille des fichiers)",
-      "ok": true,
-      "detail": "666 mp3 vocab + 28 opus alphabet + 189 mp3 grammaire/conjugaison vérifiés"
+      "detail": "28 opus alphabet vérifiés"
     },
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
@@ -85,11 +75,6 @@
       "name": "Grammaire : exemple « Wassmek? » rendu en واش سميتك؟",
       "ok": true,
       "detail": ""
-    },
-    {
-      "name": "Grammaire : 14 boutons audio rendus (un par exemple)",
-      "ok": true,
-      "detail": "14 boutons"
     },
     {
       "name": "Grammaire : ancienne graphie واسمك؟ absente",
@@ -132,9 +117,9 @@
       "detail": ""
     },
     {
-      "name": "Conjugaison : bouton infinitif + 8 boutons de formes rendus",
+      "name": "Conjugaison : aucun bouton audio résiduel",
       "ok": true,
-      "detail": "9 boutons"
+      "detail": ""
     },
     {
       "name": "Conjugaison : passé de « parler » affiché (هَدَرْتْ)",
@@ -163,11 +148,6 @@
     },
     {
       "name": "Aller (passé) : infinitif راح affiché",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (passé) : boutons audio conj-ra7-past-* rendus",
       "ok": true,
       "detail": ""
     },
@@ -208,11 +188,6 @@
     },
     {
       "name": "Aller (futur) : ancienne graphie رَايح absente",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (futur) : bouton audio conj-ra7-future-0 rendu (رَاحْ + présent)",
       "ok": true,
       "detail": ""
     },
