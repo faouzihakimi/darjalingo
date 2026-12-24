@@ -1,4 +1,0 @@
-{
-  "_comment": "Lexique de prononciation darija pour Mistral TTS (paramètre phoneme_hints, phonèmes API). Clé = mot tel qu'il apparaît dans le texte arabe envoyé au TTS ; valeur = liste de phonèmes. Utilisé par controles/regenerer-audio-vocab.mjs et controles/generate-tts-audio.mjs. but : éviter le tanwin MSA (« -an/-un ») et forcer les réalisations darija.",
-  "ليلة": ["l", "eɪ", "l", "a"]
-}
