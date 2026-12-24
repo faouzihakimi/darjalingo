@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification doublons — Chapitre 1</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 0 auto; padding: 1rem; background: #fafaf9; color: #1c1917; }
+  h1 { font-size: 1.4rem; }
+  .stats { background: #fff; border: 2px solid #e7e5e4; border-radius: .5rem; padding: .75rem; margin-bottom: 1rem; }
+  .group { background: #fff; border: 2px solid #e7e5e4; border-radius: 1rem; padding: 1rem; margin-bottom: 1rem; }
+  .group.critical { border-color: #ff4b4b; background: #fff5f5; }
+  .group.warning { border-color: #f59e0b; background: #fffbeb; }
+  .group h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+  .group .type { font-size: .8rem; font-weight: 700; padding: .2rem .5rem; border-radius: .3rem; display: inline-block; margin-bottom: .5rem; }
+  .type.critical { background: #ff4b4b; color: #fff; }
+  .type.warning { background: #f59e0b; color: #fff; }
+  .type.info { background: #84d813; color: #fff; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .75rem; margin-top: .75rem; }
+  .card { border: 2px solid #e7e5e4; border-radius: .75rem; padding: .75rem; background: #fafaf9; cursor: pointer; transition: all .2s; }
+  .card:hover { border-color: #84d813; }
+  .card.selected { border-color: #84d813; background: #f0fdf4; box-shadow: 0 0 0 3px #84d81333; }
+  .card .top { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; }
+  .card .id { font-weight: 800; font-size: .9rem; color: #57534e; }
+  .card .fr { font-weight: 700; flex: 1; }
+  .card .ar { direction: rtl; font-size: 1.2rem; font-weight: 700; color: #57534e; margin: .5rem 0; }
+  .card .la { color: #78716c; font-size: .9rem; }
+  button.play { border: 0; border-radius: 999px; background: #84d813; color: #fff; width: 2.2rem; height: 2.2rem; font-size: 1rem; cursor: pointer; flex-shrink: 0; }
+  button.play:hover { background: #6cb80a; }
+  button.play:active { transform: scale(0.95); }
+  .badge { display: inline-block; padding: .2rem .5rem; border-radius: .3rem; font-size: .75rem; font-weight: 700; margin-top: .5rem; }
+  .badge.keep { background: #84d813; color: #fff; }
+  .actions { background: #fff; border-top: 2px solid #e7e5e4; padding: 1rem; margin-top: 1rem; }
+  #export { width: 100%; white-space: pre-wrap; font-family: monospace; font-size: .8rem; background: #f5f5f4; border: 1px solid #d6d3d1; border-radius: .5rem; padding: .6rem; min-height: 6rem; margin-top: .5rem; }
+  button.action { border: 0; border-radius: .5rem; padding: .6rem 1.2rem; font-weight: 700; cursor: pointer; margin-right: .5rem; }
+  button.copy { background: #84d813; color: #fff; }
+  button.reset { background: #e7e5e4; color: #57534e; }
+  .error { color: #ff4b4b; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Vérification doublons — Chapitre 1 : Salutations &amp; politesse</h1>
+<div class="stats" id="stats">Chargement…</div>
+<div id="groups"></div>
+<div class="actions">
+  <button class="action copy" id="copy">Copier les décisions (JSON)</button>
+  <button class="action reset" id="reset">Réinitialiser</button>
+  <div id="export"></div>
+</div>
+<script>
+const CH1 = 'Salutations & politesse';
+let VOCAB = [], AUDIO = {};
+const decisions = JSON.parse(localStorage.getItem('doublons-ch1-decisions') || '{}');
+
+const DUPLICATE_GROUPS = [
+  {
+    id: 'sa7a-critique',
+    type: 'critical',
+    label: 'CRITIQUE : même arabe + arabizi, sens différents',
+    ids: ['dar-0000', 'dar-0004', 'alg-0010'],
+    question: 'dar-0000="salut" et dar-0004="merci" ont le MÊME arabe (صَحَ) et MÊME arabizi (sa7a). alg-0010="merci" a un arabe différent (صحة) mais le même arabizi. Laquelle garder ?'
+  },
+  {
+    id: 'ih-sa7a',
+    type: 'critical',
+    label: 'CRITIQUE : quasi-identiques',
+    ids: ['dar-0146', 'alg-0030'],
+    question: 'dar-0146="oui s\'il te plaît" et alg-0030="oui avec plaisir" ont le MÊME arabe (إيه صحة) et MÊME arabizi (ih sa7a). Laquelle garder ?'
+  },
+  {
+    id: 'bonjour-matin',
+    type: 'warning',
+    label: 'WARNING : même sens, arabe avec/sans diacritiques',
+    ids: ['alg-0008', 'dar-0039'],
+    question: 'alg-0008 et dar-0039 : même sens "bonjour (matin)", même arabizi (sba7 el-5ir). alg-0008=صباح الخير (sans diacritiques), dar-0039=صْبَاحْ الخيرْ (avec diacritiques). Laquelle garder ?'
+  },
+  {
+    id: 'non',
+    type: 'warning',
+    label: 'WARNING : même sens, arabe avec/sans diacritiques',
+    ids: ['alg-0005', 'dar-0008'],
+    question: 'alg-0005 et dar-0008 : même sens "non", même arabizi (lala). alg-0005=لالا (sans diacritiques), dar-0008=لاَلاَ (avec diacritiques). Laquelle garder ?'
+  },
+  {
+    id: 'au-revoir',
+    type: 'info',
+    label: 'INFO : deux expressions différentes (variantes légitimes)',
+    ids: ['alg-0032', 'dar-0040'],
+    question: 'alg-0032="au revoir" ( بقى على خير / b9a 3la 5ir) et dar-0040="au revoir" (تْبْقَ عْلَ خيرْ / tib9a 3ala 5eyr). DEUX façons différentes. Garder les deux ?'
+  },
+  {
+    id: 'bonne-nuit',
+    type: 'info',
+    label: 'INFO : deux expressions différentes (variantes légitimes)',
+    ids: ['alg-0000', 'dar-0012'],
+    question: 'alg-0000="bonne nuit" (ليلة سعيدة / leila sa3ida) et dar-0012="bonne nuit" (تصبح على خير / tasbi-hu ala 5ayr). DEUX façons différentes. Garder les deux ?'
+  },
+  {
+    id: 'ca-va',
+    type: 'info',
+    label: 'INFO : variante m/f documentée',
+    ids: ['alg-0009', 'alg-0009b'],
+    question: 'alg-0009="ça va ?" (wach rak, masculin) et alg-0009b="ça va ?" (wach raki, féminin). Variante documentée. Garder les deux ?'
+  },
+  {
+    id: 'felicitations',
+    type: 'info',
+    label: 'INFO : orthographe différente',
+    ids: ['alg-0170', 'dar-0003'],
+    question: 'alg-0170="félicitations" (مابروك / mabruk) et dar-0003="félicitations" (مبروك / mabruuk). Orthographe différente. Garder les deux ?'
+  }
+];
+
+async function load() {
+  try {
+    const [v, a] = await Promise.all([
+      fetch('../darjalingo_src/data/vocab.json').then(r => r.json()),
+      fetch('../darjalingo_src/data/audio.json').then(r => r.json())
+    ]);
+    VOCAB = v; AUDIO = a.vocab || {};
+    render();
+  } catch (e) {
+    document.getElementById('stats').innerHTML = '<span class="error">Erreur de chargement : ' + e.message + '</span>';
+  }
+}
+
+function getCard(id) {
+  return VOCAB.find(v => v.i === id);
+}
+
+function playAudio(id) {
+  const src = '../darjalingo_src/audio/vocab/' + id + '.mp3';
+  const audio = new Audio(src);
+  audio.play().catch(e => {
+    console.error('Erreur audio ' + id + ':', e);
+    alert('Impossible de lire l\'audio ' + id + ' : ' + e.message);
+  });
+}
+
+function render() {
+  const groupsEl = document.getElementById('groups');
+  groupsEl.innerHTML = '';
+  
+  let totalCards = 0, decidedGroups = 0;
+  
+  for (const group of DUPLICATE_GROUPS) {
+    totalCards += group.ids.length;
+    const decision = decisions[group.id];
+    if (decision) decidedGroups++;
+    
+    const groupEl = document.createElement('div');
+    groupEl.className = `group ${group.type}`;
+    
+    const cardsHtml = group.ids.map(id => {
+      const card = getCard(id);
+      if (!card) return `<div class="card"><span class="error">${id} introuvable</span></div>`;
+      const isSelected = decision && decision.keep === id;
+      return `
+        <div class="card ${isSelected ? 'selected' : ''}" data-id="${id}" data-group="${group.id}">
+          <div class="top">
+            <button class="play" data-id="${id}" title="Écouter">🔊</button>
+            <span class="id">${id}</span>
+            <span class="fr">${escapeHtml(card.fr)}</span>
+          </div>
+          <div class="ar">${escapeHtml(card.ar || '')}</div>
+          <div class="la">${escapeHtml(card.la || '')}</div>
+          ${isSelected ? '<span class="badge keep">✓ GARDER</span>' : ''}
+        </div>
+      `;
+    }).join('');
+    
+    groupEl.innerHTML = `
+      <span class="type ${group.type}">${group.label}</span>
+      <h2>${group.ids.join(' vs ')}</h2>
+      <p style="font-size:.9rem;color:#57534e">${escapeHtml(group.question)}</p>
+      <div class="cards">${cardsHtml}</div>
+    `;
+    
+    groupsEl.appendChild(groupEl);
+  }
+  
+  document.getElementById('stats').innerHTML = `
+    <strong>${DUPLICATE_GROUPS.length} groupes</strong> — ${totalCards} fiches — ${decidedGroups}/${DUPLICATE_GROUPS.length} décidés
+  `;
+  
+  // Événements : clic sur carte = sélectionner
+  groupsEl.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('button.play')) return;
+      const id = card.dataset.id;
+      const groupId = card.dataset.group;
+      if (!id || !groupId) return;
+      if (decisions[groupId] && decisions[groupId].keep === id) {
+        delete decisions[groupId];
+      } else {
+        const group = DUPLICATE_GROUPS.find(g => g.id === groupId);
+        decisions[groupId] = { keep: id, remove: group.ids.filter(x => x !== id) };
+      }
+      localStorage.setItem('doublons-ch1-decisions', JSON.stringify(decisions));
+      render();
+    });
+  });
+  
+  // Événements : bouton play
+  groupsEl.querySelectorAll('button.play').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      playAudio(btn.dataset.id);
+    });
+  });
+  
+  refreshExport();
+}
+
+function refreshExport() {
+  const out = Object.entries(decisions).map(([groupId, d]) => {
+    const keepCard = getCard(d.keep);
+    return {
+      group: groupId,
+      keep: d.keep,
+      keep_fr: keepCard ? keepCard.fr : null,
+      remove: d.remove
+    };
+  });
+  document.getElementById('export').textContent = JSON.stringify({ decisions: out }, null, 2);
+}
+
+document.getElementById('copy').onclick = () => {
+  navigator.clipboard.writeText(document.getElementById('export').textContent).then(() => {
+    document.getElementById('copy').textContent = 'Copié !';
+    setTimeout(() => document.getElementById('copy').textContent = 'Copier les décisions (JSON)', 2000);
+  });
+};
+
+document.getElementById('reset').onclick = () => {
+  if (confirm('Effacer toutes les décisions ?')) {
+    localStorage.removeItem('doublons-ch1-decisions');
+    location.reload();
+  }
+};
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+load();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23T16:48:31.001Z",
+  "date": "2026-12-24T10:04:41.981Z",
   "node": "v22.14.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
   "total": 45,
@@ -29,7 +29,7 @@
     {
       "name": "Identifiants de fiches uniques",
       "ok": true,
-      "detail": "672 fiches"
+      "detail": "664 fiches"
     },
     {
       "name": "Manifeste audio : motif de fichier valide (miroir bootstrap.js)",
@@ -39,7 +39,7 @@
     {
       "name": "Thèmes des fiches présents dans unit-order.json",
       "ok": true,
-      "detail": "672 fiches OK"
+      "detail": "664 fiches OK"
     },
     {
       "name": "Index de leçon ls dans [0, 665]",
@@ -64,7 +64,7 @@
     {
       "name": "Intégrité audio (sha256 + taille des fichiers)",
       "ok": true,
-      "detail": "204 fichiers vérifiés (176 vocab + 28 alphabet)"
+      "detail": "196 fichiers vérifiés (168 vocab + 28 alphabet)"
     },
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
@@ -229,7 +229,7 @@
     {
       "name": "UnitBrowser : boutons 🔊 uniquement sur les fiches avec audio",
       "ok": true,
-      "detail": "51 boutons pour 51 fiches avec audio dans l'unité"
+      "detail": "43 boutons pour 43 fiches avec audio dans l'unité"
     }
   ]
 }

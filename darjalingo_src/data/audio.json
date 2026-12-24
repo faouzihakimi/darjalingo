@@ -1,1 +1,986 @@
-{"vocab":{"alg-0000":{"file":"audio/vocab/alg-0000.mp3","sha256":"32b3f1b107bda323463846a6fa4915a63f3cd595d6e418e80833834a8bda99d2","bytes":15980},"alg-0009":{"file":"audio/vocab/alg-0009.mp3","sha256":"3fbc43310c56cec17809cf5f260ec652ca041aeff27a874093c13b78ed15f35e","bytes":6380},"alg-0002":{"file":"audio/vocab/alg-0002.mp3","sha256":"bed777023d9075029402d5161ac0e9bc25d48df3d6073da9174d2c9a1700061e","bytes":6003},"alg-0007":{"file":"audio/vocab/alg-0007.mp3","sha256":"af9ce4f2aacc26bcae6e52d3188ed0a955b2dc09dc952c02f61a057bd973674f","bytes":4268},"alg-0009b":{"file":"audio/vocab/alg-0009b.mp3","sha256":"0e7aec38f5167feb12b32c375f3bd5b9ac1c054eb133316b7436ec789d2d2c3a","bytes":6956},"alg-0010":{"file":"audio/vocab/alg-0010.mp3","sha256":"60191c39b748868fa331f7ef917a8c77ad910a2a2a5f1f70b4e312bdce372e74","bytes":23869},"alg-0011":{"file":"audio/vocab/alg-0011.mp3","sha256":"5c17004f1f428c6a4c0f1a0ce28771305caa63ee966a755f2ec5a017269d9445","bytes":7148},"alg-0012":{"file":"audio/vocab/alg-0012.mp3","sha256":"797196ab5e833460ba170f2ea27ed94c98fcbc94b78a98036647a47610b706c4","bytes":6380},"alg-0013":{"file":"audio/vocab/alg-0013.mp3","sha256":"50e5f14b567274a6e5c9498d1e60880de526698abb179b762374f9e52175736a","bytes":4660},"alg-0014":{"file":"audio/vocab/alg-0014.mp3","sha256":"2e1d1284c371396f67b8106331c9c59b4eb563208c0871ff1a814cd449be2e94","bytes":18100},"alg-0016":{"file":"audio/vocab/alg-0016.mp3","sha256":"4c9c1519c3868b2552d682576cb373ebfbb992156bcb092d9a1eba891542af7c","bytes":9836},"alg-0017":{"file":"audio/vocab/alg-0017.mp3","sha256":"645e097440dcd98a50ab0c74868ae89ae574a89832bd005f756a518e5e0ecf9e","bytes":11564},"alg-0018":{"file":"audio/vocab/alg-0018.mp3","sha256":"b4ede5072a60f6f788af9385446db2f04f501652bc5c3a5738ec1cf74068ab12","bytes":5420},"alg-0020":{"file":"audio/vocab/alg-0020.mp3","sha256":"ed5eb1d206be9304c038f670d8c863233bea9c7deee94227f0e673c98e64f4cc","bytes":6173},"alg-0021":{"file":"audio/vocab/alg-0021.mp3","sha256":"a47b235d3bb2ec5cb2b935b86ed4a25dcb8127606db2a60aa101326216a579a6","bytes":5228},"alg-0022":{"file":"audio/vocab/alg-0022.mp3","sha256":"16df1d3518670e16836a43173e21ead03fe4246b960a92600595ea6a00952e97","bytes":5483},"alg-0024":{"file":"audio/vocab/alg-0024.mp3","sha256":"03ec9bb850fcc05545d20b5022a6444f400e177193da364bfc33e0dde2240d93","bytes":5420},"alg-0027":{"file":"audio/vocab/alg-0027.mp3","sha256":"c1870c66c8c26fc442a874baa86e8ac9b362167e835fa191ca1389f78a5420a4","bytes":5401},"alg-0028":{"file":"audio/vocab/alg-0028.mp3","sha256":"23db6147f2ffe6326d7b999b16e06f656daed6d5dad2ef1fb680489cc4423851","bytes":5593},"alg-0029":{"file":"audio/vocab/alg-0029.mp3","sha256":"1002b4df9378b5b6f4e0376dddf95cd86268b0cae67d8a2c5342ec574d2695db","bytes":14081},"alg-0032":{"file":"audio/vocab/alg-0032.mp3","sha256":"65cf3569e6ba9eb9b306d08a8701fd22c8df35df6c66ae84f088824b68766da6","bytes":36157},"alg-0035":{"file":"audio/vocab/alg-0035.mp3","sha256":"a76f28ab801dc1cc7c3032ee9d87a7e64141def355a4fda40ac8089a700bc90d","bytes":6196},"alg-0036":{"file":"audio/vocab/alg-0036.mp3","sha256":"0e564e54d373cfe6e150fcd310f74e9bfd1adb02a6bce0cd456f7e0fd0f0d7f7","bytes":4660},"alg-0037":{"file":"audio/vocab/alg-0037.mp3","sha256":"bc0307c3fd91ec4d9c05e8409b287365a73adb6dbaf942d4ff8262c80bc84af9","bytes":5811},"alg-0039":{"file":"audio/vocab/alg-0039.mp3","sha256":"f2c856b75c8bcccc653e77086d6d04c441391f5c7f8f9e84a41943c38e9bb89e","bytes":10995},"alg-0040":{"file":"audio/vocab/alg-0040.mp3","sha256":"7792cbccd60dcd07ec7335672c39009df32d1025ec32e78aa89810d10ca9cd35","bytes":10804},"alg-0042":{"file":"audio/vocab/alg-0042.mp3","sha256":"d40283681b163cbf2ae0bdf048a600543a17fc78d0c06608529f3c72afaebbb6","bytes":5482},"alg-0043":{"file":"audio/vocab/alg-0043.mp3","sha256":"c8c2cff0bd102f3f7952d0bb2ad76203352d967b22548c39ba1ef25bc69acdde","bytes":5482},"alg-0044":{"file":"audio/vocab/alg-0044.mp3","sha256":"00ba5fb9d58eca53bb1f174c57032e8356ac23375a60648f130c41fc24930cb9","bytes":5810},"alg-0045":{"file":"audio/vocab/alg-0045.mp3","sha256":"9908674af80fed3ea378f52c76f9b1c0df5d236e731a1f9654ed0fde61480dd8","bytes":10028},"alg-0046":{"file":"audio/vocab/alg-0046.mp3","sha256":"b33c3cbee6f4de7a9808942a5dcbe78d1a0a47e20d7650c7342df30d7092aa27","bytes":5036},"alg-0047":{"file":"audio/vocab/alg-0047.mp3","sha256":"225e260b379f3d154398bf28f53df15e28c18bb4455c1cf3c89562e06bbc846e","bytes":4844},"alg-0049":{"file":"audio/vocab/alg-0049.mp3","sha256":"c64e2b2b41a2185858b8ffc21b6ddac657b70939b6cf5dc9ca97883aa4cdbd11","bytes":5810},"alg-0050":{"file":"audio/vocab/alg-0050.mp3","sha256":"a7b9ffbf1805822365f18b16b415ec5a302b0ed1a9e3bb175d923129795046de","bytes":4268},"alg-0051":{"file":"audio/vocab/alg-0051.mp3","sha256":"f59082fdb47771ca3af59d0bc16ab113ec7713490dae42f290ae5445d7b52a3d","bytes":6003},"alg-0052":{"file":"audio/vocab/alg-0052.mp3","sha256":"2293a85083fbffb678ee4062a08304208e581e3a37d29ce507dca4d47bc07884","bytes":6635},"alg-0053":{"file":"audio/vocab/alg-0053.mp3","sha256":"d4a4cfe2f4ae512f40519ecda61fa399834add786ac22d3d2b709ac94042e25e","bytes":5483},"alg-0054":{"file":"audio/vocab/alg-0054.mp3","sha256":"5a0d487fb0d204ad416a359fd999117c0de1575e4bf1ada6c54d602626973988","bytes":4138},"alg-0056":{"file":"audio/vocab/alg-0056.mp3","sha256":"8e494b7f41de8282590ac94ff50beda480ebfa125492be74217f59f76afd5354","bytes":8363},"alg-0057":{"file":"audio/vocab/alg-0057.mp3","sha256":"bbb58a100389742b289225b3f3530a1fa46fae56822928c9c9e9bc4dfbf9dee3","bytes":3562},"alg-0059":{"file":"audio/vocab/alg-0059.mp3","sha256":"b08efb3d09699e962581d1200bd19cbc5a9d6256bb7ee217aea0ac2a58c6f291","bytes":4652},"alg-0061":{"file":"audio/vocab/alg-0061.mp3","sha256":"0cf35125836ab04362241e5f53d21a2b06cebdeea247f2ec3ff0c3129636f8f0","bytes":5259},"alg-0062":{"file":"audio/vocab/alg-0062.mp3","sha256":"1c4dd825a34eced155cda97b9fa0289211ff0942ad8f510b393eeadcbd220f36","bytes":18349},"alg-0063":{"file":"audio/vocab/alg-0063.mp3","sha256":"b965a1ab94d1fd327c5165bbc87851e92e837d838c9412168c9330710ceeacad","bytes":5996},"alg-0064":{"file":"audio/vocab/alg-0064.mp3","sha256":"8c80a9d52866167c9db7dc7d120b0aca4b34a0919858ef62aab0b43916ca8e78","bytes":4631},"alg-0065":{"file":"audio/vocab/alg-0065.mp3","sha256":"48cfe45de501ab0d3159062988bc6e780edbfd6b4b5c8b12b46df8db78b929ed","bytes":6935},"alg-0066":{"file":"audio/vocab/alg-0066.mp3","sha256":"da5cc61cc2bdb32c975224a519cddcc83764bb8eb044fe98d0131cf82b81fc8d","bytes":5591},"alg-0067":{"file":"audio/vocab/alg-0067.mp3","sha256":"ed72989d3317c05a2db77b3e5d1f8f42202f4dc57eebc3d4a7ae9688b08667ee","bytes":5207},"alg-0068":{"file":"audio/vocab/alg-0068.mp3","sha256":"7d1ffae395888384c7842a6fa875a83b339a70d3c9d07a95c643aff5f89de490","bytes":5784},"alg-0069":{"file":"audio/vocab/alg-0069.mp3","sha256":"07b35d946a0c8c9b87a0de10b304a58d4bba2c9135b7679465e133193cf18ca2","bytes":5975},"alg-0070":{"file":"audio/vocab/alg-0070.mp3","sha256":"26fda352f592c0f3538813a0108813ea6fc4c037358d0185ccc6a81f39c14143","bytes":5783},"alg-0071":{"file":"audio/vocab/alg-0071.mp3","sha256":"bf2d7eece8ab54767fa238c7b6e5d5d4e3e2c30456f0c91266a9d0098c14fc8c","bytes":5784},"alg-0072":{"file":"audio/vocab/alg-0072.mp3","sha256":"022f5c73c9134b10e997bb0d7f807fdd7eab268a3d3da5cfdf248e2aed3f809c","bytes":5208},"alg-0073":{"file":"audio/vocab/alg-0073.mp3","sha256":"2c4b957a764bba4ad07a582840725324972166a54623b3e4b2e8957e480e6546","bytes":5593},"alg-0074":{"file":"audio/vocab/alg-0074.mp3","sha256":"cd45c2c44a1d9afe2416dab9dd096f3ec2e9260019c6b9effb941dbf030cc90e","bytes":5228},"alg-0076":{"file":"audio/vocab/alg-0076.mp3","sha256":"35263a1c9e59901b17f8ecbfde64eb3e26a5dcc3413e3d2e6c41453c50aad28f","bytes":5675},"alg-0077":{"file":"audio/vocab/alg-0077.mp3","sha256":"4a9d47bf284003e37ae99f8a2cfea34e6ee5a1645cc16459ad672ff7b714e84f","bytes":5675},"alg-0078":{"file":"audio/vocab/alg-0078.mp3","sha256":"537f4fe08ccfc5a5ea548482b50d090f48245629ba6cf4e71aa3f07d1b4e2830","bytes":4460},"alg-0080":{"file":"audio/vocab/alg-0080.mp3","sha256":"aafe44320bcf700fd278202e7d1dc2942f32ee52fc32bdda506b209d2b9e2aa3","bytes":4907},"alg-0081":{"file":"audio/vocab/alg-0081.mp3","sha256":"174163b67477ed69d7bb98d8652404ba8ebe9362c03fcb53a85cd4c9cf39475c","bytes":4076},"alg-0082":{"file":"audio/vocab/alg-0082.mp3","sha256":"b4b559790f3eaa4e8cb4647ef0d84083ca66d800d9845bde339bcb781b189537","bytes":4844},"alg-0083":{"file":"audio/vocab/alg-0083.mp3","sha256":"636087ba7ea0f725b91f0b04f157a1a370a3402d5befa1818756e8cec5d92eb3","bytes":4331},"alg-0084":{"file":"audio/vocab/alg-0084.mp3","sha256":"3011cbbbb49b9e80d4e936990c643a395ea8dced35ec545dd9b920ae0ed2931c","bytes":6750},"alg-0086":{"file":"audio/vocab/alg-0086.mp3","sha256":"a62579bc49096bfedfd145e4309f8dd64654bca143a78e96ae4a9931ae881348","bytes":5612},"alg-0087":{"file":"audio/vocab/alg-0087.mp3","sha256":"af9a926ae47c7ef76278bf567270790fa16afebce78e4ae1cadee22bdcb94604","bytes":4522},"alg-0087b":{"file":"audio/vocab/alg-0087b.mp3","sha256":"af9a926ae47c7ef76278bf567270790fa16afebce78e4ae1cadee22bdcb94604","bytes":4522},"alg-0088":{"file":"audio/vocab/alg-0088.mp3","sha256":"8c60257c1fbb310e56230617ce77825065b4c080b31554975ee22cefca6a8420","bytes":7019},"alg-0089":{"file":"audio/vocab/alg-0089.mp3","sha256":"42892f13bb5b7b9962ded24abdd114d04439f5b9bd56ccc75cd4affb25ddd51f","bytes":4714},"alg-0090":{"file":"audio/vocab/alg-0090.mp3","sha256":"4cf1074bfc1d5de20ebf08474c212a2da5fbbcbdf9b795ce1b76d90f03fa562f","bytes":5976},"alg-0091":{"file":"audio/vocab/alg-0091.mp3","sha256":"8102b2f98bf772e40fe3c1999c388eebea1c14ad9e168217b868935be0a050a2","bytes":6443},"alg-0092":{"file":"audio/vocab/alg-0092.mp3","sha256":"4d0ef73d76f968562e0cf0fbe03d5697d681de59b2f660824c44f55ca12ea87a","bytes":6188},"alg-0093":{"file":"audio/vocab/alg-0093.mp3","sha256":"4516f04295558c5e04e19a0dcaf183ce1a90c377702cbd42835dc0b083f39a96","bytes":5804},"alg-0094":{"file":"audio/vocab/alg-0094.mp3","sha256":"f33c1418a84ca69c1812537603313773dfb61ee73363dd2280d0a19e33585174","bytes":4907},"alg-0099":{"file":"audio/vocab/alg-0099.mp3","sha256":"93dd674288016db76ebccc8d7c9fe1f7ae87c4ffd0e6b2a44add4abb9f76909f","bytes":5784},"alg-0101":{"file":"audio/vocab/alg-0101.mp3","sha256":"f9a426242f64f4f2c3b3549e05c10b4f636f648203fb4f5a01ea2f7366b5992f","bytes":6168},"alg-0103":{"file":"audio/vocab/alg-0103.mp3","sha256":"05051623f696a6e5d1ae014f7a358c6d865dc510845a10e583f96e13f8db5b75","bytes":4844},"alg-0104":{"file":"audio/vocab/alg-0104.mp3","sha256":"6e4331ab4e58b69329766cbc355e9288d18863fda751b69de79e18f1446a2b90","bytes":3371},"alg-0105":{"file":"audio/vocab/alg-0105.mp3","sha256":"023bb366aa59ac1fed4ea5665414a55c5412affbf8367e145accf84957aba611","bytes":4714},"alg-0105b":{"file":"audio/vocab/alg-0105b.mp3","sha256":"023bb366aa59ac1fed4ea5665414a55c5412affbf8367e145accf84957aba611","bytes":4714},"alg-0106":{"file":"audio/vocab/alg-0106.mp3","sha256":"28733cce2d148289393eb86084da07de3e98a495122f674a45afe7b62fd653d1","bytes":17110},"alg-0107":{"file":"audio/vocab/alg-0107.mp3","sha256":"65d08d2c50106596735ef92e591dfc041d0b2a5f5b55fcc5a7129076277452c9","bytes":5098},"alg-0108":{"file":"audio/vocab/alg-0108.mp3","sha256":"70f5e66683706f36af06181870bac5434aa257b9ead609e6e2ee2b92e60eb030","bytes":12690},"alg-0109":{"file":"audio/vocab/alg-0109.mp3","sha256":"7a99a1034c6f533337481b8b3f34643f78b688a4051d74f13782f825ea662c59","bytes":9298},"alg-0110":{"file":"audio/vocab/alg-0110.mp3","sha256":"02afd7d32a68e71b1ad6b674009628b05b08d4034bae7d825ac89340de712990","bytes":8667},"alg-0111":{"file":"audio/vocab/alg-0111.mp3","sha256":"8527a31715db844d6827fc6e2725d5496ec3394b1275a27195b24e1ff1dcf790","bytes":4460},"alg-0113":{"file":"audio/vocab/alg-0113.mp3","sha256":"a243ce3f7c8df6b674775f12072569f9a70d9510246cad8e9f0b123320b92bc0","bytes":5228},"alg-0113b":{"file":"audio/vocab/alg-0113b.mp3","sha256":"a243ce3f7c8df6b674775f12072569f9a70d9510246cad8e9f0b123320b92bc0","bytes":5228},"alg-0114":{"file":"audio/vocab/alg-0114.mp3","sha256":"dd84ad0cf42aabc1606dc300acb687fb55d06c21717571b55835e28666639954","bytes":4460},"alg-0114b":{"file":"audio/vocab/alg-0114b.mp3","sha256":"dd84ad0cf42aabc1606dc300acb687fb55d06c21717571b55835e28666639954","bytes":4460},"alg-0116":{"file":"audio/vocab/alg-0116.mp3","sha256":"79dd2acc2336666393790e93e9fa2d0a7e58405a5918a8f810950627d1240dab","bytes":7148},"alg-0117":{"file":"audio/vocab/alg-0117.mp3","sha256":"1506ae4ea11ccec8edd8897813fd877c8d1b5eb9badfc89ef12174cca10cba7c","bytes":5804},"alg-0118":{"file":"audio/vocab/alg-0118.mp3","sha256":"1c2ce9094a98c21b114c5114d38cb02ccb4fbb267dec0fc967b196fe40cfb291","bytes":5996},"alg-0120":{"file":"audio/vocab/alg-0120.mp3","sha256":"9aceeb43caa401cc3ec814a7192735d5057b290ba3ec072b3dc89521a1fe137f","bytes":5867},"alg-0121":{"file":"audio/vocab/alg-0121.mp3","sha256":"56937957ba5c1d45d03e23879acbad3c9bd1bbb6517d2975b400d202f0a5dd07","bytes":5036},"alg-0122":{"file":"audio/vocab/alg-0122.mp3","sha256":"0fb6564e0d8d09f1ee5c93714f927f71ec3515f7ac97656234c7185f391e6723","bytes":4076},"alg-0123":{"file":"audio/vocab/alg-0123.mp3","sha256":"000ee80e1085afd4919babf8b0730b60f09c8ae30ff34e46c77480b814a9800f","bytes":4268},"alg-0124":{"file":"audio/vocab/alg-0124.mp3","sha256":"39acfe5b7ad4a9bbec3282091a3b290b59237f668753c8f196e0b4eb3c7fb099","bytes":4460},"alg-0125":{"file":"audio/vocab/alg-0125.mp3","sha256":"efa19443d6cb6dbceaea0b688a2076bf097e3479f67db2b22162206f85b9c2f7","bytes":5804},"alg-0126":{"file":"audio/vocab/alg-0126.mp3","sha256":"527953f9986dc8aafce75effdaa63ccefc4d2b07e4bd06c1d16c7c2c8d6b4f64","bytes":6380},"alg-0127":{"file":"audio/vocab/alg-0127.mp3","sha256":"ee2a75cc31a4248e1a6ee88007c6e220c658a4e2d219738fb6b583e662e32a31","bytes":4268},"alg-0128":{"file":"audio/vocab/alg-0128.mp3","sha256":"8ae82c246a640e68f3f8b1e36b5f1617f5b2e9e1c30d01e890547a5cbf685fee","bytes":5036},"alg-0129":{"file":"audio/vocab/alg-0129.mp3","sha256":"a1381b7fc8952857ed9b1bb56b7fef5d2f9fecc972a7a52977028be63257cac4","bytes":4652},"alg-0131":{"file":"audio/vocab/alg-0131.mp3","sha256":"e17b9324df98d414107122dc3dad848cbf67e3a001d82f5a6ccd359ca5086539","bytes":5612},"alg-0131b":{"file":"audio/vocab/alg-0131b.mp3","sha256":"e17b9324df98d414107122dc3dad848cbf67e3a001d82f5a6ccd359ca5086539","bytes":5612},"alg-0132":{"file":"audio/vocab/alg-0132.mp3","sha256":"017aa1b9620d122e6084751102a31c3cb0c5d123920acc4cfa5b2af4ee66973e","bytes":4460},"alg-0133":{"file":"audio/vocab/alg-0133.mp3","sha256":"52899a23ff0a42a6bdf275b54222513f5ff69f30ae268b7c2bfd668c6e55596c","bytes":6380},"alg-0134":{"file":"audio/vocab/alg-0134.mp3","sha256":"21d393518642cd0400e25db0fd59115f64f7d74edfee098b8f75e4f9ea096daf","bytes":5420},"alg-0135":{"file":"audio/vocab/alg-0135.mp3","sha256":"8c5f80d282dae8ff2b19060c0b8cc73ad3a370e8cac884755d0071553d89643a","bytes":5996},"alg-0137":{"file":"audio/vocab/alg-0137.mp3","sha256":"b7221a2c9f6e95a899ad462904befe757309d4e86d7cb632fcdc6165ef4ed7b3","bytes":5420},"alg-0138":{"file":"audio/vocab/alg-0138.mp3","sha256":"d2179781e660f07abb187a80493641c0a025ba46fd939505a7bec2962d72a6c0","bytes":7340},"alg-0139":{"file":"audio/vocab/alg-0139.mp3","sha256":"97cb2e92270df86d200dac9ed8a7975691b06f3d7c86a89ddc1c321ac2ee81ad","bytes":5804},"alg-0140":{"file":"audio/vocab/alg-0140.mp3","sha256":"ef0f631d5405069fd419a2688c7200de8503d8aed8bf94c1a0a128667d53d768","bytes":4460},"alg-0142":{"file":"audio/vocab/alg-0142.mp3","sha256":"3f07d360d9cc2b207c4e7391aab06747c9c0e8425c6c7bb4b998aff31df0c4ac","bytes":7148},"alg-0143":{"file":"audio/vocab/alg-0143.mp3","sha256":"501cac36656373e9ea3963d70a68057480712fbc2936047f1930aa127743b47c","bytes":5612},"alg-0144":{"file":"audio/vocab/alg-0144.mp3","sha256":"642dc78d428e95b8a6ce3e43f9bdefa4fb420baef990e4fa32818f2eab5facec","bytes":7532},"alg-0145":{"file":"audio/vocab/alg-0145.mp3","sha256":"55431ba6bfca984996fceaa12cfbf19f5b6a8953a2a8106554ba2d079c77614e","bytes":6572},"alg-0146":{"file":"audio/vocab/alg-0146.mp3","sha256":"a1e3347d22975c82b3463e30d4c237561cb92ec40d82ad21383a13c6885a5303","bytes":5996},"alg-0147":{"file":"audio/vocab/alg-0147.mp3","sha256":"4c0d748095a46ac17455dd47c7e3fba1b98cef35e3777cc5e3fafabefb341cbe","bytes":5036},"alg-0148":{"file":"audio/vocab/alg-0148.mp3","sha256":"bdedd58fbba70a45a7ceb0ce40c6ac6069b6e3c03ec3368a2df98a9c7b8bf14b","bytes":5996},"alg-0150":{"file":"audio/vocab/alg-0150.mp3","sha256":"789f4190da0ef40c649f97554e8a8df1cbabefc7054032e9517adf2f9ba4e1bf","bytes":5612},"alg-0171":{"file":"audio/vocab/alg-0171.mp3","sha256":"e387ea7a40dc7b8d76538b1423618922bb58358fd4adaa81e7a08034e97f0142","bytes":6188},"alg-0171b":{"file":"audio/vocab/alg-0171b.mp3","sha256":"e387ea7a40dc7b8d76538b1423618922bb58358fd4adaa81e7a08034e97f0142","bytes":6188},"alg-0173":{"file":"audio/vocab/alg-0173.mp3","sha256":"5daf0525fe1b939e887925dc57de06d79d3d216983716615c9b0cabc118ffe52","bytes":5228},"alg-0178":{"file":"audio/vocab/alg-0178.mp3","sha256":"3f9a74c254ddb68b5fbd6956aee2f2d0952c5ec76000cb1dd0ecc2708e7cca91","bytes":26385},"alg-0187":{"file":"audio/vocab/alg-0187.mp3","sha256":"3e9a8d76d3d8dabfec312d55b9e0f3690e9594a390a9e87af9ec6468307a6fe6","bytes":14483},"alg-0189":{"file":"audio/vocab/alg-0189.mp3","sha256":"3bc5a8ec75ab64844903c91e243daa962fbb70ba5e5dfccfb7d634df528c5575","bytes":16403},"alg-0190":{"file":"audio/vocab/alg-0190.mp3","sha256":"10af54b0fa08fae9b2724f4a2ffd3df7203b295d34cac8c8dacd5e424c5f1867","bytes":17555},"alg-0191":{"file":"audio/vocab/alg-0191.mp3","sha256":"cd7a6e5a8b630d69a2f400e770d89befd7144f1324645af9bf2ba8f33396e302","bytes":14291},"alg-0194":{"file":"audio/vocab/alg-0194.mp3","sha256":"cab459011266deeabd2e4086e89e7414d664f60b3a04336fd8376dddc81aa0a6","bytes":32915},"alg-0195":{"file":"audio/vocab/alg-0195.mp3","sha256":"9821c20b4583d2937d56747dbb407bdb1ec6bc47836cd3d9e805c8725597b115","bytes":6956},"alg-0197":{"file":"audio/vocab/alg-0197.mp3","sha256":"d5139ace95dd10f1b5f84e8e9e70642d9b11610e1b7ca0b2e523ad359e3926de","bytes":21587},"alg-0198":{"file":"audio/vocab/alg-0198.mp3","sha256":"8fde82853f5c88a8e89282291a7edc6010c1aff3096feb832e7729068074c1bd","bytes":11411},"alg-0199":{"file":"audio/vocab/alg-0199.mp3","sha256":"84624616808743a78668549843cfca3e477b1440a248eaa43129e8ed51baa79e","bytes":7763},"b1-126":{"file":"audio/vocab/b1-126.mp3","sha256":"60191c39b748868fa331f7ef917a8c77ad910a2a2a5f1f70b4e312bdce372e74","bytes":23869},"dar-0144":{"file":"audio/vocab/dar-0144.mp3","sha256":"c1870c66c8c26fc442a874baa86e8ac9b362167e835fa191ca1389f78a5420a4","bytes":5401},"dar-0160":{"file":"audio/vocab/dar-0160.mp3","sha256":"1002b4df9378b5b6f4e0376dddf95cd86268b0cae67d8a2c5342ec574d2695db","bytes":14081},"alg-0008":{"file":"audio/vocab/alg-0008.mp3","sha256":"c525a6a64bc3e3ad3bd76cb35e3ab47217648b2109efe767a2fadd35b651a1c3","bytes":9644},"alg-0019":{"file":"audio/vocab/alg-0019.mp3","sha256":"35ac67f9682fd5b26c54b9f39ca989ff07cbad0750e17175eb222b0491fa4e61","bytes":10796},"alg-0033":{"file":"audio/vocab/alg-0033.mp3","sha256":"97eaac1923b17f99d7ddedd23c2ba09e1a61d123f264876fc3bf8350a599796b","bytes":7148},"alg-0170":{"file":"audio/vocab/alg-0170.mp3","sha256":"c4674d73c8b58b6dc7644bb4d4ca29fe42e3879b7dce57d4f9aa7980a2bbc2c3","bytes":7148},"dar-0038":{"file":"audio/vocab/dar-0038.mp3","sha256":"7ffce91a9274cea7a507bf080c61bb49b96b4e4ae49dc630b66b963cde2093d9","bytes":6956},"dar-0039":{"file":"audio/vocab/dar-0039.mp3","sha256":"3760a8dc10931ecc5e703f26b4c85085d39ce51435b599516ecf6d5bb5651665","bytes":9644},"dar-0042":{"file":"audio/vocab/dar-0042.mp3","sha256":"2f2626306b06108444050153bf11cf31210a6fcdb1b34648e44e6781d231faf3","bytes":9644},"dar-0044":{"file":"audio/vocab/dar-0044.mp3","sha256":"2f6f7dab113f02d553922491ff3efc0c6d7641965dfa8dc889a293ecb719c242","bytes":16748},"dar-0000":{"file":"audio/vocab/dar-0000.mp3","sha256":"d8ee0eb2140d22b2457885f732db5364a50736f83128ea27d029f431a17322cb","bytes":5804},"dar-0002":{"file":"audio/vocab/dar-0002.mp3","sha256":"9239c53d4b0261a7f17886cb62a9c3d240b25629d446a106173c206c54d0fc83","bytes":6956},"dar-0004":{"file":"audio/vocab/dar-0004.mp3","sha256":"3bb4e66ab1210d908366741e80227695dd4669b7f1218ff7cb5a19f61f003129","bytes":9068},"dar-0040":{"file":"audio/vocab/dar-0040.mp3","sha256":"e68f1f60862fdabefd81ba1904378fc582b13c6dd310092b5dcf5236c99e0089","bytes":12908},"dar-0043":{"file":"audio/vocab/dar-0043.mp3","sha256":"7426a730176e21c429727dc4815d1278544471bd51139efc8e812937a14cf268","bytes":15404},"dar-0001":{"file":"audio/vocab/dar-0001.mp3","sha256":"e58f084381f097dd3830c7633e10e270d0877e6c16b2823dea82ae0a808fa7d6","bytes":8300},"dar-0006":{"file":"audio/vocab/dar-0006.mp3","sha256":"f15ff74746e34a84903a8d38faeb004ee6b1229d91ac1a01a9017d3af7820878","bytes":7724},"dar-0145":{"file":"audio/vocab/dar-0145.mp3","sha256":"55daf57bd5bf859f616435503138103ace347882c64421e91f6e2a87bb143871","bytes":16748},"dar-0146":{"file":"audio/vocab/dar-0146.mp3","sha256":"a535b09d6045d0df2bc7a5c21d3a33399f345a988a2489cb82d3df8bf2726b04","bytes":12908},"dar-0003":{"file":"audio/vocab/dar-0003.mp3","sha256":"4fdfce276333f3b9689be227ee751ce8c30490ddbecb823d4b488a2b98890a0b","bytes":6380},"dar-0012":{"file":"audio/vocab/dar-0012.mp3","sha256":"d7970f2ce536251683085eb84366e855a6df29a2f4fe16701eb34c8414dc07d2","bytes":15980},"dar-0137":{"file":"audio/vocab/dar-0137.mp3","sha256":"5aa5020f442fb6ab09fe43d556cd069d9ae133fb7c03b1a9dec3595a7332cfcc","bytes":10988},"dar-0139":{"file":"audio/vocab/dar-0139.mp3","sha256":"79091d6511fa5ee2f42d40481630d3c7ba6cf26a2495a185ba2670a7a707ac17","bytes":6380},"alg-0034":{"file":"audio/vocab/alg-0034.mp3","sha256":"0f3dd59f0680b2fc6e3ad02a2497b485f61d484b7b9e5d80f5684f79bf26527b","bytes":1311212},"dar-0135":{"file":"audio/vocab/dar-0135.mp3","sha256":"6c9f1bb1b5953a02f52cfa11dd09f0fbf699e76dd287a7098004b3a813914989","bytes":13484},"dar-0136":{"file":"audio/vocab/dar-0136.mp3","sha256":"b1e828997d18f714cb758f901933bce62219e32033953ef5b1056e8d9f4e5173","bytes":19244},"dar-0041":{"file":"audio/vocab/dar-0041.mp3","sha256":"9ae9a2025d846b09797c0a6d6730337373d5c58dd3d596b73cc7e7709e9179ad","bytes":6380},"alg-0015":{"file":"audio/vocab/alg-0015.mp3","sha256":"37cff0fc4dca5b8c0b27f768f88221ad8767823c23e334751f142ae6f99f0310","bytes":8300},"alg-0048":{"file":"audio/vocab/alg-0048.mp3","sha256":"1db22db679268d9296784631354dd4d755166a9cee6ad7922f522d0e231cb218","bytes":10220},"dar-0141":{"file":"audio/vocab/dar-0141.mp3","sha256":"a2bbc89ef91a74f5aff172dcb20e7089a469772fa20a55858f827e578aa2ab31","bytes":8876},"alg-0005":{"file":"audio/vocab/alg-0005.mp3","sha256":"43a25edee28427e1a45b4ff1f403911342f45398fb4d3c457cd8bf39b55c1519","bytes":5804},"dar-0005":{"file":"audio/vocab/dar-0005.mp3","sha256":"485972d117e85b06a5fdd26cfa7bba0f0b2b0d87b8c13e9e7c2b4378fb7a7d7b","bytes":6380},"dar-0007":{"file":"audio/vocab/dar-0007.mp3","sha256":"fbc274087f8452774e55bb347fe332a8e57559d2e5ac9a8595a3fc4d2a2ff18b","bytes":5228},"dar-0008":{"file":"audio/vocab/dar-0008.mp3","sha256":"43a25edee28427e1a45b4ff1f403911342f45398fb4d3c457cd8bf39b55c1519","bytes":5804},"dar-0023":{"file":"audio/vocab/dar-0023.mp3","sha256":"392b58cf9d2545634c06d947b62821362a158fdf50244af6869ff895a3822720","bytes":15404},"dar-0011":{"file":"audio/vocab/dar-0011.mp3","sha256":"6188ba9ba9d5e4b82b80707523ae195a321a9ae0a9246f06d9920f2895e22ff6","bytes":7724},"alg-0030":{"file":"audio/vocab/alg-0030.mp3","sha256":"b8b4ed424b0368c530226af369cf44a20a6845498f7694d8db9ebd82c544a303","bytes":7148},"b1-001":{"file":"audio/vocab/b1-001.mp3","sha256":"16c5247a7058b83e22750212e7ce7c353d8c79be4cd86f6bc2856493a816d49c","bytes":19820},"b1-002":{"file":"audio/vocab/b1-002.mp3","sha256":"9a39d4829d205ed70585e383b14ad2b33a62c70ba1ed4c664ebb030942365410","bytes":7148},"b1-003":{"file":"audio/vocab/b1-003.mp3","sha256":"ba2855de794cbdcd3bdeebb3bff272a7744664879f4822825559585bf0929957","bytes":9068},"b1-004":{"file":"audio/vocab/b1-004.mp3","sha256":"e94c2ea866bceb1e43cf7708f082bca7f612c34cccc03b4962d402db8f3029ab","bytes":5036},"alg-0033b":{"file":"audio/vocab/alg-0033b.mp3","sha256":"ee1d58ede694fd59684d44881393340ffa83d8eed1980d3d9fa63ed960c8753e","bytes":10220}},"alphabet":[{"file":"audio/alphabet/letter-00.opus","sha256":"540a48888e6ec1ecb32c7145e4e527e3bf754d4e9487b2648723f5d8dd633a5c","bytes":1517},{"file":"audio/alphabet/letter-01.opus","sha256":"88cc008b8ccbae8a6211a3db521d536695141ec22f7392fa33472d44f2625b99","bytes":2720},{"file":"audio/alphabet/letter-02.opus","sha256":"4b34a664e009885b71f414740aad99d501fcb9a79f68f0c9153f42a401f7dde9","bytes":4054},{"file":"audio/alphabet/letter-03.opus","sha256":"0a4fff51c21f7f497077b5df4c722171209ce432345770b6f686b93dc216105b","bytes":4403},{"file":"audio/alphabet/letter-04.opus","sha256":"3c75f17316abc7e96ba5dea55e9f68bb191780ea074a33bf4d7c9965dc79c312","bytes":2429},{"file":"audio/alphabet/letter-05.opus","sha256":"ee8b5e4e7397a0e983b42dd30eaac3d2f69660de2b5ddc65b1d7d141a0cc137b","bytes":2085},{"file":"audio/alphabet/letter-06.opus","sha256":"d4843d3e100faa580bb714a8811ed35e673088ba8978f4ef15a3f7df3aa8bb14","bytes":2014},{"file":"audio/alphabet/letter-07.opus","sha256":"425b9003455132775c54d65527ecbc00cf01323eef632c8f5f896ba314a1757c","bytes":2298},{"file":"audio/alphabet/letter-08.opus","sha256":"fd832c86319eb77033af30434b451e764761be97183b5b2f292b1e47b558a6da","bytes":2460},{"file":"audio/alphabet/letter-09.opus","sha256":"5792090a1cbcc7e46f20db2342a4f348a1b415d05f60d35827e5d9163855a8a7","bytes":1861},{"file":"audio/alphabet/letter-10.opus","sha256":"da514470e305a82cce08023722a91201680521e5852db179b8b3238c4e240808","bytes":2439},{"file":"audio/alphabet/letter-11.opus","sha256":"ee89963da36cfabe71bd98d5c1c5fe78ed4fb8f519e4652599158542d3af9b1f","bytes":2114},{"file":"audio/alphabet/letter-12.opus","sha256":"c6727fa5442ddcc8077b6c4bcf53508133aa56232243ad09580f9f0ca453b14d","bytes":2637},{"file":"audio/alphabet/letter-13.opus","sha256":"dabf2f9c56bc385afda2e18974032e23dc211a2d1fa591147a755ee5cd5bc3ec","bytes":2586},{"file":"audio/alphabet/letter-14.opus","sha256":"4d75dcc2faac839a949536a9ede534d15225f09b7aa3f8aff85b029685cf3d4c","bytes":2212},{"file":"audio/alphabet/letter-15.opus","sha256":"8c09dcb92dcfccec9635ecb771526934df7ed62719f15a40f0024515221bb49b","bytes":1485},{"file":"audio/alphabet/letter-16.opus","sha256":"411bd5d338b6dcac1ec9c432504e2fddc75c1ea4ff7ef4fcdbf6d0a4ff1e64bf","bytes":2012},{"file":"audio/alphabet/letter-17.opus","sha256":"88835119f83cdcb52d92a59e36017e4b10d94e54c347584b86daf4faf9bcce47","bytes":2020},{"file":"audio/alphabet/letter-18.opus","sha256":"9f38a3e7dbb25516ab2811e42eeae952ce26f11b7944eac1e7338f29bb31d105","bytes":2576},{"file":"audio/alphabet/letter-19.opus","sha256":"6f7b3d5375593a98ba988886cab0bac8725ff2bad5bf9556d50d2f08953754b4","bytes":1924},{"file":"audio/alphabet/letter-20.opus","sha256":"0776bc813df1e48005744834c8d771eba41bd5e6ac20bcd04ce0b48b251336c4","bytes":1926},{"file":"audio/alphabet/letter-21.opus","sha256":"99c4216a48e036009654fee51ea940f0a6e8a2e021e15e1e62f402c5117befe1","bytes":2408},{"file":"audio/alphabet/letter-22.opus","sha256":"d024d8de2c5d8b8b10590748407726cdd0b8a3ab650a46ebd3db5a004a734d79","bytes":2277},{"file":"audio/alphabet/letter-23.opus","sha256":"e557a98401538669ab2f97b1330dc0969d9d744aa896bf9f3fe6add5c798b492","bytes":2276},{"file":"audio/alphabet/letter-24.opus","sha256":"abee7c2e43b72b4f79418710d1c5cc07b1c314ede1572069d6b068548834a14d","bytes":2116},{"file":"audio/alphabet/letter-25.opus","sha256":"ff8c96db88c375d4e3f7635f6adaa93e7c6c76c1e98ab587e7045cbe1ff67ee9","bytes":2030},{"file":"audio/alphabet/letter-26.opus","sha256":"d8eb53284ff7ed3ad1658af974d9eb5dd7a5c698da47dad7f3da065ea4269476","bytes":2279},{"file":"audio/alphabet/letter-27.opus","sha256":"4f1e144c0b677cad74809c8db08a38788c342247a3081332eef1913c7ff7c4bf","bytes":1869}]}
+{
+  "vocab": {
+    "alg-0000": {
+      "file": "audio/vocab/alg-0000.mp3",
+      "sha256": "3997d53a9c64f5ecfbb046589c2fb18495c3bfcfbf45a6d5c9d6d4e21e5dcd05",
+      "bytes": 8499
+    },
+    "alg-0009": {
+      "file": "audio/vocab/alg-0009.mp3",
+      "sha256": "3fbc43310c56cec17809cf5f260ec652ca041aeff27a874093c13b78ed15f35e",
+      "bytes": 6380
+    },
+    "alg-0002": {
+      "file": "audio/vocab/alg-0002.mp3",
+      "sha256": "bed777023d9075029402d5161ac0e9bc25d48df3d6073da9174d2c9a1700061e",
+      "bytes": 6003
+    },
+    "alg-0007": {
+      "file": "audio/vocab/alg-0007.mp3",
+      "sha256": "af9ce4f2aacc26bcae6e52d3188ed0a955b2dc09dc952c02f61a057bd973674f",
+      "bytes": 4268
+    },
+    "alg-0010": {
+      "file": "audio/vocab/alg-0010.mp3",
+      "sha256": "60191c39b748868fa331f7ef917a8c77ad910a2a2a5f1f70b4e312bdce372e74",
+      "bytes": 23869
+    },
+    "alg-0011": {
+      "file": "audio/vocab/alg-0011.mp3",
+      "sha256": "5c17004f1f428c6a4c0f1a0ce28771305caa63ee966a755f2ec5a017269d9445",
+      "bytes": 7148
+    },
+    "alg-0012": {
+      "file": "audio/vocab/alg-0012.mp3",
+      "sha256": "797196ab5e833460ba170f2ea27ed94c98fcbc94b78a98036647a47610b706c4",
+      "bytes": 6380
+    },
+    "alg-0013": {
+      "file": "audio/vocab/alg-0013.mp3",
+      "sha256": "50e5f14b567274a6e5c9498d1e60880de526698abb179b762374f9e52175736a",
+      "bytes": 4660
+    },
+    "alg-0014": {
+      "file": "audio/vocab/alg-0014.mp3",
+      "sha256": "2e1d1284c371396f67b8106331c9c59b4eb563208c0871ff1a814cd449be2e94",
+      "bytes": 18100
+    },
+    "alg-0016": {
+      "file": "audio/vocab/alg-0016.mp3",
+      "sha256": "4c9c1519c3868b2552d682576cb373ebfbb992156bcb092d9a1eba891542af7c",
+      "bytes": 9836
+    },
+    "alg-0017": {
+      "file": "audio/vocab/alg-0017.mp3",
+      "sha256": "645e097440dcd98a50ab0c74868ae89ae574a89832bd005f756a518e5e0ecf9e",
+      "bytes": 11564
+    },
+    "alg-0018": {
+      "file": "audio/vocab/alg-0018.mp3",
+      "sha256": "b4ede5072a60f6f788af9385446db2f04f501652bc5c3a5738ec1cf74068ab12",
+      "bytes": 5420
+    },
+    "alg-0020": {
+      "file": "audio/vocab/alg-0020.mp3",
+      "sha256": "ed5eb1d206be9304c038f670d8c863233bea9c7deee94227f0e673c98e64f4cc",
+      "bytes": 6173
+    },
+    "alg-0021": {
+      "file": "audio/vocab/alg-0021.mp3",
+      "sha256": "a47b235d3bb2ec5cb2b935b86ed4a25dcb8127606db2a60aa101326216a579a6",
+      "bytes": 5228
+    },
+    "alg-0022": {
+      "file": "audio/vocab/alg-0022.mp3",
+      "sha256": "16df1d3518670e16836a43173e21ead03fe4246b960a92600595ea6a00952e97",
+      "bytes": 5483
+    },
+    "alg-0024": {
+      "file": "audio/vocab/alg-0024.mp3",
+      "sha256": "03ec9bb850fcc05545d20b5022a6444f400e177193da364bfc33e0dde2240d93",
+      "bytes": 5420
+    },
+    "alg-0027": {
+      "file": "audio/vocab/alg-0027.mp3",
+      "sha256": "c1870c66c8c26fc442a874baa86e8ac9b362167e835fa191ca1389f78a5420a4",
+      "bytes": 5401
+    },
+    "alg-0028": {
+      "file": "audio/vocab/alg-0028.mp3",
+      "sha256": "23db6147f2ffe6326d7b999b16e06f656daed6d5dad2ef1fb680489cc4423851",
+      "bytes": 5593
+    },
+    "alg-0029": {
+      "file": "audio/vocab/alg-0029.mp3",
+      "sha256": "1002b4df9378b5b6f4e0376dddf95cd86268b0cae67d8a2c5342ec574d2695db",
+      "bytes": 14081
+    },
+    "alg-0035": {
+      "file": "audio/vocab/alg-0035.mp3",
+      "sha256": "a76f28ab801dc1cc7c3032ee9d87a7e64141def355a4fda40ac8089a700bc90d",
+      "bytes": 6196
+    },
+    "alg-0036": {
+      "file": "audio/vocab/alg-0036.mp3",
+      "sha256": "0e564e54d373cfe6e150fcd310f74e9bfd1adb02a6bce0cd456f7e0fd0f0d7f7",
+      "bytes": 4660
+    },
+    "alg-0037": {
+      "file": "audio/vocab/alg-0037.mp3",
+      "sha256": "bc0307c3fd91ec4d9c05e8409b287365a73adb6dbaf942d4ff8262c80bc84af9",
+      "bytes": 5811
+    },
+    "alg-0039": {
+      "file": "audio/vocab/alg-0039.mp3",
+      "sha256": "f2c856b75c8bcccc653e77086d6d04c441391f5c7f8f9e84a41943c38e9bb89e",
+      "bytes": 10995
+    },
+    "alg-0040": {
+      "file": "audio/vocab/alg-0040.mp3",
+      "sha256": "7792cbccd60dcd07ec7335672c39009df32d1025ec32e78aa89810d10ca9cd35",
+      "bytes": 10804
+    },
+    "alg-0042": {
+      "file": "audio/vocab/alg-0042.mp3",
+      "sha256": "d40283681b163cbf2ae0bdf048a600543a17fc78d0c06608529f3c72afaebbb6",
+      "bytes": 5482
+    },
+    "alg-0043": {
+      "file": "audio/vocab/alg-0043.mp3",
+      "sha256": "c8c2cff0bd102f3f7952d0bb2ad76203352d967b22548c39ba1ef25bc69acdde",
+      "bytes": 5482
+    },
+    "alg-0044": {
+      "file": "audio/vocab/alg-0044.mp3",
+      "sha256": "00ba5fb9d58eca53bb1f174c57032e8356ac23375a60648f130c41fc24930cb9",
+      "bytes": 5810
+    },
+    "alg-0045": {
+      "file": "audio/vocab/alg-0045.mp3",
+      "sha256": "9908674af80fed3ea378f52c76f9b1c0df5d236e731a1f9654ed0fde61480dd8",
+      "bytes": 10028
+    },
+    "alg-0046": {
+      "file": "audio/vocab/alg-0046.mp3",
+      "sha256": "b33c3cbee6f4de7a9808942a5dcbe78d1a0a47e20d7650c7342df30d7092aa27",
+      "bytes": 5036
+    },
+    "alg-0047": {
+      "file": "audio/vocab/alg-0047.mp3",
+      "sha256": "225e260b379f3d154398bf28f53df15e28c18bb4455c1cf3c89562e06bbc846e",
+      "bytes": 4844
+    },
+    "alg-0049": {
+      "file": "audio/vocab/alg-0049.mp3",
+      "sha256": "c64e2b2b41a2185858b8ffc21b6ddac657b70939b6cf5dc9ca97883aa4cdbd11",
+      "bytes": 5810
+    },
+    "alg-0050": {
+      "file": "audio/vocab/alg-0050.mp3",
+      "sha256": "a7b9ffbf1805822365f18b16b415ec5a302b0ed1a9e3bb175d923129795046de",
+      "bytes": 4268
+    },
+    "alg-0051": {
+      "file": "audio/vocab/alg-0051.mp3",
+      "sha256": "f59082fdb47771ca3af59d0bc16ab113ec7713490dae42f290ae5445d7b52a3d",
+      "bytes": 6003
+    },
+    "alg-0052": {
+      "file": "audio/vocab/alg-0052.mp3",
+      "sha256": "2293a85083fbffb678ee4062a08304208e581e3a37d29ce507dca4d47bc07884",
+      "bytes": 6635
+    },
+    "alg-0053": {
+      "file": "audio/vocab/alg-0053.mp3",
+      "sha256": "d4a4cfe2f4ae512f40519ecda61fa399834add786ac22d3d2b709ac94042e25e",
+      "bytes": 5483
+    },
+    "alg-0054": {
+      "file": "audio/vocab/alg-0054.mp3",
+      "sha256": "5a0d487fb0d204ad416a359fd999117c0de1575e4bf1ada6c54d602626973988",
+      "bytes": 4138
+    },
+    "alg-0056": {
+      "file": "audio/vocab/alg-0056.mp3",
+      "sha256": "8e494b7f41de8282590ac94ff50beda480ebfa125492be74217f59f76afd5354",
+      "bytes": 8363
+    },
+    "alg-0057": {
+      "file": "audio/vocab/alg-0057.mp3",
+      "sha256": "bbb58a100389742b289225b3f3530a1fa46fae56822928c9c9e9bc4dfbf9dee3",
+      "bytes": 3562
+    },
+    "alg-0059": {
+      "file": "audio/vocab/alg-0059.mp3",
+      "sha256": "b08efb3d09699e962581d1200bd19cbc5a9d6256bb7ee217aea0ac2a58c6f291",
+      "bytes": 4652
+    },
+    "alg-0061": {
+      "file": "audio/vocab/alg-0061.mp3",
+      "sha256": "0cf35125836ab04362241e5f53d21a2b06cebdeea247f2ec3ff0c3129636f8f0",
+      "bytes": 5259
+    },
+    "alg-0062": {
+      "file": "audio/vocab/alg-0062.mp3",
+      "sha256": "1c4dd825a34eced155cda97b9fa0289211ff0942ad8f510b393eeadcbd220f36",
+      "bytes": 18349
+    },
+    "alg-0063": {
+      "file": "audio/vocab/alg-0063.mp3",
+      "sha256": "b965a1ab94d1fd327c5165bbc87851e92e837d838c9412168c9330710ceeacad",
+      "bytes": 5996
+    },
+    "alg-0064": {
+      "file": "audio/vocab/alg-0064.mp3",
+      "sha256": "8c80a9d52866167c9db7dc7d120b0aca4b34a0919858ef62aab0b43916ca8e78",
+      "bytes": 4631
+    },
+    "alg-0065": {
+      "file": "audio/vocab/alg-0065.mp3",
+      "sha256": "48cfe45de501ab0d3159062988bc6e780edbfd6b4b5c8b12b46df8db78b929ed",
+      "bytes": 6935
+    },
+    "alg-0066": {
+      "file": "audio/vocab/alg-0066.mp3",
+      "sha256": "da5cc61cc2bdb32c975224a519cddcc83764bb8eb044fe98d0131cf82b81fc8d",
+      "bytes": 5591
+    },
+    "alg-0067": {
+      "file": "audio/vocab/alg-0067.mp3",
+      "sha256": "ed72989d3317c05a2db77b3e5d1f8f42202f4dc57eebc3d4a7ae9688b08667ee",
+      "bytes": 5207
+    },
+    "alg-0068": {
+      "file": "audio/vocab/alg-0068.mp3",
+      "sha256": "7d1ffae395888384c7842a6fa875a83b339a70d3c9d07a95c643aff5f89de490",
+      "bytes": 5784
+    },
+    "alg-0069": {
+      "file": "audio/vocab/alg-0069.mp3",
+      "sha256": "07b35d946a0c8c9b87a0de10b304a58d4bba2c9135b7679465e133193cf18ca2",
+      "bytes": 5975
+    },
+    "alg-0070": {
+      "file": "audio/vocab/alg-0070.mp3",
+      "sha256": "26fda352f592c0f3538813a0108813ea6fc4c037358d0185ccc6a81f39c14143",
+      "bytes": 5783
+    },
+    "alg-0071": {
+      "file": "audio/vocab/alg-0071.mp3",
+      "sha256": "bf2d7eece8ab54767fa238c7b6e5d5d4e3e2c30456f0c91266a9d0098c14fc8c",
+      "bytes": 5784
+    },
+    "alg-0072": {
+      "file": "audio/vocab/alg-0072.mp3",
+      "sha256": "022f5c73c9134b10e997bb0d7f807fdd7eab268a3d3da5cfdf248e2aed3f809c",
+      "bytes": 5208
+    },
+    "alg-0073": {
+      "file": "audio/vocab/alg-0073.mp3",
+      "sha256": "2c4b957a764bba4ad07a582840725324972166a54623b3e4b2e8957e480e6546",
+      "bytes": 5593
+    },
+    "alg-0074": {
+      "file": "audio/vocab/alg-0074.mp3",
+      "sha256": "cd45c2c44a1d9afe2416dab9dd096f3ec2e9260019c6b9effb941dbf030cc90e",
+      "bytes": 5228
+    },
+    "alg-0076": {
+      "file": "audio/vocab/alg-0076.mp3",
+      "sha256": "35263a1c9e59901b17f8ecbfde64eb3e26a5dcc3413e3d2e6c41453c50aad28f",
+      "bytes": 5675
+    },
+    "alg-0077": {
+      "file": "audio/vocab/alg-0077.mp3",
+      "sha256": "4a9d47bf284003e37ae99f8a2cfea34e6ee5a1645cc16459ad672ff7b714e84f",
+      "bytes": 5675
+    },
+    "alg-0078": {
+      "file": "audio/vocab/alg-0078.mp3",
+      "sha256": "537f4fe08ccfc5a5ea548482b50d090f48245629ba6cf4e71aa3f07d1b4e2830",
+      "bytes": 4460
+    },
+    "alg-0080": {
+      "file": "audio/vocab/alg-0080.mp3",
+      "sha256": "aafe44320bcf700fd278202e7d1dc2942f32ee52fc32bdda506b209d2b9e2aa3",
+      "bytes": 4907
+    },
+    "alg-0081": {
+      "file": "audio/vocab/alg-0081.mp3",
+      "sha256": "174163b67477ed69d7bb98d8652404ba8ebe9362c03fcb53a85cd4c9cf39475c",
+      "bytes": 4076
+    },
+    "alg-0082": {
+      "file": "audio/vocab/alg-0082.mp3",
+      "sha256": "b4b559790f3eaa4e8cb4647ef0d84083ca66d800d9845bde339bcb781b189537",
+      "bytes": 4844
+    },
+    "alg-0083": {
+      "file": "audio/vocab/alg-0083.mp3",
+      "sha256": "636087ba7ea0f725b91f0b04f157a1a370a3402d5befa1818756e8cec5d92eb3",
+      "bytes": 4331
+    },
+    "alg-0084": {
+      "file": "audio/vocab/alg-0084.mp3",
+      "sha256": "3011cbbbb49b9e80d4e936990c643a395ea8dced35ec545dd9b920ae0ed2931c",
+      "bytes": 6750
+    },
+    "alg-0086": {
+      "file": "audio/vocab/alg-0086.mp3",
+      "sha256": "a62579bc49096bfedfd145e4309f8dd64654bca143a78e96ae4a9931ae881348",
+      "bytes": 5612
+    },
+    "alg-0087": {
+      "file": "audio/vocab/alg-0087.mp3",
+      "sha256": "af9a926ae47c7ef76278bf567270790fa16afebce78e4ae1cadee22bdcb94604",
+      "bytes": 4522
+    },
+    "alg-0087b": {
+      "file": "audio/vocab/alg-0087b.mp3",
+      "sha256": "af9a926ae47c7ef76278bf567270790fa16afebce78e4ae1cadee22bdcb94604",
+      "bytes": 4522
+    },
+    "alg-0088": {
+      "file": "audio/vocab/alg-0088.mp3",
+      "sha256": "8c60257c1fbb310e56230617ce77825065b4c080b31554975ee22cefca6a8420",
+      "bytes": 7019
+    },
+    "alg-0089": {
+      "file": "audio/vocab/alg-0089.mp3",
+      "sha256": "42892f13bb5b7b9962ded24abdd114d04439f5b9bd56ccc75cd4affb25ddd51f",
+      "bytes": 4714
+    },
+    "alg-0090": {
+      "file": "audio/vocab/alg-0090.mp3",
+      "sha256": "4cf1074bfc1d5de20ebf08474c212a2da5fbbcbdf9b795ce1b76d90f03fa562f",
+      "bytes": 5976
+    },
+    "alg-0091": {
+      "file": "audio/vocab/alg-0091.mp3",
+      "sha256": "8102b2f98bf772e40fe3c1999c388eebea1c14ad9e168217b868935be0a050a2",
+      "bytes": 6443
+    },
+    "alg-0092": {
+      "file": "audio/vocab/alg-0092.mp3",
+      "sha256": "4d0ef73d76f968562e0cf0fbe03d5697d681de59b2f660824c44f55ca12ea87a",
+      "bytes": 6188
+    },
+    "alg-0093": {
+      "file": "audio/vocab/alg-0093.mp3",
+      "sha256": "4516f04295558c5e04e19a0dcaf183ce1a90c377702cbd42835dc0b083f39a96",
+      "bytes": 5804
+    },
+    "alg-0094": {
+      "file": "audio/vocab/alg-0094.mp3",
+      "sha256": "f33c1418a84ca69c1812537603313773dfb61ee73363dd2280d0a19e33585174",
+      "bytes": 4907
+    },
+    "alg-0099": {
+      "file": "audio/vocab/alg-0099.mp3",
+      "sha256": "93dd674288016db76ebccc8d7c9fe1f7ae87c4ffd0e6b2a44add4abb9f76909f",
+      "bytes": 5784
+    },
+    "alg-0101": {
+      "file": "audio/vocab/alg-0101.mp3",
+      "sha256": "f9a426242f64f4f2c3b3549e05c10b4f636f648203fb4f5a01ea2f7366b5992f",
+      "bytes": 6168
+    },
+    "alg-0103": {
+      "file": "audio/vocab/alg-0103.mp3",
+      "sha256": "05051623f696a6e5d1ae014f7a358c6d865dc510845a10e583f96e13f8db5b75",
+      "bytes": 4844
+    },
+    "alg-0104": {
+      "file": "audio/vocab/alg-0104.mp3",
+      "sha256": "6e4331ab4e58b69329766cbc355e9288d18863fda751b69de79e18f1446a2b90",
+      "bytes": 3371
+    },
+    "alg-0105": {
+      "file": "audio/vocab/alg-0105.mp3",
+      "sha256": "023bb366aa59ac1fed4ea5665414a55c5412affbf8367e145accf84957aba611",
+      "bytes": 4714
+    },
+    "alg-0105b": {
+      "file": "audio/vocab/alg-0105b.mp3",
+      "sha256": "023bb366aa59ac1fed4ea5665414a55c5412affbf8367e145accf84957aba611",
+      "bytes": 4714
+    },
+    "alg-0106": {
+      "file": "audio/vocab/alg-0106.mp3",
+      "sha256": "28733cce2d148289393eb86084da07de3e98a495122f674a45afe7b62fd653d1",
+      "bytes": 17110
+    },
+    "alg-0107": {
+      "file": "audio/vocab/alg-0107.mp3",
+      "sha256": "65d08d2c50106596735ef92e591dfc041d0b2a5f5b55fcc5a7129076277452c9",
+      "bytes": 5098
+    },
+    "alg-0108": {
+      "file": "audio/vocab/alg-0108.mp3",
+      "sha256": "70f5e66683706f36af06181870bac5434aa257b9ead609e6e2ee2b92e60eb030",
+      "bytes": 12690
+    },
+    "alg-0109": {
+      "file": "audio/vocab/alg-0109.mp3",
+      "sha256": "7a99a1034c6f533337481b8b3f34643f78b688a4051d74f13782f825ea662c59",
+      "bytes": 9298
+    },
+    "alg-0110": {
+      "file": "audio/vocab/alg-0110.mp3",
+      "sha256": "02afd7d32a68e71b1ad6b674009628b05b08d4034bae7d825ac89340de712990",
+      "bytes": 8667
+    },
+    "alg-0111": {
+      "file": "audio/vocab/alg-0111.mp3",
+      "sha256": "8527a31715db844d6827fc6e2725d5496ec3394b1275a27195b24e1ff1dcf790",
+      "bytes": 4460
+    },
+    "alg-0113": {
+      "file": "audio/vocab/alg-0113.mp3",
+      "sha256": "a243ce3f7c8df6b674775f12072569f9a70d9510246cad8e9f0b123320b92bc0",
+      "bytes": 5228
+    },
+    "alg-0113b": {
+      "file": "audio/vocab/alg-0113b.mp3",
+      "sha256": "a243ce3f7c8df6b674775f12072569f9a70d9510246cad8e9f0b123320b92bc0",
+      "bytes": 5228
+    },
+    "alg-0114": {
+      "file": "audio/vocab/alg-0114.mp3",
+      "sha256": "dd84ad0cf42aabc1606dc300acb687fb55d06c21717571b55835e28666639954",
+      "bytes": 4460
+    },
+    "alg-0114b": {
+      "file": "audio/vocab/alg-0114b.mp3",
+      "sha256": "dd84ad0cf42aabc1606dc300acb687fb55d06c21717571b55835e28666639954",
+      "bytes": 4460
+    },
+    "alg-0116": {
+      "file": "audio/vocab/alg-0116.mp3",
+      "sha256": "79dd2acc2336666393790e93e9fa2d0a7e58405a5918a8f810950627d1240dab",
+      "bytes": 7148
+    },
+    "alg-0117": {
+      "file": "audio/vocab/alg-0117.mp3",
+      "sha256": "1506ae4ea11ccec8edd8897813fd877c8d1b5eb9badfc89ef12174cca10cba7c",
+      "bytes": 5804
+    },
+    "alg-0118": {
+      "file": "audio/vocab/alg-0118.mp3",
+      "sha256": "1c2ce9094a98c21b114c5114d38cb02ccb4fbb267dec0fc967b196fe40cfb291",
+      "bytes": 5996
+    },
+    "alg-0120": {
+      "file": "audio/vocab/alg-0120.mp3",
+      "sha256": "9aceeb43caa401cc3ec814a7192735d5057b290ba3ec072b3dc89521a1fe137f",
+      "bytes": 5867
+    },
+    "alg-0121": {
+      "file": "audio/vocab/alg-0121.mp3",
+      "sha256": "56937957ba5c1d45d03e23879acbad3c9bd1bbb6517d2975b400d202f0a5dd07",
+      "bytes": 5036
+    },
+    "alg-0122": {
+      "file": "audio/vocab/alg-0122.mp3",
+      "sha256": "0fb6564e0d8d09f1ee5c93714f927f71ec3515f7ac97656234c7185f391e6723",
+      "bytes": 4076
+    },
+    "alg-0123": {
+      "file": "audio/vocab/alg-0123.mp3",
+      "sha256": "000ee80e1085afd4919babf8b0730b60f09c8ae30ff34e46c77480b814a9800f",
+      "bytes": 4268
+    },
+    "alg-0124": {
+      "file": "audio/vocab/alg-0124.mp3",
+      "sha256": "39acfe5b7ad4a9bbec3282091a3b290b59237f668753c8f196e0b4eb3c7fb099",
+      "bytes": 4460
+    },
+    "alg-0125": {
+      "file": "audio/vocab/alg-0125.mp3",
+      "sha256": "efa19443d6cb6dbceaea0b688a2076bf097e3479f67db2b22162206f85b9c2f7",
+      "bytes": 5804
+    },
+    "alg-0126": {
+      "file": "audio/vocab/alg-0126.mp3",
+      "sha256": "527953f9986dc8aafce75effdaa63ccefc4d2b07e4bd06c1d16c7c2c8d6b4f64",
+      "bytes": 6380
+    },
+    "alg-0127": {
+      "file": "audio/vocab/alg-0127.mp3",
+      "sha256": "ee2a75cc31a4248e1a6ee88007c6e220c658a4e2d219738fb6b583e662e32a31",
+      "bytes": 4268
+    },
+    "alg-0128": {
+      "file": "audio/vocab/alg-0128.mp3",
+      "sha256": "8ae82c246a640e68f3f8b1e36b5f1617f5b2e9e1c30d01e890547a5cbf685fee",
+      "bytes": 5036
+    },
+    "alg-0129": {
+      "file": "audio/vocab/alg-0129.mp3",
+      "sha256": "a1381b7fc8952857ed9b1bb56b7fef5d2f9fecc972a7a52977028be63257cac4",
+      "bytes": 4652
+    },
+    "alg-0131": {
+      "file": "audio/vocab/alg-0131.mp3",
+      "sha256": "e17b9324df98d414107122dc3dad848cbf67e3a001d82f5a6ccd359ca5086539",
+      "bytes": 5612
+    },
+    "alg-0131b": {
+      "file": "audio/vocab/alg-0131b.mp3",
+      "sha256": "e17b9324df98d414107122dc3dad848cbf67e3a001d82f5a6ccd359ca5086539",
+      "bytes": 5612
+    },
+    "alg-0132": {
+      "file": "audio/vocab/alg-0132.mp3",
+      "sha256": "017aa1b9620d122e6084751102a31c3cb0c5d123920acc4cfa5b2af4ee66973e",
+      "bytes": 4460
+    },
+    "alg-0133": {
+      "file": "audio/vocab/alg-0133.mp3",
+      "sha256": "52899a23ff0a42a6bdf275b54222513f5ff69f30ae268b7c2bfd668c6e55596c",
+      "bytes": 6380
+    },
+    "alg-0134": {
+      "file": "audio/vocab/alg-0134.mp3",
+      "sha256": "21d393518642cd0400e25db0fd59115f64f7d74edfee098b8f75e4f9ea096daf",
+      "bytes": 5420
+    },
+    "alg-0135": {
+      "file": "audio/vocab/alg-0135.mp3",
+      "sha256": "8c5f80d282dae8ff2b19060c0b8cc73ad3a370e8cac884755d0071553d89643a",
+      "bytes": 5996
+    },
+    "alg-0137": {
+      "file": "audio/vocab/alg-0137.mp3",
+      "sha256": "b7221a2c9f6e95a899ad462904befe757309d4e86d7cb632fcdc6165ef4ed7b3",
+      "bytes": 5420
+    },
+    "alg-0138": {
+      "file": "audio/vocab/alg-0138.mp3",
+      "sha256": "d2179781e660f07abb187a80493641c0a025ba46fd939505a7bec2962d72a6c0",
+      "bytes": 7340
+    },
+    "alg-0139": {
+      "file": "audio/vocab/alg-0139.mp3",
+      "sha256": "97cb2e92270df86d200dac9ed8a7975691b06f3d7c86a89ddc1c321ac2ee81ad",
+      "bytes": 5804
+    },
+    "alg-0140": {
+      "file": "audio/vocab/alg-0140.mp3",
+      "sha256": "ef0f631d5405069fd419a2688c7200de8503d8aed8bf94c1a0a128667d53d768",
+      "bytes": 4460
+    },
+    "alg-0142": {
+      "file": "audio/vocab/alg-0142.mp3",
+      "sha256": "3f07d360d9cc2b207c4e7391aab06747c9c0e8425c6c7bb4b998aff31df0c4ac",
+      "bytes": 7148
+    },
+    "alg-0143": {
+      "file": "audio/vocab/alg-0143.mp3",
+      "sha256": "501cac36656373e9ea3963d70a68057480712fbc2936047f1930aa127743b47c",
+      "bytes": 5612
+    },
+    "alg-0144": {
+      "file": "audio/vocab/alg-0144.mp3",
+      "sha256": "642dc78d428e95b8a6ce3e43f9bdefa4fb420baef990e4fa32818f2eab5facec",
+      "bytes": 7532
+    },
+    "alg-0145": {
+      "file": "audio/vocab/alg-0145.mp3",
+      "sha256": "55431ba6bfca984996fceaa12cfbf19f5b6a8953a2a8106554ba2d079c77614e",
+      "bytes": 6572
+    },
+    "alg-0146": {
+      "file": "audio/vocab/alg-0146.mp3",
+      "sha256": "a1e3347d22975c82b3463e30d4c237561cb92ec40d82ad21383a13c6885a5303",
+      "bytes": 5996
+    },
+    "alg-0147": {
+      "file": "audio/vocab/alg-0147.mp3",
+      "sha256": "4c0d748095a46ac17455dd47c7e3fba1b98cef35e3777cc5e3fafabefb341cbe",
+      "bytes": 5036
+    },
+    "alg-0148": {
+      "file": "audio/vocab/alg-0148.mp3",
+      "sha256": "bdedd58fbba70a45a7ceb0ce40c6ac6069b6e3c03ec3368a2df98a9c7b8bf14b",
+      "bytes": 5996
+    },
+    "alg-0150": {
+      "file": "audio/vocab/alg-0150.mp3",
+      "sha256": "789f4190da0ef40c649f97554e8a8df1cbabefc7054032e9517adf2f9ba4e1bf",
+      "bytes": 5612
+    },
+    "alg-0171": {
+      "file": "audio/vocab/alg-0171.mp3",
+      "sha256": "e387ea7a40dc7b8d76538b1423618922bb58358fd4adaa81e7a08034e97f0142",
+      "bytes": 6188
+    },
+    "alg-0171b": {
+      "file": "audio/vocab/alg-0171b.mp3",
+      "sha256": "e387ea7a40dc7b8d76538b1423618922bb58358fd4adaa81e7a08034e97f0142",
+      "bytes": 6188
+    },
+    "alg-0173": {
+      "file": "audio/vocab/alg-0173.mp3",
+      "sha256": "5daf0525fe1b939e887925dc57de06d79d3d216983716615c9b0cabc118ffe52",
+      "bytes": 5228
+    },
+    "alg-0178": {
+      "file": "audio/vocab/alg-0178.mp3",
+      "sha256": "3f9a74c254ddb68b5fbd6956aee2f2d0952c5ec76000cb1dd0ecc2708e7cca91",
+      "bytes": 26385
+    },
+    "alg-0187": {
+      "file": "audio/vocab/alg-0187.mp3",
+      "sha256": "3e9a8d76d3d8dabfec312d55b9e0f3690e9594a390a9e87af9ec6468307a6fe6",
+      "bytes": 14483
+    },
+    "alg-0189": {
+      "file": "audio/vocab/alg-0189.mp3",
+      "sha256": "3bc5a8ec75ab64844903c91e243daa962fbb70ba5e5dfccfb7d634df528c5575",
+      "bytes": 16403
+    },
+    "alg-0190": {
+      "file": "audio/vocab/alg-0190.mp3",
+      "sha256": "10af54b0fa08fae9b2724f4a2ffd3df7203b295d34cac8c8dacd5e424c5f1867",
+      "bytes": 17555
+    },
+    "alg-0191": {
+      "file": "audio/vocab/alg-0191.mp3",
+      "sha256": "cd7a6e5a8b630d69a2f400e770d89befd7144f1324645af9bf2ba8f33396e302",
+      "bytes": 14291
+    },
+    "alg-0194": {
+      "file": "audio/vocab/alg-0194.mp3",
+      "sha256": "cab459011266deeabd2e4086e89e7414d664f60b3a04336fd8376dddc81aa0a6",
+      "bytes": 32915
+    },
+    "alg-0195": {
+      "file": "audio/vocab/alg-0195.mp3",
+      "sha256": "9821c20b4583d2937d56747dbb407bdb1ec6bc47836cd3d9e805c8725597b115",
+      "bytes": 6956
+    },
+    "alg-0197": {
+      "file": "audio/vocab/alg-0197.mp3",
+      "sha256": "d5139ace95dd10f1b5f84e8e9e70642d9b11610e1b7ca0b2e523ad359e3926de",
+      "bytes": 21587
+    },
+    "alg-0198": {
+      "file": "audio/vocab/alg-0198.mp3",
+      "sha256": "8fde82853f5c88a8e89282291a7edc6010c1aff3096feb832e7729068074c1bd",
+      "bytes": 11411
+    },
+    "alg-0199": {
+      "file": "audio/vocab/alg-0199.mp3",
+      "sha256": "84624616808743a78668549843cfca3e477b1440a248eaa43129e8ed51baa79e",
+      "bytes": 7763
+    },
+    "b1-126": {
+      "file": "audio/vocab/b1-126.mp3",
+      "sha256": "60191c39b748868fa331f7ef917a8c77ad910a2a2a5f1f70b4e312bdce372e74",
+      "bytes": 23869
+    },
+    "dar-0144": {
+      "file": "audio/vocab/dar-0144.mp3",
+      "sha256": "c1870c66c8c26fc442a874baa86e8ac9b362167e835fa191ca1389f78a5420a4",
+      "bytes": 5401
+    },
+    "dar-0160": {
+      "file": "audio/vocab/dar-0160.mp3",
+      "sha256": "1002b4df9378b5b6f4e0376dddf95cd86268b0cae67d8a2c5342ec574d2695db",
+      "bytes": 14081
+    },
+    "alg-0008": {
+      "file": "audio/vocab/alg-0008.mp3",
+      "sha256": "c525a6a64bc3e3ad3bd76cb35e3ab47217648b2109efe767a2fadd35b651a1c3",
+      "bytes": 9644
+    },
+    "alg-0019": {
+      "file": "audio/vocab/alg-0019.mp3",
+      "sha256": "35ac67f9682fd5b26c54b9f39ca989ff07cbad0750e17175eb222b0491fa4e61",
+      "bytes": 10796
+    },
+    "alg-0033": {
+      "file": "audio/vocab/alg-0033.mp3",
+      "sha256": "97eaac1923b17f99d7ddedd23c2ba09e1a61d123f264876fc3bf8350a599796b",
+      "bytes": 7148
+    },
+    "dar-0038": {
+      "file": "audio/vocab/dar-0038.mp3",
+      "sha256": "7ffce91a9274cea7a507bf080c61bb49b96b4e4ae49dc630b66b963cde2093d9",
+      "bytes": 6956
+    },
+    "dar-0042": {
+      "file": "audio/vocab/dar-0042.mp3",
+      "sha256": "2f2626306b06108444050153bf11cf31210a6fcdb1b34648e44e6781d231faf3",
+      "bytes": 9644
+    },
+    "dar-0044": {
+      "file": "audio/vocab/dar-0044.mp3",
+      "sha256": "2f6f7dab113f02d553922491ff3efc0c6d7641965dfa8dc889a293ecb719c242",
+      "bytes": 16748
+    },
+    "dar-0000": {
+      "file": "audio/vocab/dar-0000.mp3",
+      "sha256": "d8ee0eb2140d22b2457885f732db5364a50736f83128ea27d029f431a17322cb",
+      "bytes": 5804
+    },
+    "dar-0002": {
+      "file": "audio/vocab/dar-0002.mp3",
+      "sha256": "9239c53d4b0261a7f17886cb62a9c3d240b25629d446a106173c206c54d0fc83",
+      "bytes": 6956
+    },
+    "dar-0040": {
+      "file": "audio/vocab/dar-0040.mp3",
+      "sha256": "e68f1f60862fdabefd81ba1904378fc582b13c6dd310092b5dcf5236c99e0089",
+      "bytes": 12908
+    },
+    "dar-0043": {
+      "file": "audio/vocab/dar-0043.mp3",
+      "sha256": "7426a730176e21c429727dc4815d1278544471bd51139efc8e812937a14cf268",
+      "bytes": 15404
+    },
+    "dar-0001": {
+      "file": "audio/vocab/dar-0001.mp3",
+      "sha256": "e58f084381f097dd3830c7633e10e270d0877e6c16b2823dea82ae0a808fa7d6",
+      "bytes": 8300
+    },
+    "dar-0006": {
+      "file": "audio/vocab/dar-0006.mp3",
+      "sha256": "f15ff74746e34a84903a8d38faeb004ee6b1229d91ac1a01a9017d3af7820878",
+      "bytes": 7724
+    },
+    "dar-0145": {
+      "file": "audio/vocab/dar-0145.mp3",
+      "sha256": "55daf57bd5bf859f616435503138103ace347882c64421e91f6e2a87bb143871",
+      "bytes": 16748
+    },
+    "dar-0146": {
+      "file": "audio/vocab/dar-0146.mp3",
+      "sha256": "a535b09d6045d0df2bc7a5c21d3a33399f345a988a2489cb82d3df8bf2726b04",
+      "bytes": 12908
+    },
+    "dar-0003": {
+      "file": "audio/vocab/dar-0003.mp3",
+      "sha256": "4fdfce276333f3b9689be227ee751ce8c30490ddbecb823d4b488a2b98890a0b",
+      "bytes": 6380
+    },
+    "dar-0137": {
+      "file": "audio/vocab/dar-0137.mp3",
+      "sha256": "5aa5020f442fb6ab09fe43d556cd069d9ae133fb7c03b1a9dec3595a7332cfcc",
+      "bytes": 10988
+    },
+    "dar-0139": {
+      "file": "audio/vocab/dar-0139.mp3",
+      "sha256": "79091d6511fa5ee2f42d40481630d3c7ba6cf26a2495a185ba2670a7a707ac17",
+      "bytes": 6380
+    },
+    "alg-0034": {
+      "file": "audio/vocab/alg-0034.mp3",
+      "sha256": "0f3dd59f0680b2fc6e3ad02a2497b485f61d484b7b9e5d80f5684f79bf26527b",
+      "bytes": 1311212
+    },
+    "dar-0135": {
+      "file": "audio/vocab/dar-0135.mp3",
+      "sha256": "6c9f1bb1b5953a02f52cfa11dd09f0fbf699e76dd287a7098004b3a813914989",
+      "bytes": 13484
+    },
+    "dar-0136": {
+      "file": "audio/vocab/dar-0136.mp3",
+      "sha256": "b1e828997d18f714cb758f901933bce62219e32033953ef5b1056e8d9f4e5173",
+      "bytes": 19244
+    },
+    "dar-0041": {
+      "file": "audio/vocab/dar-0041.mp3",
+      "sha256": "9ae9a2025d846b09797c0a6d6730337373d5c58dd3d596b73cc7e7709e9179ad",
+      "bytes": 6380
+    },
+    "alg-0015": {
+      "file": "audio/vocab/alg-0015.mp3",
+      "sha256": "37cff0fc4dca5b8c0b27f768f88221ad8767823c23e334751f142ae6f99f0310",
+      "bytes": 8300
+    },
+    "alg-0048": {
+      "file": "audio/vocab/alg-0048.mp3",
+      "sha256": "1db22db679268d9296784631354dd4d755166a9cee6ad7922f522d0e231cb218",
+      "bytes": 10220
+    },
+    "dar-0141": {
+      "file": "audio/vocab/dar-0141.mp3",
+      "sha256": "a2bbc89ef91a74f5aff172dcb20e7089a469772fa20a55858f827e578aa2ab31",
+      "bytes": 8876
+    },
+    "alg-0005": {
+      "file": "audio/vocab/alg-0005.mp3",
+      "sha256": "43a25edee28427e1a45b4ff1f403911342f45398fb4d3c457cd8bf39b55c1519",
+      "bytes": 5804
+    },
+    "dar-0005": {
+      "file": "audio/vocab/dar-0005.mp3",
+      "sha256": "485972d117e85b06a5fdd26cfa7bba0f0b2b0d87b8c13e9e7c2b4378fb7a7d7b",
+      "bytes": 6380
+    },
+    "dar-0007": {
+      "file": "audio/vocab/dar-0007.mp3",
+      "sha256": "fbc274087f8452774e55bb347fe332a8e57559d2e5ac9a8595a3fc4d2a2ff18b",
+      "bytes": 5228
+    },
+    "dar-0023": {
+      "file": "audio/vocab/dar-0023.mp3",
+      "sha256": "392b58cf9d2545634c06d947b62821362a158fdf50244af6869ff895a3822720",
+      "bytes": 15404
+    },
+    "dar-0011": {
+      "file": "audio/vocab/dar-0011.mp3",
+      "sha256": "6188ba9ba9d5e4b82b80707523ae195a321a9ae0a9246f06d9920f2895e22ff6",
+      "bytes": 7724
+    },
+    "b1-001": {
+      "file": "audio/vocab/b1-001.mp3",
+      "sha256": "16c5247a7058b83e22750212e7ce7c353d8c79be4cd86f6bc2856493a816d49c",
+      "bytes": 19820
+    },
+    "b1-002": {
+      "file": "audio/vocab/b1-002.mp3",
+      "sha256": "9a39d4829d205ed70585e383b14ad2b33a62c70ba1ed4c664ebb030942365410",
+      "bytes": 7148
+    },
+    "b1-003": {
+      "file": "audio/vocab/b1-003.mp3",
+      "sha256": "ba2855de794cbdcd3bdeebb3bff272a7744664879f4822825559585bf0929957",
+      "bytes": 9068
+    },
+    "b1-004": {
+      "file": "audio/vocab/b1-004.mp3",
+      "sha256": "e94c2ea866bceb1e43cf7708f082bca7f612c34cccc03b4962d402db8f3029ab",
+      "bytes": 5036
+    },
+    "alg-0033b": {
+      "file": "audio/vocab/alg-0033b.mp3",
+      "sha256": "ee1d58ede694fd59684d44881393340ffa83d8eed1980d3d9fa63ed960c8753e",
+      "bytes": 10220
+    }
+  },
+  "alphabet": [
+    {
+      "file": "audio/alphabet/letter-00.opus",
+      "sha256": "540a48888e6ec1ecb32c7145e4e527e3bf754d4e9487b2648723f5d8dd633a5c",
+      "bytes": 1517
+    },
+    {
+      "file": "audio/alphabet/letter-01.opus",
+      "sha256": "88cc008b8ccbae8a6211a3db521d536695141ec22f7392fa33472d44f2625b99",
+      "bytes": 2720
+    },
+    {
+      "file": "audio/alphabet/letter-02.opus",
+      "sha256": "4b34a664e009885b71f414740aad99d501fcb9a79f68f0c9153f42a401f7dde9",
+      "bytes": 4054
+    },
+    {
+      "file": "audio/alphabet/letter-03.opus",
+      "sha256": "0a4fff51c21f7f497077b5df4c722171209ce432345770b6f686b93dc216105b",
+      "bytes": 4403
+    },
+    {
+      "file": "audio/alphabet/letter-04.opus",
+      "sha256": "3c75f17316abc7e96ba5dea55e9f68bb191780ea074a33bf4d7c9965dc79c312",
+      "bytes": 2429
+    },
+    {
+      "file": "audio/alphabet/letter-05.opus",
+      "sha256": "ee8b5e4e7397a0e983b42dd30eaac3d2f69660de2b5ddc65b1d7d141a0cc137b",
+      "bytes": 2085
+    },
+    {
+      "file": "audio/alphabet/letter-06.opus",
+      "sha256": "d4843d3e100faa580bb714a8811ed35e673088ba8978f4ef15a3f7df3aa8bb14",
+      "bytes": 2014
+    },
+    {
+      "file": "audio/alphabet/letter-07.opus",
+      "sha256": "425b9003455132775c54d65527ecbc00cf01323eef632c8f5f896ba314a1757c",
+      "bytes": 2298
+    },
+    {
+      "file": "audio/alphabet/letter-08.opus",
+      "sha256": "fd832c86319eb77033af30434b451e764761be97183b5b2f292b1e47b558a6da",
+      "bytes": 2460
+    },
+    {
+      "file": "audio/alphabet/letter-09.opus",
+      "sha256": "5792090a1cbcc7e46f20db2342a4f348a1b415d05f60d35827e5d9163855a8a7",
+      "bytes": 1861
+    },
+    {
+      "file": "audio/alphabet/letter-10.opus",
+      "sha256": "da514470e305a82cce08023722a91201680521e5852db179b8b3238c4e240808",
+      "bytes": 2439
+    },
+    {
+      "file": "audio/alphabet/letter-11.opus",
+      "sha256": "ee89963da36cfabe71bd98d5c1c5fe78ed4fb8f519e4652599158542d3af9b1f",
+      "bytes": 2114
+    },
+    {
+      "file": "audio/alphabet/letter-12.opus",
+      "sha256": "c6727fa5442ddcc8077b6c4bcf53508133aa56232243ad09580f9f0ca453b14d",
+      "bytes": 2637
+    },
+    {
+      "file": "audio/alphabet/letter-13.opus",
+      "sha256": "dabf2f9c56bc385afda2e18974032e23dc211a2d1fa591147a755ee5cd5bc3ec",
+      "bytes": 2586
+    },
+    {
+      "file": "audio/alphabet/letter-14.opus",
+      "sha256": "4d75dcc2faac839a949536a9ede534d15225f09b7aa3f8aff85b029685cf3d4c",
+      "bytes": 2212
+    },
+    {
+      "file": "audio/alphabet/letter-15.opus",
+      "sha256": "8c09dcb92dcfccec9635ecb771526934df7ed62719f15a40f0024515221bb49b",
+      "bytes": 1485
+    },
+    {
+      "file": "audio/alphabet/letter-16.opus",
+      "sha256": "411bd5d338b6dcac1ec9c432504e2fddc75c1ea4ff7ef4fcdbf6d0a4ff1e64bf",
+      "bytes": 2012
+    },
+    {
+      "file": "audio/alphabet/letter-17.opus",
+      "sha256": "88835119f83cdcb52d92a59e36017e4b10d94e54c347584b86daf4faf9bcce47",
+      "bytes": 2020
+    },
+    {
+      "file": "audio/alphabet/letter-18.opus",
+      "sha256": "9f38a3e7dbb25516ab2811e42eeae952ce26f11b7944eac1e7338f29bb31d105",
+      "bytes": 2576
+    },
+    {
+      "file": "audio/alphabet/letter-19.opus",
+      "sha256": "6f7b3d5375593a98ba988886cab0bac8725ff2bad5bf9556d50d2f08953754b4",
+      "bytes": 1924
+    },
+    {
+      "file": "audio/alphabet/letter-20.opus",
+      "sha256": "0776bc813df1e48005744834c8d771eba41bd5e6ac20bcd04ce0b48b251336c4",
+      "bytes": 1926
+    },
+    {
+      "file": "audio/alphabet/letter-21.opus",
+      "sha256": "99c4216a48e036009654fee51ea940f0a6e8a2e021e15e1e62f402c5117befe1",
+      "bytes": 2408
+    },
+    {
+      "file": "audio/alphabet/letter-22.opus",
+      "sha256": "d024d8de2c5d8b8b10590748407726cdd0b8a3ab650a46ebd3db5a004a734d79",
+      "bytes": 2277
+    },
+    {
+      "file": "audio/alphabet/letter-23.opus",
+      "sha256": "e557a98401538669ab2f97b1330dc0969d9d744aa896bf9f3fe6add5c798b492",
+      "bytes": 2276
+    },
+    {
+      "file": "audio/alphabet/letter-24.opus",
+      "sha256": "abee7c2e43b72b4f79418710d1c5cc07b1c314ede1572069d6b068548834a14d",
+      "bytes": 2116
+    },
+    {
+      "file": "audio/alphabet/letter-25.opus",
+      "sha256": "ff8c96db88c375d4e3f7635f6adaa93e7c6c76c1e98ab587e7045cbe1ff67ee9",
+      "bytes": 2030
+    },
+    {
+      "file": "audio/alphabet/letter-26.opus",
+      "sha256": "d8eb53284ff7ed3ad1658af974d9eb5dd7a5c698da47dad7f3da065ea4269476",
+      "bytes": 2279
+    },
+    {
+      "file": "audio/alphabet/letter-27.opus",
+      "sha256": "4f1e144c0b677cad74809c8db08a38788c342247a3081332eef1913c7ff7c4bf",
+      "bytes": 1869
+    }
+  ]
+}
