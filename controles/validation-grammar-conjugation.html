@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation audio — Grammaire &amp; Conjugaison</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 1100px; margin: 0 auto; padding: 1rem; background: #fafaf9; color: #1c1917; }
+  h1 { font-size: 1.45rem; margin-bottom: .4rem; }
+  h2 { font-size: 1.1rem; }
+  p { line-height: 1.45; }
+  .notice, .help { background: #ddf4ff; border: 1px solid #bae6fd; border-radius: .8rem; padding: .75rem .9rem; color: #075985; font-size: .9rem; }
+  .warning { background: #fff7ed; border: 1px solid #fdba74; border-radius: .8rem; padding: .75rem .9rem; color: #9a3412; font-size: .9rem; }
+  .notice strong { color: #1499d6; }
+  code { background: #f5f5f4; padding: .1rem .3rem; border-radius: .25rem; }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin: 1rem 0; padding: .8rem; background: #fff; border: 2px solid #e7e5e4; border-radius: .8rem; }
+  .controls label { display: grid; gap: .25rem; font-size: .82rem; font-weight: 700; color: #57534e; }
+  .controls input, .controls select, .note { width: 100%; border: 1px solid #d6d3d1; border-radius: .45rem; padding: .45rem .55rem; background: #fff; font: inherit; }
+  #stats { color: #57534e; font-size: .9rem; font-weight: 700; }
+  .card { background: #fff; border: 2px solid #e7e5e4; border-radius: .9rem; padding: .85rem 1rem; margin: .7rem 0; }
+  .card.flagged { border-color: #ff4b4b; background: #fff5f5; }
+  .top { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .45rem; }
+  .badge, .id { font-size: .72rem; font-weight: 800; border-radius: .4rem; padding: .2rem .45rem; }
+  .badge { background: #e5f4dd; color: #58a700; }
+  .badge.conjugation { background: #ddf4ff; color: #1499d6; }
+  .id { color: #78716c; background: #f5f5f4; font-family: monospace; }
+  .ar { direction: rtl; text-align: right; font-size: 1.35rem; font-weight: 800; color: #44403c; margin: .35rem 0; }
+  .la { font-size: 1rem; font-weight: 700; color: #1c1917; }
+  .fr, .meta { color: #78716c; font-size: .86rem; margin-top: .2rem; }
+  audio { width: 100%; height: 2.6rem; margin: .65rem 0; }
+  .missing { color: #ff4b4b; font-weight: 700; font-size: .85rem; }
+  .note { margin-top: .45rem; font-size: .88rem; }
+  .flag { display: inline-flex; gap: .35rem; align-items: center; margin-top: .5rem; color: #ff4b4b; font-size: .84rem; font-weight: 700; cursor: pointer; }
+  .export-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0; }
+  button { border: 0; border-radius: .5rem; padding: .55rem .75rem; background: #1499d6; color: #fff; font-weight: 700; cursor: pointer; }
+  button.secondary { background: #e7e5e4; color: #44403c; }
+  #export { white-space: pre-wrap; word-break: break-word; font-family: monospace; font-size: .78rem; background: #fff; border: 1px solid #d6d3d1; border-radius: .5rem; padding: .6rem; min-height: 4rem; }
+  .footer { color: #78716c; font-size: .8rem; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<h1>Validation audio — Grammaire &amp; Conjugaison</h1>
+<p class="notice"><strong>Sources : TTS Mistral archivé + Anki.</strong> Les fichiers du commit <code>089571c</code> sont réutilisés après le refus de la nouvelle requête API (HTTP 402, budget absent). <code>gram-3-0</code> (« dari ») utilise l’extrait Anki <code>Premiers_200/137</code> de « ma maison ». La prononciation reste à vérifier à l’oreille.</p>
+<p class="warning"><strong>Attention :</strong> 49 cartes n’ont pas de fichier audio : les 40 formes futures obsolètes <code>ra7</code> et les 9 formes de l’ancienne entrée <code>kane</code> (infinitif et futur). Les textes <code>douk</code> et <code>rak</code> / <code>rani…</code> sont conservés ; les 16 audios passé/present de <code>rak</code> sont disponibles.</p>
+<p class="help">Pour ouvrir cette page, lance depuis la racine du dépôt :<br><code>python3 -m http.server 8081</code><br>puis ouvre <code>http://localhost:8081/controles/validation-grammar-conjugation.html</code>.<br>Les notes et les cases « à retravailler » sont conservées dans le <code>localStorage</code> de ce navigateur.</p>
+
+<section class="controls" aria-label="Filtres">
+  <label>Onglet
+    <select id="bucket">
+      <option value="">Grammaire + Conjugaison</option>
+      <option value="grammar">Grammaire</option>
+      <option value="conjugation">Conjugaison</option>
+    </select>
+  </label>
+  <label>Verbe
+    <select id="verb"><option value="">Tous les verbes</option></select>
+  </label>
+  <label>Temps
+    <select id="tense">
+      <option value="">Tous les temps</option>
+      <option value="inf">Infinitif</option>
+      <option value="past">Passé</option>
+      <option value="present">Présent</option>
+      <option value="future">Futur</option>
+    </select>
+  </label>
+  <label>Recherche
+    <input id="search" type="search" placeholder="arabe, arabizi, français, identifiant…">
+  </label>
+</section>
+<p id="stats">Chargement…</p>
+<main id="list"></main>
+
+<section>
+  <h2>Annotations</h2>
+  <div class="export-actions">
+    <button id="copy" type="button">Copier les annotations (JSON)</button>
+    <button id="reset" class="secondary" type="button">Réinitialiser</button>
+  </div>
+  <div id="export"></div>
+</section>
+<p class="footer">Contrôle manuel uniquement : aucune transcription ou validation linguistique automatique n’est affirmée par cette page.</p>
+<noscript>Cette page nécessite JavaScript pour charger les audios et les filtres.</noscript>
+
+<script>
+let ITEMS = [];
+let AUDIO = {};
+let notes = loadNotes();
+const $ = id => document.getElementById(id);
+
+function loadNotes() {
+  try { return JSON.parse(localStorage.getItem('valid-grammar-conj-notes-v1') || '{}'); }
+  catch { return {}; }
+}
+function saveNotes() {
+  try { localStorage.setItem('valid-grammar-conj-notes-v1', JSON.stringify(notes)); } catch {}
+}
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function entryFor(item) {
+  return (AUDIO[item.bucket] || {})[item.id];
+}
+function visibleItems() {
+  const bucket = $('bucket').value;
+  const verb = $('verb').value;
+  const tense = $('tense').value;
+  const query = $('search').value.trim().toLowerCase();
+  return ITEMS.filter(item => {
+    if (bucket && item.bucket !== bucket) return false;
+    if (verb && item.verb !== verb) return false;
+    if (tense && item.tense !== tense) return false;
+    if (query) {
+      const haystack = [item.id, item.ar, item.la, item.fr, item.group, item.verb, item.pronoun].join(' ').toLowerCase();
+      if (!haystack.includes(query)) return false;
+    }
+    return true;
+  });
+}
+function card(item) {
+  const entry = entryFor(item);
+  const note = notes[item.id] || {};
+  const src = entry ? '../darjalingo_src/' + entry.file : '';
+  const player = src
+    ? `<audio controls preload="none" src="${escapeHtml(src)}" aria-label="Écouter ${escapeHtml(item.id)}"></audio>`
+    : '<p class="missing">Audio absent du manifeste.</p>';
+  return `<article class="card${note.flag ? ' flagged' : ''}" data-id="${escapeHtml(item.id)}">
+    <div class="top">
+      <span class="badge ${item.bucket}">${item.bucket === 'grammar' ? 'Grammaire' : 'Conjugaison'} · ${escapeHtml(item.source || 'TTS archivé')}</span>
+      <span class="id">${escapeHtml(item.id)}</span>
+    </div>
+    <div class="ar" dir="rtl" lang="ar">${escapeHtml(item.ar)}</div>
+    <div class="la">${escapeHtml(item.la)}</div>
+    <div class="fr">${escapeHtml(item.fr)}</div>
+    ${item.group ? `<div class="meta">${escapeHtml(item.group)}${item.pronoun ? ' · ' + escapeHtml(item.pronoun) : ''}</div>` : ''}
+    ${player}
+    <input class="note" type="text" placeholder="Note de prononciation / correction…" value="${escapeHtml(note.note || '')}" aria-label="Note pour ${escapeHtml(item.id)}">
+    <label class="flag"><input type="checkbox" ${note.flag ? 'checked' : ''}> à retravailler</label>
+  </article>`;
+}
+function bindCards() {
+  document.querySelectorAll('.card').forEach(cardEl => {
+    const id = cardEl.dataset.id;
+    const item = ITEMS.find(x => x.id === id);
+    cardEl.querySelector('.note').addEventListener('input', event => {
+      notes[id] = {...(notes[id] || {}), note: event.target.value};
+      saveNotes(); refreshExport();
+    });
+    const flag = cardEl.querySelector('.flag input');
+    flag.addEventListener('change', event => {
+      notes[id] = {...(notes[id] || {}), flag: event.target.checked};
+      cardEl.classList.toggle('flagged', event.target.checked);
+      saveNotes(); refreshExport();
+    });
+  });
+}
+function render() {
+  const visible = visibleItems();
+  const missing = visible.filter(item => !entryFor(item)).length;
+  $('stats').textContent = `${visible.length} / ${ITEMS.length} éléments affichés · ${missing} audio(s) absent(s) du manifeste`;
+  $('list').innerHTML = visible.map(card).join('');
+  bindCards();
+  refreshExport();
+}
+function refreshExport() {
+  const annotations = Object.entries(notes)
+    .filter(([, note]) => note.note || note.flag)
+    .map(([id, note]) => ({id, ...(ITEMS.find(item => item.id === id) || {}), ...note}));
+  $('export').textContent = JSON.stringify({source: 'TTS archivé 089571c ; gram-3-0 : Anki Premiers_200/137', annotations}, null, 2);
+}
+function populateVerbs() {
+  const verbs = [...new Set(ITEMS.filter(item => item.verb).map(item => item.verb))];
+  $('verb').innerHTML = '<option value="">Tous les verbes</option>' + verbs.map(verb => `<option value="${escapeHtml(verb)}">${escapeHtml(verb)}</option>`).join('');
+}
+async function load() {
+  try {
+    const [items, audio] = await Promise.all([
+      fetch('validation-grammar-conjugation-data.json').then(response => {
+        if (!response.ok) throw new Error('index introuvable (' + response.status + ')');
+        return response.json();
+      }),
+      fetch('../darjalingo_src/data/audio.json').then(response => {
+        if (!response.ok) throw new Error('manifeste introuvable (' + response.status + ')');
+        return response.json();
+      })
+    ]);
+    ITEMS = items;
+    AUDIO = audio;
+    populateVerbs();
+    render();
+  } catch (error) {
+    $('stats').textContent = 'Chargement impossible : ' + error.message;
+    $('stats').style.color = '#ff4b4b';
+  }
+}
+for (const id of ['bucket', 'verb', 'tense']) $(id).addEventListener('change', render);
+$('search').addEventListener('input', render);
+$('copy').addEventListener('click', async () => {
+  const text = $('export').textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    $('copy').textContent = 'Copié !';
+  } catch {
+    $('export').textContent = text;
+    $('copy').textContent = 'Sélectionne le JSON ci-dessus pour le copier';
+  }
+});
+$('reset').addEventListener('click', () => {
+  if (!confirm('Effacer les annotations de cette page ?')) return;
+  notes = {};
+  try { localStorage.removeItem('valid-grammar-conj-notes-v1'); } catch {}
+  render();
+});
+load();
+</script>
+</body>
+</html>

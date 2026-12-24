@@ -59,9 +59,9 @@ check('Identifiants de fiches uniques',
   new Set(VOCAB.map(v => v && v.i)).size === VOCAB.length,
   `${VOCAB.length} fiches`);
 const vocabAudio = audio.vocab && typeof audio.vocab === 'object' ? audio.vocab : {};
-const audioEntries = [...Object.values(vocabAudio), ...audio.alphabet];
+const audioEntries = [...Object.values(vocabAudio), ...audio.alphabet, ...Object.values(audio.grammar || {}), ...Object.values(audio.conjugation || {})];
 check('Manifeste audio : motif de fichier valide (miroir bootstrap.js)',
-  audioEntries.every(e => e && typeof e.file === 'string' && /^(audio\/(vocab|alphabet)\/)[A-Za-z0-9._-]+$/.test(e.file)));
+  audioEntries.every(e => e && typeof e.file === 'string' && /^(audio\/(vocab|alphabet|grammar|conjugation)\/)[A-Za-z0-9._-]+$/.test(e.file)));
 
 // Contrôles supplémentaires (schémas AGENTS.md)
 const themes = new Set(UNIT_ORDER);
@@ -87,27 +87,38 @@ check('Fiches : formes « tahder » / « nahdersh » / « ahder » présentes',
   laFields.some(t => t.includes('nahdersh')) &&
   laFields.some(t => t.includes('ahder bla3qel')));
 
-// Intégrité des fichiers audio (sha256 + taille) — vocab + alphabet
+// Intégrité des fichiers audio (sha256 + taille) — tous les groupes
 let audioOk = 0; const audioBad = [];
-for (const [id, e] of Object.entries(vocabAudio)) {
-  const p = path.join(ROOT, e.file);
-  if (!existsSync(p)) { audioBad.push(id + ' (fichier absent)'); continue; }
-  const buf = readFileSync(p);
-  const sha = createHash('sha256').update(buf).digest('hex');
-  if (sha !== e.sha256 || buf.length !== e.bytes) audioBad.push(id + ' (sha256/taille)');
-  else audioOk++;
+const audioGroups = { vocab: vocabAudio, alphabet: audio.alphabet, grammar: audio.grammar || {}, conjugation: audio.conjugation || {} };
+for (const [bucket, entries] of Object.entries(audioGroups)) {
+  for (const [id, e] of Object.entries(entries)) {
+    const p = path.join(ROOT, e.file);
+    const label = bucket === 'alphabet' ? e.file : bucket + '/' + id;
+    if (!existsSync(p)) { audioBad.push(label + ' (fichier absent)'); continue; }
+    const buf = readFileSync(p);
+    const sha = createHash('sha256').update(buf).digest('hex');
+    if (sha !== e.sha256 || buf.length !== e.bytes) audioBad.push(label + ' (sha256/taille)');
+    else audioOk++;
+  }
 }
-for (const e of audio.alphabet) {
-  const p = path.join(ROOT, e.file);
-  if (!existsSync(p)) { audioBad.push(e.file + ' (fichier absent)'); continue; }
-  const buf = readFileSync(p);
-  const sha = createHash('sha256').update(buf).digest('hex');
-  if (sha !== e.sha256 || buf.length !== e.bytes) audioBad.push(e.file + ' (sha256/taille)');
-  else audioOk++;
-}
+check('Audio grammaire/conjugaison déclarés (14 + 126)',
+  Object.keys(audio.grammar || {}).length === 14 && Object.keys(audio.conjugation || {}).length === 126,
+  `${Object.keys(audio.grammar || {}).length} grammaire, ${Object.keys(audio.conjugation || {}).length} conjugaison`);
 check('Intégrité audio (sha256 + taille des fichiers)', audioBad.length === 0,
   audioBad.length ? audioBad.slice(0, 5).join(', ') + (audioBad.length > 5 ? ` … +${audioBad.length - 5}` : '')
-    : `${audioOk} fichiers vérifiés (${Object.keys(vocabAudio).length} vocab + ${audio.alphabet.length} alphabet)`);
+    : `${audioOk} fichiers vérifiés (${Object.keys(vocabAudio).length} vocab + ${audio.alphabet.length} alphabet + ${Object.keys(audio.grammar || {}).length + Object.keys(audio.conjugation || {}).length} grammaire/conjugaison)`);
+const deletedFutureAudioIds = ['hder', 'kal', 'khedem', 'ra7', 'dir'].flatMap(verb =>
+  Array.from({ length: 8 }, (_, i) => `conj-${verb}-future-${i}`));
+check('Audios futurs obsolètes supprimés (40)',
+  deletedFutureAudioIds.every(id => !audio.conjugation?.[id] && !existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))),
+  `${deletedFutureAudioIds.length} identifiants vérifiés`);
+const migratedEtreAudioIds = ['past', 'present'].flatMap(tense =>
+  Array.from({ length: 8 }, (_, i) => `conj-rak-${tense}-${i}`));
+const removedEtreAudioIds = ['conj-kane-inf', ...Array.from({ length: 8 }, (_, i) => `conj-kane-future-${i}`)];
+check('Audios être : 16 migrés et 9 obsolètes retirés',
+  migratedEtreAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) &&
+  removedEtreAudioIds.every(id => !audio.conjugation?.[id] && !existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))),
+  '16 audios passé/present conservés, infinitif et futur retirés');
 
 /* ---------- 3. Rendu de l'application (jsdom, DOM simulé) ---------- */
 let dom, root;
@@ -121,7 +132,9 @@ try {
   }
   const ALPHABET_AUDIO = audio.alphabet.map(e => './' + e.file);
   const AUDIO = Object.fromEntries(Object.entries(vocabAudio).map(([id, e]) => [id, './' + e.file]));
-  dom.window.startDarija({ VOCAB, SENTENCES, UNIT_ORDER, ALPHABET, AUDIO, ALPHABET_AUDIO });
+  const GRAMMAR_AUDIO = Object.fromEntries(Object.entries(audio.grammar || {}).map(([id, e]) => [id, './' + e.file]));
+  const CONJ_AUDIO = Object.fromEntries(Object.entries(audio.conjugation || {}).map(([id, e]) => [id, './' + e.file]));
+  dom.window.startDarija({ VOCAB, SENTENCES, UNIT_ORDER, ALPHABET, AUDIO, ALPHABET_AUDIO, GRAMMAR_AUDIO, CONJ_AUDIO });
   await tick();
   root = dom.window.document.getElementById('root');
   check('Démarrage startDarija + rendu initial (onglet Leçons)', root.textContent.trim().length > 100,
@@ -149,6 +162,8 @@ try {
   clickButton('Grammaire'); await tick();
   let t = text();
   check('Grammaire : exemple « Wassmek? » rendu en واش سميتك؟', t.includes('واش سميتك؟'));
+  const gramBtns = root.querySelectorAll('[data-audio-id^="gram-"]');
+  check('Grammaire : 14 boutons audio rendus (un par exemple)', gramBtns.length === 14, gramBtns.length + ' boutons');
   check('Grammaire : ancienne graphie واسمك؟ absente', !t.includes('واسمك؟'));
   check('Grammaire : négation ما نفهمش rendue', t.includes('ما نفهمش'));
   check('Grammaire : action en cours راني نخدم rendue', t.includes('راني نخدم'));
@@ -157,13 +172,28 @@ try {
     t.includes('داري') && t.includes('دارك') && t.includes('دارها'));
   check('Grammaire : genre مليح / مليحة rendu', t.includes('مليح / مليحة') || (t.includes('مليح') && t.includes('مليحة')));
 
+  // Exercices de grammaire : ouverture, correction et navigation
+  clickButton('Exercices'); await tick();
+  const grammarExercise = root.querySelector('[data-topic-exercises="grammar"]');
+  const grammarOptions = root.querySelectorAll('[data-exercise-option]');
+  check('Grammaire : quiz ouvert avec 3 choix', grammarExercise && grammarOptions.length === 3 && grammarExercise.getAttribute('data-exercise-step') === '1');
+  grammarOptions[0].click(); await tick();
+  const grammarFeedback = root.querySelector('[data-exercise-feedback]');
+  clickButton('Continuer'); await tick();
+  check('Grammaire : réponse corrigée et question suivante',
+    grammarFeedback && grammarFeedback.textContent.includes('Bonne réponse !') && root.querySelector('[data-exercise-step]').getAttribute('data-exercise-step') === '2');
+  root.querySelector('button[aria-label="Fermer les exercices"]').click(); await tick();
+
   /* --- Onglet Conjugaison --- */
   clickButton('Conjugaison'); await tick();
   t = text();
   const pressed = [...root.querySelectorAll('button')].find(b => b.textContent.trim() === 'Présent');
   check('Conjugaison : tense par défaut = « Présent » (aria-pressed)', pressed && pressed.getAttribute('aria-pressed') === 'true');
   check('Conjugaison : section « Formes au féminin » absente', !text().includes('Formes au féminin'));
-  check('Conjugaison : aucun bouton audio résiduel', root.querySelectorAll('[data-audio-id]').length === 0);
+  const conjIds = [...root.querySelectorAll('[data-audio-id^="conj-"]')].map(b => b.getAttribute('data-audio-id'));
+  check('Conjugaison : bouton infinitif + 8 boutons de formes rendus',
+    conjIds.length === 9 && conjIds.includes('conj-hder-inf') && conjIds.includes('conj-hder-present-0') && conjIds.includes('conj-hder-present-7'),
+    conjIds.length + ' boutons');
 
   // Passé du verbe par défaut « parler » (index 0)
   clickButton('Passé'); await tick();
@@ -180,10 +210,10 @@ try {
   check('Parler (présent) : anciennes formes nhder/thder/yhder absentes',
     !t.includes('nhder') && !t.includes('thder') && !t.includes('yhder'));
 
-  // Futur de « parler » : auxiliaire ra7 + présent
+  // Futur de « parler » : auxiliaire douk + présent
   clickButton('Futur'); await tick();
   t = text();
-  check('Parler (futur) : « ra7 nahder » affiché', t.includes('ra7 nahder'));
+  check('Parler (futur) : « douk nahder » affiché', t.includes('douk nahder'));
 
   // Retour au passé pour la suite (verbe « aller »)
   clickButton('Passé'); await tick();
@@ -205,11 +235,11 @@ try {
   check('Aller (présent) : نَرُوحْ / تَرُوحْ / يَرُوحْ rendus',
     t.includes('نَرُوحْ') && t.includes('تَرُوحْ') && t.includes('يَرُوحْ'));
 
-  // Verbe « aller » — futur (auxiliaire ra7)
+  // Verbe « aller » — futur (auxiliaire douk)
   clickButton('Futur'); await tick();
   t = text();
-  check('Aller (futur) : رَاحْ devant le verbe (ex. رَاحْ نَرُوحْ)', t.includes('رَاحْ نَرُوحْ'));
-  check('Aller (futur) : translittération « ra7 nro7 » affichée', t.includes('ra7 nro7'));
+  check('Aller (futur) : دوك devant le verbe (ex. دوك نَرُوحْ)', t.includes('دوك نَرُوحْ'));
+  check('Aller (futur) : translittération « douk nro7 » affichée', t.includes('douk nro7'));
   check('Aller (futur) : ancienne graphie رَايح absente', !t.includes('رَايح'));
 
   // Verbe « avoir » (index 6) — futur puis passé
@@ -228,8 +258,24 @@ try {
   // Verbe « être » (index 5) — présent (rani…)
   selectVerb(5); await tick();
   t = text();
-  check('Être (présent) : رَانِي / رَاكْ / رَاهُمْ rendus',
-    t.includes('رَانِي') && t.includes('رَاكْ') && t.includes('رَاهُمْ'));
+  check('Être (présent) : en-tête rak / راك et رَانِي / رَاكْ / رَاهُمْ rendus',
+    t.includes('rak') && t.includes('راك') && t.includes('رَانِي') && t.includes('رَاكْ') && t.includes('رَاهُمْ'));
+  clickButton('Futur'); await tick();
+  t = text();
+  check('Être (futur) : mêmes formes inaccomplies que le présent',
+    t.includes('رَانِي') && t.includes('رَاكْ') && t.includes('رَاهُمْ') && !t.includes('نَكُونْ'));
+
+  // Exercices de conjugaison : ouverture, correction et navigation
+  clickButton('Exercices'); await tick();
+  const conjugationExercise = root.querySelector('[data-topic-exercises="conjugation"]');
+  const conjugationOptions = root.querySelectorAll('[data-exercise-option]');
+  check('Conjugaison : quiz ouvert avec 3 choix', conjugationExercise && conjugationOptions.length === 3 && conjugationExercise.getAttribute('data-exercise-step') === '1');
+  conjugationOptions[0].click(); await tick();
+  const conjugationFeedback = root.querySelector('[data-exercise-feedback]');
+  clickButton('Continuer'); await tick();
+  check('Conjugaison : réponse corrigée et question suivante',
+    conjugationFeedback && conjugationFeedback.textContent.includes('Bonne réponse !') && root.querySelector('[data-exercise-step]').getAttribute('data-exercise-step') === '2');
+  root.querySelector('button[aria-label="Fermer les exercices"]').click(); await tick();
 
   /* --- Onglet Alphabet (préservation : repli ex/la/fr pour la lettre ظ) --- */
   clickButton('Alphabet'); await tick();

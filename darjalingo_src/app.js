@@ -1,5 +1,5 @@
 window.startDarija=function(data){
-const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET}=data;
+const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET,GRAMMAR_AUDIO={},CONJ_AUDIO={}}=data;
 function createElement(type,props,...children){
 if(props&&typeof type==="string"){
 props=Object.assign({},props);
@@ -122,8 +122,13 @@ const unlockedThrough=Math.max(0,maxCompleted+1,s.unlocked||0);
 const nextLesson=Math.min(maxCompleted+1,unlockedThrough,totalLessons-1);
 return{completed,unlockedThrough,nextLesson,lessonsDone:completed.size};
 }
+function lessonTestPassed(mode,questionCount,goodCount){
+if(mode==="review")return true;
+const errors=questionCount-goodCount;
+return mode==="chapter"?questionCount===10&&errors<=2:mode==="lesson"&&errors<=2;
+}
 function chapterTestPassed(mode,questionCount,goodCount){
-return mode==="chapter"&&questionCount===10&&goodCount>=9;
+return lessonTestPassed("chapter",questionCount,goodCount);
 }
 function shuffle(a){
 const r=[...a];
@@ -190,6 +195,19 @@ return true;
 const ok=speak(fallbackText);
 if(!ok&&onError)onError();
 return ok;
+}
+function playClip(key,src,fallbackText){
+if(!src)return speak(fallbackText);
+try{
+const el=audioCache[key]||(audioCache[key]=new Audio(audioUrl(src)));
+el.currentTime=0;
+const playback=el.play();
+if(playback&&playback.catch)playback.catch(()=>{speak(fallbackText);});
+return true;
+}catch(e){return speak(fallbackText);}
+}
+function audioButton(id,src,fallbackText){
+return React.createElement("button",{type:"button","data-audio-id":id,onClick:(()=>playClip(id,src,fallbackText)),title:"Écouter","aria-label":"Écouter",className:"shrink-0 rounded-full bg-[#84d813] text-white grid place-items-center w-8 h-8 text-sm shadow-[0_4px_0_#58a700] active:translate-y-0.5 active:shadow-none"},"🔊");
 }
 function speak(text){
 try{
@@ -348,11 +366,17 @@ setPicked(true);
 function chapterPassed(){
 return chapterTestPassed(mode,exs.length,goodCount);
 }
+function isPassed(){
+return lessonTestPassed(mode,exs.length,goodCount);
+}
+function retry(){
+setIdx(0);setPicked(null);setRevealed(false);setChosen([]);setDone(false);setGoodCount(0);setLastGood(false);
+}
 function next(){
 setPicked(null);setRevealed(false);
 if(idx+1>=exs.length){
 const ns={...s};
-if(mode==="lesson"){
+if(mode==="lesson"&&isPassed()){
 ns.done={...(ns.done||{})};
 ns.done[lessonIdx]=(ns.done[lessonIdx]||0)+1;
 }
@@ -374,17 +398,17 @@ setDone(true);
 }
 if(done){
 const acc=Math.round((goodCount/exs.length)*100);
-const passed=mode!=="chapter"||chapterPassed();
+const passed=isPassed();const errors=exs.length-goodCount;
 const practice=practiceStats(s.practice);
 const shareLesson=lessonIdx+1;
 return(
-React.createElement("div",{"className":"max-w-xl mx-auto p-6 pt-16 text-center"},React.createElement("div",{"className":"text-7xl mb-4"},(passed&&acc>=70?"🎉":"💪")),React.createElement("h2",{"className":"text-3xl font-extrabold mb-2"},(mode==="chapter"?(passed?"Chapitre validé !":"Test échoué"):mode==="review"?"Révision terminée !":"Leçon terminée !")),React.createElement("p",{"className":"text-lg text-stone-500 mb-2"},(goodCount)," / ",(exs.length)," réponses justes (",(acc),"%)"),(mode==="chapter"&&React.createElement("p",{"className":"text-stone-500 mb-4"},(passed?"Chapitre sauté. Les leçons suivantes sont débloquées.":"9 bonnes réponses sur 10 sont requises."))),React.createElement("div",{"className":"grid grid-cols-2 gap-3 my-6"},React.createElement("div",{"className":"rounded-2xl bg-[#fff4e5] p-4 font-bold text-[#ff9600]"},React.createElement("div",{"className":"text-2xl"},(practice.total)," j"),React.createElement("div",{"className":"text-xs"},"de pratique")),React.createElement("div",{"className":"rounded-2xl bg-[#ddf4ff] p-4 font-bold text-[#1cb0f6]"},(acc),"% juste")),(mode==="lesson"&&React.createElement(ShareStreak,{"lessonNumber":(shareLesson),"days":(practice.streak)})),React.createElement("button",{"onClick":(onExit),"className":"w-full rounded-2xl bg-[#58CC02] text-white font-extrabold text-lg uppercase tracking-wide py-4 shadow-[0_6px_0_#46a302] active:translate-y-1 active:shadow-none"},(mode==="chapter"&&!passed?"Retour":"Continuer")))
+React.createElement("div",{"className":"max-w-xl mx-auto p-6 pt-16 text-center"},React.createElement("div",{"className":"text-7xl mb-4"},(passed&&acc>=70?"🎉":"💪")),React.createElement("h2",{"className":"text-3xl font-extrabold mb-2"},(mode==="chapter"?(passed?"Chapitre validé !":"Test échoué"):mode==="review"?"Révision terminée !":passed?"Leçon terminée !":"Leçon à refaire !")),React.createElement("p",{"className":"text-lg text-stone-500 mb-2"},(goodCount)," / ",(exs.length)," réponses justes (",(acc),"%)"),(mode==="chapter"&&React.createElement("p",{"className":"text-stone-500 mb-4"},(passed?"Chapitre sauté. Les leçons suivantes sont débloquées.":"8 bonnes réponses sur 10 sont requises (2 erreurs maximum)."))),(mode==="lesson"&&React.createElement("p",{"className":"text-stone-500 mb-4"},(passed?"Leçon validée avec au plus 2 erreurs.":errors+" erreurs : 2 maximum pour valider."))),React.createElement("div",{"className":"grid grid-cols-2 gap-3 my-6"},React.createElement("div",{"className":"rounded-2xl bg-[#fff4e5] p-4 font-bold text-[#ff9600]"},React.createElement("div",{"className":"text-2xl"},(practice.total)," j"),React.createElement("div",{"className":"text-xs"},"de pratique")),React.createElement("div",{"className":"rounded-2xl bg-[#ddf4ff] p-4 font-bold text-[#1cb0f6]"},(acc),"% juste")),(mode==="lesson"&&passed&&React.createElement(ShareStreak,{"lessonNumber":(shareLesson),"days":(practice.streak)})),React.createElement("button",{"onClick":(mode==="lesson"&&!passed?retry:onExit),"className":"w-full rounded-2xl bg-[#58CC02] text-white font-extrabold text-lg uppercase tracking-wide py-4 shadow-[0_6px_0_#46a302] active:translate-y-1 active:shadow-none"},(mode==="lesson"&&!passed?"Réessayer":mode==="chapter"&&!passed?"Retour":"Continuer")))
 );
 }
 const needsCheck=ex.kind==="s_dar";
 const ready=chosen.length>0;
 return(
-React.createElement("div",{"className":("max-w-xl mx-auto px-4 "+(ex.kind==="flash"?"pb-72":"pb-44"))},React.createElement("div",{"className":"flex items-center gap-4 py-4"},React.createElement("button",{"onClick":(onExit),"aria-label":"Fermer la leçon","className":"text-2xl text-stone-400"},"✕"),React.createElement(ProgressBar,{"v":((idx+(picked!==null?1:0))/exs.length)})),(mode==="chapter"&&React.createElement("p",{"className":"pb-2 text-center text-sm font-semibold text-stone-500"},"Test du chapitre : 9 bonnes réponses sur 10 requises.")),(ex.kind==="s_dar"?(
+React.createElement("div",{"className":("max-w-xl mx-auto px-4 "+(ex.kind==="flash"?"pb-72":"pb-44"))},React.createElement("div",{"className":"flex items-center gap-4 py-4"},React.createElement("button",{"onClick":(onExit),"aria-label":"Fermer la leçon","className":"text-2xl text-stone-400"},"✕"),React.createElement(ProgressBar,{"v":((idx+(picked!==null?1:0))/exs.length)})),(mode==="chapter"&&React.createElement("p",{"className":"pb-2 text-center text-sm font-semibold text-stone-500"},"Test du chapitre : 8 bonnes réponses sur 10 requises (2 erreurs maximum).")),(ex.kind==="s_dar"?(
 React.createElement("div",{"className":"py-8"},React.createElement("p",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},"Traduis en darija"),React.createElement("h2",{"className":"text-2xl font-extrabold mb-6"},"« ",(ex.s.f)," »"),React.createElement("div",{"className":"min-h-[3rem] rounded-2xl border-2 border-dashed border-stone-300 p-3 mb-6 flex flex-wrap gap-2 items-center"},(chosen.length===0&&React.createElement("span",{"className":"text-stone-300 font-semibold"},"Touche les mots ci-dessous…")),(chosenTokens.map((t,i)=>(
 React.createElement("button",{"key":(i),"disabled":(picked!==null),"onClick":(()=>setChosen(chosen.filter((_,j)=>j!==i))),"className":"rounded-xl bg-[#ddf4ff] border-2 border-[#84d8ff] px-3 py-2 font-bold"},(t))
 )))),(picked!==null&&(
@@ -501,7 +525,7 @@ React.createElement("button",{"key":(k),"disabled":(st==="locked"),"onClick":(()
 (isNext?" ring-4 ring-[#84d813] ring-offset-2 animate-pulse":""))},(st==="done"?"★":st==="locked"?"🔒":(k+1)))
 );
 }))),(t===currentUnit&&(
-React.createElement("button",{"onClick":(()=>go({type:"lesson",lesson:-1,mode:"chapter",unit:t})),"className":"mt-3 w-full rounded-2xl border-2 border-[#84d8ff] bg-[#ddf4ff] p-3 text-start font-bold text-[#1499d6]"},"Passer le chapitre : test de 10 questions, 1 erreur maximum")
+React.createElement("button",{"onClick":(()=>go({type:"lesson",lesson:-1,mode:"chapter",unit:t})),"className":"mt-3 w-full rounded-2xl border-2 border-[#84d8ff] bg-[#ddf4ff] p-3 text-start font-bold text-[#1499d6]"},"Passer le chapitre : test de 10 questions, 2 erreurs maximum")
 )))
 );
 })),React.createElement("p",{"className":"text-center text-xs text-stone-400 mt-6"},(VOCAB.length)," fiches · ",(SENTENCES.length)," phrases d'entraînement · vocabulaire cumulatif"),React.createElement("p",{"className":"text-center text-xs text-stone-400 mt-2"},"Version B1 : formes à valider signalées. Ancien parcours archivé et réinitialisé ; progression des fiches conservée."))
@@ -524,7 +548,7 @@ const VERBS=[
 {label:"travailler",inf:"khedem",ar:"خدم",past:[["khedmet","خَدَمْتْ"],["khedmet","خَدَمْتْ"],["khedmeti","خَدَمْتِي"],["khedem","خَدَمْ"],["khedmat","خَدْمَتْ"],["khedemna","خَدَمْنَا"],["khedemtu","خَدَمْتُوا"],["khedmu","خَدْمُوا"]],present:[["nakhdem","نَخْدَمْ"],["takhdem","تَخْدَمْ"],["takhdemi","تَخْدَمِي"],["ykhdem","يَخْدَمْ"],["takhdem","تَخْدَمْ"],["nakhdemu","نَخْدَمُوا"],["takhdemu","تَخْدَمُوا"],["ykhdemu","يَخْدَمُوا"]]},
 {label:"aller",inf:"ra7",ar:"راح",past:[["ra7t","رَحْتْ"],["ra7t","رَحْتْ"],["ra7ti","رَحْتِي"],["ra7","رَاحْ"],["ra7at","رَاحَتْ"],["ra7na","رَحْنَا"],["ra7tu","رَحْتُوا"],["ra7u","رَاحُوا"]],present:[["nro7","نَرُوحْ"],["tro7","تَرُوحْ"],["tro7i","تَرُوحِي"],["yro7","يَرُوحْ"],["tro7","تَرُوحْ"],["nro7u","نَرُوحُوا"],["tro7u","تَرُوحُوا"],["yro7u","يَرُوحُوا"]]},
 {label:"faire",inf:"dir",ar:"دير",past:[["dert","دَرْتْ"],["dert","دَرْتْ"],["derti","دَرْتِي"],["dar","دَارْ"],["daret","دَارَتْ"],["derna","دَرْنَا"],["dertu","دَرْتُوا"],["daru","دَارُوا"]],present:[["ndir","نَدِيرْ"],["tdir","تَدِيرْ"],["tdiri","تَدِيرِي"],["ydir","يَدِيرْ"],["tdir","تَدِيرْ"],["ndirou","نَدِيرُوا"],["tdirou","تَدِيرُوا"],["ydirou","يَدِيرُوا"]]},
-{label:"être",inf:"kane",ar:"كان",past:[["kount","كُنْتْ"],["kount","كُنْتْ"],["kounti","كُنْتِي"],["kane","كَانَ"],["kanet","كَانَتْ"],["kounna","كُنَّا"],["kountou","كُنْتُوا"],["kanou","كَانُوا"]],present:[["rani","رَانِي"],["rak","رَاكْ"],["raki","رَاكِي"],["rah","رَاهْ"],["rahi","رَاهِي"],["rana","رَانَا"],["rakoum","رَاكُمْ"],["rahoum","رَاهُمْ"]],future:[["nkoun","نَكُونْ"],["tkoun","تَكُونْ"],["tkouni","تَكُونِي"],["ykoun","يَكُونْ"],["tkoun","تَكُونْ"],["nkounou","نَكُونُوا"],["tkounou","تَكُونُوا"],["ykounou","يَكُونُوا"]]},
+{label:"être",inf:"rak",ar:"راك",past:[["kount","كُنْتْ"],["kount","كُنْتْ"],["kounti","كُنْتِي"],["kane","كَانَ"],["kanet","كَانَتْ"],["kounna","كُنَّا"],["kountou","كُنْتُوا"],["kanou","كَانُوا"]],present:[["rani","رَانِي"],["rak","رَاكْ"],["raki","رَاكِي"],["rah","رَاهْ"],["rahi","رَاهِي"],["rana","رَانَا"],["rakoum","رَاكُمْ"],["rahoum","رَاهُمْ"]],future:[["rani","رَانِي"],["rak","رَاكْ"],["raki","رَاكِي"],["rah","رَاهْ"],["rahi","رَاهِي"],["rana","رَانَا"],["rakoum","رَاكُمْ"],["rahoum","رَاهُمْ"]]},
 {label:"avoir",inf:"3and",ar:"عند",past:[["kane 3andi","كَانَ عِنْدِي"],["kane 3andek","كَانَ عِنْدَكْ"],["kane 3andek","كَانَ عِنْدَكْ"],["kane 3andou","كَانَ عِنْدُو"],["kane 3andha","كَانَ عِنْدَهَا"],["kane 3andna","كَانَ عِنْدَنَا"],["kane 3andkoum","كَانَ عِنْدَكُمْ"],["kane 3andhoum","كَانَ عِنْدَهُمْ"]],present:[["3andi","عِنْدِي"],["3andek","عِنْدَكْ"],["3andek","عِنْدَكْ"],["3andou","عِنْدُو"],["3andha","عِنْدَهَا"],["3andna","عِنْدَنَا"],["3andkoum","عِنْدَكُمْ"],["3andhoum","عِنْدَهُمْ"]],future:[["nkoun 3andi","نَكُونْ عِنْدِي"],["tkoun 3andek","تَكُونْ عِنْدَكْ"],["tkouni 3andek","تَكُونِي عِنْدَكْ"],["ykoun 3andou","يَكُونْ عِنْدُو"],["tkoun 3andha","تَكُونْ عِنْدَهَا"],["nkounou 3andna","نَكُونُوا عِنْدَنَا"],["tkounou 3andkoum","تَكُونُوا عِنْدَكُمْ"],["ykounou 3andhoum","يَكُونُوا عِنْدَهُمْ"]]},
 ];
 function TabIcon({tab}){
@@ -551,11 +575,90 @@ return(
 React.createElement("main",{"className":"max-w-xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Révisions"),React.createElement("p",{"className":"text-sm text-stone-500"},"Basé sur un système de révisions espacées : les fiches difficiles reviennent plus souvent, les fiches bien maîtrisées plus rarement.")),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5 text-center"},React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(due)),React.createElement("div",{"className":"text-xs text-stone-500"},"à revoir")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(strong)),React.createElement("div",{"className":"text-xs text-stone-500"},"acquises")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(practice.streak)),React.createElement("div",{"className":"text-xs text-stone-500"},"jours de suite"))),React.createElement("button",{"disabled":(!due),"onClick":(()=>go({type:"lesson",lesson:-1,mode:"review"})),"className":("w-full rounded-2xl border-2 border-b-4 p-4 text-lg font-extrabold "+(due?"bg-[#ddf4ff] border-[#84d8ff] text-[#1499d6]":"bg-stone-100 border-stone-200 text-stone-400"))},(due?"Commencer la révision":"Aucune fiche due aujourd’hui")),React.createElement("section",{"className":"mt-6 rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"font-extrabold mb-2"},"Comment ça marche ?"),React.createElement("p",{"className":"text-sm text-stone-600"},"Chaque réponse ajuste le prochain rappel. Les fiches difficiles reviennent plus souvent, les fiches acquises plus tard.")))
 );
 }
+function topicOptions(correct,pool,seed){
+const key=o=>textKey(o.t);
+const distractors=[];
+for(let step=1;step<pool.length&&distractors.length<2;step++){
+const candidate=pool[(seed+step)%pool.length];
+if(key(candidate)===key(correct)||distractors.some(o=>key(o)===key(candidate)))continue;
+distractors.push({...candidate,v:false});
+}
+const options=[{...correct,v:true},...distractors];
+const shift=options.length?seed%options.length:0;
+return options.slice(shift).concat(options.slice(0,shift));
+}
+function grammarExercises(){
+const items=GRAMMAR.flatMap((g,gi)=>g.e.map((e,ei)=>({id:`gram-${gi}-${ei}`,topic:g.t,darija:e[0],ar:e[1],fr:e[2]})));
+return items.map((item,i)=>{
+const toDarija=i%2===1;
+const correct=toDarija?{t:item.darija,ar:item.ar}:{t:item.fr,ar:""};
+const pool=items.map(other=>toDarija?{t:other.darija,ar:other.ar}:{t:other.fr,ar:""});
+return{id:item.id,topic:item.topic,prompt:toDarija?"Comment dit-on en darija ?":"Que signifie cette phrase ?",text:toDarija?item.fr:item.darija,ar:toDarija?"":item.ar,options:topicOptions(correct,pool,i)};
+});
+}
+function topicVerbForms(verb,tense){
+const base=verb[tense]||verb.present;
+return tense==="future"&&!verb.future?base.map(x=>["douk "+x[0],"دوك "+x[1]]):base;
+}
+function conjugationExercises(){
+const exs=[];
+VERBS.forEach((verb,vi)=>TENSES.forEach(([tense,tenseLabel],ti)=>{
+const person=(vi+ti)%PRONOUNS.length;
+const form=topicVerbForms(verb,tense)[person];
+const correct={t:form[0],ar:form[1]};
+const pool=VERBS.filter(v=>v!==verb).map(v=>{
+const f=topicVerbForms(v,tense)[person];
+return{t:f[0],ar:f[1]};
+});
+exs.push({id:`conj-${verb.inf}-${tense}-${person}`,topic:`${verb.label} · ${tenseLabel}`,prompt:`Quelle forme de « ${verb.label} » au ${tenseLabel.toLowerCase()} pour « ${PRONOUNS[person]} » ?`,text:`${verb.inf} / ${verb.ar}`,ar:"",options:topicOptions(correct,pool,vi+ti)});
+}));
+return exs;
+}
+function TopicExercises({kind,onExit}){
+const exs=useMemo(()=>kind==="grammar"?grammarExercises():conjugationExercises(),[kind]);
+const [idx,setIdx]=useState(0);
+const [picked,setPicked]=useState(null);
+const [goodCount,setGoodCount]=useState(0);
+const [done,setDone]=useState(false);
+const ex=exs[idx];
+function choose(i){
+if(picked!==null)return;
+setPicked(i);
+if(ex.options[i].v)setGoodCount(g=>g+1);
+}
+function next(){
+setPicked(null);
+if(idx+1>=exs.length)setDone(true);else setIdx(idx+1);
+}
+function restart(){setIdx(0);setPicked(null);setGoodCount(0);setDone(false);}
+if(!exs.length)return(
+React.createElement("div",{"className":"max-w-xl mx-auto p-8 text-center"},React.createElement("p",{"className":"text-lg text-stone-500 mb-6"},"Aucun exercice disponible."),React.createElement("button",{onClick:onExit,className:"rounded-2xl bg-[#58CC02] text-white font-extrabold px-8 py-3"},"Retour"))
+);
+if(done){
+const acc=Math.round((goodCount/exs.length)*100);
+return(
+React.createElement("div",{"data-topic-exercises":kind,"data-exercise-done":"true","className":"max-w-xl mx-auto p-6 pt-16 text-center"},React.createElement("div",{"className":"text-7xl mb-4"},(acc>=70?"🎉":"💪")),React.createElement("h2",{"className":"text-3xl font-extrabold mb-2"},"Exercices terminés !"),React.createElement("p",{"className":"text-lg text-stone-500 mb-6"},(goodCount)," / ",(exs.length)," réponses justes (",(acc),"%)"),React.createElement("button",{type:"button",onClick:restart,className:"w-full rounded-2xl bg-[#1cb0f6] text-white font-extrabold py-4 mb-3"},"Recommencer"),React.createElement("button",{type:"button",onClick:onExit,className:"w-full rounded-2xl bg-[#58CC02] text-white font-extrabold py-4"},"Retour"))
+);
+}
+const correct=ex.options.find(o=>o.v);
+const isPick=picked!==null;
+return(
+React.createElement("div",{"data-topic-exercises":kind,"data-exercise-id":ex.id,"data-exercise-step":idx+1,"className":"max-w-xl mx-auto px-4 pb-10"},React.createElement("div",{"className":"flex items-center gap-4 py-4"},React.createElement("button",{type:"button",onClick:onExit,"aria-label":"Fermer les exercices",className:"text-2xl text-stone-400"},"✕"),React.createElement(ProgressBar,{v:(idx+(isPick?1:0))/exs.length})),React.createElement("p",{"className":"text-sm font-bold uppercase text-stone-400 mb-2"},(kind==="grammar"?"Grammaire":"Conjugaison")," · ",(idx+1)," / ",(exs.length)),React.createElement("p",{"className":"text-sm text-stone-500 mb-2"},(ex.topic)),React.createElement("h2",{"className":"text-2xl font-extrabold mb-4"},(ex.prompt)),React.createElement("div",{"className":"rounded-2xl bg-stone-50 p-4 mb-5"},React.createElement("div",{"className":"text-xl font-extrabold"},(ex.text)),(ex.ar&&React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-2xl font-bold text-stone-500 mt-2"},(ex.ar)))),React.createElement("div",{"className":"grid gap-3"},(ex.options.map((o,i)=>{
+const cls=!isPick?"bg-white border-stone-300 shadow-[0_4px_0_#e5e5e5]":o.v?"bg-[#e5f4dd] border-[#58CC02] text-[#58a700] shadow-none":i===picked?"bg-[#ffdfe0] border-[#ff4b4b] text-[#ff4b4b] shadow-none":"bg-white border-stone-200 text-stone-400 shadow-none";
+return React.createElement("button",{key:i,"data-exercise-option":i,type:"button",disabled:isPick,onClick:()=>choose(i),className:("flex items-center gap-3 rounded-2xl border-2 p-4 text-lg font-bold border-b-4 text-start "+cls)},React.createElement("span",{"className":"w-8 h-8 rounded-xl border-2 border-stone-200 grid place-items-center text-sm text-stone-400 shrink-0"},(i+1)),React.createElement("div",{"className":"grow"},React.createElement("div",null,(o.t)),(o.ar&&React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-base font-bold text-stone-500 mt-0.5"},(o.ar)))));
+}))),(picked!==null&&React.createElement("div",{"data-exercise-feedback":"true","role":"status",className:("mt-4 p-4 rounded-2xl font-bold "+(ex.options[picked].v?"bg-[#e5f4dd] text-[#58a700]":"bg-[#ffdfe0] text-[#ff4b4b]"))},React.createElement("p",null,(ex.options[picked].v?"Bonne réponse !":"Réponse incorrecte.")),React.createElement("p",{"className":"mt-1"},"Bonne réponse : ",(correct.t)),(correct.ar&&React.createElement("p",{"dir":"rtl","lang":"ar","className":"text-xl mt-1"},(correct.ar))))),(picked!==null&&React.createElement("button",{type:"button",onClick:next,className:"mt-5 w-full rounded-2xl bg-[#58CC02] text-white font-extrabold uppercase tracking-wide py-4 text-lg"},"Continuer")))
+);
+}
+function TopicTab({kind,children}){
+const [exercising,setExercising]=useState(false);
+if(exercising)return React.createElement(TopicExercises,{kind,onExit:()=>setExercising(false)});
+return React.createElement(React.Fragment,null,React.createElement("div",{className:"max-w-2xl mx-auto px-4 pt-4"},React.createElement("button",{type:"button",onClick:()=>setExercising(true),"aria-label":kind==="grammar"?"Ouvrir les exercices de grammaire":"Ouvrir les exercices de conjugaison",className:"w-full rounded-2xl bg-[#58CC02] text-white font-extrabold uppercase tracking-wide py-4 shadow-[0_5px_0_#46a302]"},"Exercices")),children);
+}
 function Grammar(){
 return(
 React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Grammaire de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Repères essentiels en arabe algérien translittéré.")),React.createElement("div",{"className":"grid gap-4"},(GRAMMAR.map((g,gi)=>(
 React.createElement("section",{"key":(g.t),"className":"rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"text-lg font-extrabold mb-2"},(g.t)),React.createElement("p",{"className":"text-sm text-stone-600 mb-3"},(g.d)),React.createElement("div",{"className":"grid gap-2"},(g.e.map(([darija,arabic,french],ei)=>(
-React.createElement("div",{"key":(darija),"className":"rounded-xl bg-stone-50 p-3"},React.createElement("div",null,React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-lg font-bold text-stone-600 mt-1"},(arabic)),React.createElement("div",{"className":"text-sm text-stone-500"},(french))))
+React.createElement("div",{"key":(darija),"className":"rounded-xl bg-stone-50 p-3 flex items-center gap-3 justify-between"},React.createElement("div",null,React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-lg font-bold text-stone-600 mt-1"},(arabic)),React.createElement("div",{"className":"text-sm text-stone-500"},(french))),audioButton("gram-"+gi+"-"+ei,GRAMMAR_AUDIO["gram-"+gi+"-"+ei],arabic))
 )))))
 )))),React.createElement("p",{"className":"mt-5 text-xs text-stone-400"},"Repères simplifiés. Les formes varient selon les régions ; les entrées marquées « à valider » dans les leçons restent à confirmer par un locuteur algérien."))
 );
@@ -564,13 +667,12 @@ function Conjugation(){
 const [verbIndex,setVerbIndex]=useState(0);
 const [tense,setTense]=useState("present");
 const verb=VERBS[verbIndex];
-const baseForms=verb[tense]||verb.present;
-const forms=tense==="future"&&!verb.future?baseForms.map(x=>["ra7 "+x[0],"رَاحْ "+x[1]]):baseForms;
+const forms=topicVerbForms(verb,tense);
 return(
-React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Conjugaison de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Passé, présent et futur : cinq verbes d’action, être et avoir.")),React.createElement("section",{"className":"mb-5 rounded-2xl bg-stone-50 p-4"},React.createElement("p",{"className":"text-sm text-stone-600"},"Présent et futur partagent l’inaccompli pour les verbes d’action. Dans cet onglet, le futur est écrit en entier avec ra7 devant le verbe : ra7 nkoul, ra7 tkoul. Ghadi peut remplacer ra7 dans l’Ouest, et ghedwa précise « demain »."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Faire utilise dir à l’inaccompli et dar à l’accompli. Tdir peut aussi être prononcé ddir selon les régions."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Imparfait : kane conjugué + verbe à l’inaccompli. Être utilise kane au passé et koun au futur. Avoir place kane au passé, ou koun conjugué au futur, devant 3and conjugué."),React.createElement("p",{"className":"mt-3 text-xs text-stone-400"},"Formes simplifiées en translittération. Variantes régionales possibles ; validation par un locuteur algérien recommandée.")),React.createElement("label",{"className":"block mb-4 text-sm font-extrabold","htmlFor":"verb-select"},"Verbe"),React.createElement("select",{"id":"verb-select","value":(verbIndex),"onChange":(e=>setVerbIndex(Number(e.target.value))),"className":"w-full mb-4 rounded-2xl border-2 border-stone-300 bg-white p-3 outline-none focus:border-[#1cb0f6]"},(VERBS.map((v,i)=>React.createElement("option",{"key":(v.inf),"value":(i)},(v.label)," · ",(v.inf))))),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5","role":"group","aria-label":"Temps"},(TENSES.map(([id,label])=>(
+React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Conjugaison de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Passé, présent et futur : cinq verbes d’action, être et avoir.")),React.createElement("section",{"className":"mb-5 rounded-2xl bg-stone-50 p-4"},React.createElement("p",{"className":"text-sm text-stone-600"},"Présent et futur partagent l’inaccompli pour les verbes d’action. Dans cet onglet, le futur est écrit en entier avec douk devant le verbe : douk nkoul, douk tkoul. Ghadi peut remplacer douk dans l’Ouest, et ghedwa précise « demain »."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Faire utilise dir à l’inaccompli et dar à l’accompli. Tdir peut aussi être prononcé ddir selon les régions."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Imparfait : kane conjugué + verbe à l’inaccompli. Être est présenté avec rak / راك ; le présent et le futur utilisent les formes inaccomplies rani, rak, raki, rah, etc., et le passé utilise kane / kount… . Avoir place kane au passé, ou koun conjugué au futur, devant 3and conjugué."),React.createElement("p",{"className":"mt-3 text-xs text-stone-400"},"Formes simplifiées en translittération. Variantes régionales possibles ; validation par un locuteur algérien recommandée.")),React.createElement("label",{"className":"block mb-4 text-sm font-extrabold","htmlFor":"verb-select"},"Verbe"),React.createElement("select",{"id":"verb-select","value":(verbIndex),"onChange":(e=>setVerbIndex(Number(e.target.value))),"className":"w-full mb-4 rounded-2xl border-2 border-stone-300 bg-white p-3 outline-none focus:border-[#1cb0f6]"},(VERBS.map((v,i)=>React.createElement("option",{"key":(v.inf),"value":(i)},(v.label)," · ",(v.inf))))),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5","role":"group","aria-label":"Temps"},(TENSES.map(([id,label])=>(
 React.createElement("button",{"key":(id),"type":"button","onClick":(()=>setTense(id)),"aria-pressed":(tense===id),"className":("rounded-xl border-2 p-3 font-extrabold "+(tense===id?"bg-[#ddf4ff] border-[#1cb0f6] text-[#1499d6]":"border-stone-200 text-stone-500"))},(label))
-)))),React.createElement("section",{"className":"rounded-2xl border-2 border-stone-200 overflow-hidden"},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("span",{"dir":"rtl","lang":"ar","className":"text-2xl font-extrabold ml-2"},(verb.ar)),React.createElement("span",{"className":"font-extrabold"},(verb.inf)),React.createElement("span",{"className":"text-sm text-stone-500"}," · ",(verb.label))),React.createElement("div",null,(PRONOUNS.map((pronoun,i)=>(
-React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("div",{"className":"text-end"},React.createElement("div",{"className":"text-lg font-extrabold"},(forms[i]&&forms[i][0])),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-base font-bold text-stone-500 mt-0.5"},(forms[i]&&forms[i][1]))))
+)))),React.createElement("section",{"className":"rounded-2xl border-2 border-stone-200 overflow-hidden"},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("span",{"dir":"rtl","lang":"ar","className":"text-2xl font-extrabold ml-2"},(verb.ar)),React.createElement("span",{"className":"font-extrabold"},(verb.inf)),React.createElement("span",{"className":"text-sm text-stone-500"}," · ",(verb.label)),audioButton("conj-"+verb.inf+"-inf",CONJ_AUDIO["conj-"+verb.inf+"-inf"],verb.ar)),React.createElement("div",null,(PRONOUNS.map((pronoun,i)=>(
+React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("div",{"className":"flex items-center gap-3"},React.createElement("div",{"className":"text-end"},React.createElement("div",{"className":"text-lg font-extrabold"},(forms[i]&&forms[i][0])),React.createElement("div",{"dir":"rtl","lang":"ar","className":"text-base font-bold text-stone-500 mt-0.5"},(forms[i]&&forms[i][1]))),audioButton("conj-"+verb.inf+"-"+tense+"-"+i,CONJ_AUDIO["conj-"+verb.inf+"-"+tense+"-"+i],forms[i]&&forms[i][1])))
 ))))))
 );
 }
@@ -602,8 +704,8 @@ else if(view.type==="list")page=React.createElement(WordList,{"unit":(view.unit)
 else if(tab==="lessons")page=React.createElement(Path,{"go":(setView),"progress":(progress)});
 else if(tab==="review")page=React.createElement(ReviewHome,{"progress":(progress),"go":(setView)});
 else if(tab==="alphabet")page=React.createElement(Alphabet,{"onExit":(()=>changeTab("lessons"))});
-else if(tab==="grammar")page=React.createElement(Grammar,null);
-else page=React.createElement(Conjugation,null);
+else if(tab==="grammar")page=React.createElement(TopicTab,{kind:"grammar"},React.createElement(Grammar,null));
+else page=React.createElement(TopicTab,{kind:"conjugation"},React.createElement(Conjugation,null));
 return React.createElement("div",{"className":"min-h-screen bg-white text-stone-900","style":({paddingBottom:"calc(7rem + env(safe-area-inset-bottom))"})},(page),React.createElement(TabBar,{"tab":(tab),"onChange":(changeTab)}));
 }
 preact.render(React.createElement(App),document.getElementById('root'));
