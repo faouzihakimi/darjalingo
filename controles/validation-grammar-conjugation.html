@@ -12,7 +12,6 @@
   h2 { font-size: 1.1rem; }
   p { line-height: 1.45; }
   .notice, .help { background: #ddf4ff; border: 1px solid #bae6fd; border-radius: .8rem; padding: .75rem .9rem; color: #075985; font-size: .9rem; }
-  .warning { background: #fff7ed; border: 1px solid #fdba74; border-radius: .8rem; padding: .75rem .9rem; color: #9a3412; font-size: .9rem; }
   .notice strong { color: #1499d6; }
   code { background: #f5f5f4; padding: .1rem .3rem; border-radius: .25rem; }
   .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin: 1rem 0; padding: .8rem; background: #fff; border: 2px solid #e7e5e4; border-radius: .8rem; }
@@ -42,8 +41,8 @@
 </head>
 <body>
 <h1>Validation audio — Grammaire &amp; Conjugaison</h1>
-<p class="notice"><strong>Sources : TTS Mistral archivé + Anki.</strong> Les fichiers du commit <code>089571c</code> sont réutilisés après le refus de la nouvelle requête API (HTTP 402, budget absent). <code>gram-3-0</code> (« dari ») utilise l’extrait Anki <code>Premiers_200/137</code> de « ma maison ». La prononciation reste à vérifier à l’oreille.</p>
-<p class="warning"><strong>Attention :</strong> 49 cartes n’ont pas de fichier audio : les 40 formes futures obsolètes <code>ra7</code> et les 9 formes de l’ancienne entrée <code>kane</code> (infinitif et futur). Les textes <code>douk</code> et <code>rak</code> / <code>rani…</code> sont conservés ; les 16 audios passé/present de <code>rak</code> sont disponibles.</p>
+<p class="notice"><strong>Sources : TTS Mistral Voxtral 3.1 (voix Maryam), arabizi mixte, archives et Anki.</strong> Après ton retour d’écoute, 54 fichiers ont été retouchés avec 48 synthèses exploitées et 6 copies de doublons (<code>3→ع</code>, <code>5→خ</code>, <code>7→ح</code>, <code>9→ق</code>). <code>conj-hder-future-4</code> conserve sa version précédente après un refus guardrail Mistral (code 1920). Le silence initial de <code>conj-ra7-present-0</code> a été réduit. <code>gram-3-0</code> utilise l’extrait Anki <code>Premiers_200/137</code>.</p>
+<p class="notice"><strong>Couverture :</strong> 186 cartes ont un fichier audio (14 grammaire + 172 conjugaison), pour 382 audios au total. Les MP3 et boutons 🔊 des infinitifs <code>ra7</code>, <code>rak</code> et <code>3and</code> sont supprimés ; ceux de <code>hder</code>, <code>kal</code>, <code>khedem</code> et <code>dir</code> sont conservés et régénérés.</p>
 <p class="help">Pour ouvrir cette page, lance depuis la racine du dépôt :<br><code>python3 -m http.server 8081</code><br>puis ouvre <code>http://localhost:8081/controles/validation-grammar-conjugation.html</code>.<br>Les notes et les cases « à retravailler » sont conservées dans le <code>localStorage</code> de ce navigateur.</p>
 
 <section class="controls" aria-label="Filtres">

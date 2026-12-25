@@ -9,7 +9,7 @@ Static web app for learning Algerian Arabic (darija) for French speakers.
 - **664 vocabulary cards** organized into 12 thematic units and 111 lessons
 - **116 useful phrases** with translations and transliterations
 - **28 letters** of the Arabic alphabet with audio
-- **336 audio files** (human recordings and archived TTS: vocabulary, alphabet, grammar and conjugation)
+- **382 audio files** (human recordings and Mistral TTS: vocabulary, alphabet, grammar and conjugation)
 - **Spaced repetition system** (SRS) for long-term retention
 - **Lesson and chapter validation** with at most two errors; chapter tests require 8 correct answers out of 10
 - **Conjugation** of 7 essential verbs at 3 tenses, with feminine forms
@@ -73,7 +73,7 @@ darjalingo/
 │   ├── manifest.webmanifest # PWA configuration
 │   ├── data/                # Vocab, sentences, alphabet, units and audio manifest
 │   ├── vendor/              # Preact + hooks (served locally)
-│   ├── audio/               # 336 audio files (MP3 + Opus)
+│   ├── audio/               # 382 audio files (MP3 + Opus)
 │   └── assets/              # PWA icons and splash screens
 ├── controles/               # Active quality controls and manual validation
 │   ├── controle-app.mjs
@@ -104,7 +104,7 @@ Run the automated checks with:
 node controles/controle-app.mjs
 ```
 
-The command performs **54 checks** covering syntax, JSON data, audio integrity, tab rendering and exercises. Reports and references are kept in `controles/`:
+The command performs **55 checks** covering syntax, JSON data, audio integrity, tab rendering and exercises. Reports and references are kept in `controles/`:
 
 - `RAPPORT-APP.json`: generated application report
 - `RAPPORT-SRS.json`: spaced repetition algorithm validation

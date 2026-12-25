@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-25T14:44:04.669Z",
-  "node": "v22.14.0",
+  "date": "2026-12-25T18:07:08.857Z",
+  "node": "v22.24.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 54,
-  "reussis": 54,
+  "total": 55,
+  "reussis": 55,
   "echoues": 0,
   "resultats": [
     {
@@ -62,24 +62,29 @@
       "detail": ""
     },
     {
-      "name": "Audio grammaire/conjugaison déclarés (14 + 126)",
+      "name": "Audio grammaire/conjugaison déclarés (14 + 172)",
       "ok": true,
-      "detail": "14 grammaire, 126 conjugaison"
+      "detail": "14 grammaire, 172 conjugaison"
     },
     {
       "name": "Intégrité audio (sha256 + taille des fichiers)",
       "ok": true,
-      "detail": "336 fichiers vérifiés (168 vocab + 28 alphabet + 140 grammaire/conjugaison)"
+      "detail": "382 fichiers vérifiés (168 vocab + 28 alphabet + 186 grammaire/conjugaison)"
     },
     {
-      "name": "Audios futurs obsolètes supprimés (40)",
+      "name": "Audios futurs douk déclarés (40)",
       "ok": true,
       "detail": "40 identifiants vérifiés"
     },
     {
-      "name": "Audios être : 16 migrés et 9 obsolètes retirés",
+      "name": "Audios retouchés : 6 doublons réutilisés",
       "ok": true,
-      "detail": "16 audios passé/present conservés, infinitif et futur retirés"
+      "detail": "6 paires vérifiées"
+    },
+    {
+      "name": "Audios être : 16 présents, 8 futurs réutilisés et infinitif retiré",
+      "ok": true,
+      "detail": "16 audios passé/present présents, 8 futurs réutilisés, conj-rak-inf retiré"
     },
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",

@@ -4,7 +4,7 @@
 
 **darjalingo** est une application Web statique d'apprentissage de l'arabe algérien (darija) pour francophones. Elle fonctionne entièrement côté client, sans backend, sans CDN et sans build requis au déploiement.
 
-- **Contenu** : 664 fiches de vocabulaire, 116 phrases, 28 lettres, 111 leçons, 336 audios (28 alphabet + 168 vocab + 14 grammaire + 126 conjugaison)
+- **Contenu** : 664 fiches de vocabulaire, 116 phrases, 28 lettres, 111 leçons, 382 audios (28 alphabet + 168 vocab + 14 grammaire + 172 conjugaison)
 - **Onglets** : Leçons, Révisions, Alphabet, Grammaire, Conjugaison
 - **Déploiement** : dépôt du dossier `darjalingo_src/` complet sur Netlify Drop (chemins relatifs)
 
@@ -42,7 +42,7 @@ darjalingo/
 │   │   ├── alphabet/        # 28 opus (enregistrements d'origine)
 │   │   ├── vocab/           # 168 mp3
 │   │   ├── grammar/         # 14 mp3
-│   │   └── conjugation/     # 126 mp3
+│   │   └── conjugation/     # 172 mp3
 │   └── assets/              # Icônes PWA, splash screens, logo
 ├── controles/               # Contrôles actifs (hors déploiement)
 │   ├── controle-app.mjs     # Contrôles Node + jsdom
@@ -101,8 +101,8 @@ Règles de format :
 
 - `alphabet` : 28 opus d'origine, joués dans l'onglet Alphabet.
 - `vocab` : 168 entrées. Réutilisation directe autorisée par le locuteur ; **clonage de voix interdit**. Priorité de source : audio Premiers_200 > guides `refs/` > transcription. L'API TTS n'accepte **aucun** paramètre de débit (`rate`/`speed`/`instruction` refusés) : le rate se règle en post-traitement `ffmpeg atempo` depuis les bruts conservés (`/tmp/darija-refs/tts_raw/`). Les fiches sans entrée `vocab` n'ont pas de bouton 🔊 ; `playCard()` bascule sur `speak()`.
-- `grammar` et `conjugation` : 14 et 126 mp3 joués par les boutons 🔊 des onglets correspondants (`GRAMMAR_AUDIO`/`CONJ_AUDIO`). Les fichiers sont les TTS archivés du commit `089571c`, réutilisés après le refus API HTTP 402 (budget absent), sauf `gram-3-0` (« dari » / « ma maison »), remplacé par l'extrait Anki `Premiers_200/137` déjà trimmé dans `audio/vocab/alg-0042.mp3`.
-- Les 40 audios futurs obsolètes générés avec `ra7` ont été supprimés. Pour « être », l'entrée est présentée comme `rak` / `راك`, avec `rani…` au présent et au futur ; les 16 audios passé/present ont été renommés en `conj-rak-*` et les 9 audios obsolètes de l'infinitif et du futur ont été retirés.
+- `grammar` et `conjugation` : 14 et 172 mp3 joués par les boutons 🔊 des onglets correspondants (`GRAMMAR_AUDIO`/`CONJ_AUDIO`). Après le retour d'écoute, 54 fichiers ont été retouchés avec 48 synthèses Voxtral Mini TTS 3.1 (voix Maryam `voice_479`) et 6 copies de doublons, en priorité avec l'arabizi mixte (`3→ع`, `5→خ`, `7→ح`, `9→ق`). `conj-hder-future-4` conserve sa version précédente après un refus guardrail Mistral (code 1920). Le silence initial de `conj-ra7-present-0` a été réduit avec FFmpeg. `gram-3-0` utilise l'extrait Anki `Premiers_200/137`.
+- Les infinitifs `hder`, `kal`, `khedem` et `dir` sont régénérés et leurs boutons 🔊 sont conservés. Les MP3 et boutons de `ra7`, `rak` et `3and` sont supprimés. Pour « être », chaque futur réutilise le `present` du même index à texte identique ; `conj-rak-inf` est retiré. Les anciens futurs `ra7` et les anciennes entrées `kane` restent exclus.
 - Page de vérification manuelle : `controles/validation-grammar-conjugation.html`.
 
 ### `localStorage` — clé `darija-v3`
@@ -113,7 +113,7 @@ Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons te
 
 Les fichiers actifs dans `controles/` documentent les vérifications :
 
-- **Application** : `node controles/controle-app.mjs` — 54 contrôles de syntaxe, JSON, intégrité audio, rendu des onglets et exercices.
+- **Application** : `node controles/controle-app.mjs` — 55 contrôles de syntaxe, JSON, intégrité audio, rendu des onglets et exercices.
 - **SRS** : `RAPPORT-SRS.json` — validation de l'algorithme de répétition espacée (intervalles `IV = [0,1,2,4,7,15,30,60]` jours).
 - **Conjugaison** : `RAPPORT-CONJUGAISON-REFS.md` — audit des références et choix de transcription.
 - **Validation manuelle** : page Grammaire/Conjugaison avec lecture audio, filtres, notes locales et export JSON.

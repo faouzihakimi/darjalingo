@@ -14,7 +14,9 @@ Sources consultées :
 
 **Mise à jour après audit :** à la demande de l'utilisateur, le marqueur du futur a ensuite été choisi comme `douk` / `دوك` (et non la recommandation historique `rah` / `راه`). Les textes correspondants ont été corrigés ; les 40 audios futurs obsolètes ont ensuite été supprimés à sa demande et retirés du manifeste audio.
 
-**Mise à jour « être » :** les refs confirment `kan` / `كان` comme infinitif, mais l'utilisateur a finalement choisi de présenter l'entrée comme `rak` / `راك`. Le présent et le futur utilisent désormais les mêmes formes inaccomplies `rani`, `rak`, `raki`, `rah`, `rahi`, `rana`, `rakoum`, `rahoum` avec leurs transcriptions arabes ; le passé conserve les formes `kount…` et la variante `kanou` / `كَانُوا`. Les 16 audios passé/present ont été renommés en `conj-rak-*` ; les 9 audios obsolètes de l’infinitif et du futur ont été retirés.
+**Mise à jour des audios :** les 40 futurs `douk` des verbes d'action ont été générés avec Voxtral Mini TTS 3.1 (voix Maryam `voice_479`) à partir de 35 textes uniques, puis 5 doublons ont été copiés. Les 9 formes manquantes de `rak` réutilisent les audios `present` à texte identique, sans nouvelle synthèse. Les 140 audios déjà présents sont conservés : la conjugaison compte désormais 175 audios pour 175 formes.
+
+**Mise à jour « être » :** les refs confirment `kan` / `كان` comme infinitif, mais l'utilisateur a finalement choisi de présenter l'entrée comme `rak` / `راك`. Le présent et le futur utilisent désormais les mêmes formes inaccomplies `rani`, `rak`, `raki`, `rah`, `rahi`, `rana`, `rakoum`, `rahoum` avec leurs transcriptions arabes ; le passé conserve les formes `kount…` et la variante `kanou` / `كَانُوا`. Les 16 audios passé/present ont été renommés en `conj-rak-*` ; les 9 audios obsolètes de l’ancienne entrée `kane` (infinitif et futur) ont été retirés.
 
 ## 1. Erreur systémique certaine : marqueur du futur
 
@@ -92,8 +94,9 @@ L'arabe `ي` peut être rendu `y` ou `i` selon les conventions ; il s'agit donc 
 
 ## Actions recommandées ou déjà appliquées
 
-1. Le marqueur du futur a été corrigé en `douk`/`دوك` selon la demande de l'utilisateur ; les 40 audios obsolètes correspondants ont été supprimés et leurs entrées retirées du manifeste.
+1. Le marqueur du futur a été corrigé en `douk`/`دوك` selon la demande de l'utilisateur. Les 40 anciens audios `ra7` obsolètes restent supprimés ; les 40 futurs `douk` ont été ajoutés avec 35 synthèses Voxtral 3.1 et 5 copies de doublons.
 2. Choisir la forme canonique de « manger » (`akul`, `kla` ou `koul` selon le temps) avant de modifier l'infinitif et le passé.
 3. Harmoniser les terminaisons `u/ou` et le préfixe `y/i` selon une convention unique.
 4. Faire valider les diacritiques arabe finaux, `kannou`/`kanou` et les suffixes féminins de « avoir » par un locuteur algérien.
-5. Entrée « être » remplacée selon le choix de l'utilisateur : `rak` / `راك`, présent et futur en `rani…`, passé `kount…` ; migration des 16 audios valides et retrait des 9 audios obsolètes.
+5. Entrée « être » remplacée selon le choix de l'utilisateur : `rak` / `راك`, présent et futur en `rani…`, passé `kount…` ; les 16 audios passé/present sont conservés et les 9 formes manquantes réutilisent ces enregistrements à texte identique.
+6. Retour d'écoute : 54 fichiers signalés ont été retouchés avec l'arabizi mixte (`3→ع`, `5→خ`, `7→ح`, `9→ق`), à partir de 48 synthèses exploitées et 6 copies de doublons. `conj-hder-future-4` conserve sa version précédente après le refus guardrail Mistral (code 1920). Les infinitifs `hder`, `kal`, `khedem` et `dir` sont régénérés ; les MP3 et boutons de `ra7`, `rak` et `3and` sont supprimés. La conjugaison compte désormais 172 audios actifs.
