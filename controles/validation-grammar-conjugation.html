@@ -42,8 +42,8 @@
 </head>
 <body>
 <h1>Validation audio — Grammaire &amp; Conjugaison</h1>
-<p class="notice"><strong>Sources : TTS Mistral Voxtral 3.1 (voix Maryam), archives et Anki.</strong> Les 140 audios existants ont été conservés. Les 40 futurs <code>douk</code> utilisent 35 synthèses et 5 copies de doublons ; les 9 formes <code>rak</code> manquantes réutilisent les audios <code>present</code> à texte identique. <code>gram-3-0</code> (« dari ») utilise l’extrait Anki <code>Premiers_200/137</code>. La prononciation reste à vérifier à l’oreille.</p>
-<p class="notice"><strong>Couverture :</strong> les 189 cartes ont un fichier audio (14 grammaire + 175 conjugaison). Les anciens futurs <code>ra7</code> et les anciennes entrées <code>kane</code> restent exclus.</p>
+<p class="notice"><strong>Sources : TTS Mistral Voxtral 3.1 (voix Maryam), arabizi mixte, archives et Anki.</strong> Après ton retour d’écoute, 54 fichiers ont été retouchés avec 48 synthèses exploitées et 6 copies de doublons (`3→ع`, `5→خ`, `7→ح`, `9→ق`). <code>conj-hder-future-4</code> conserve sa version précédente après un refus guardrail Mistral (code 1920). Le silence initial de <code>conj-ra7-present-0</code> a été réduit. <code>gram-3-0</code> utilise l’extrait Anki <code>Premiers_200/137</code>.</p>
+<p class="notice"><strong>Couverture :</strong> 186 cartes ont un fichier audio (14 grammaire + 172 conjugaison), pour 382 audios au total. Les MP3 et boutons 🔊 des infinitifs <code>ra7</code>, <code>rak</code> et <code>3and</code> sont supprimés ; ceux de <code>hder</code>, <code>kal</code>, <code>khedem</code> et <code>dir</code> sont conservés et régénérés.</p>
 <p class="help">Pour ouvrir cette page, lance depuis la racine du dépôt :<br><code>python3 -m http.server 8081</code><br>puis ouvre <code>http://localhost:8081/controles/validation-grammar-conjugation.html</code>.<br>Les notes et les cases « à retravailler » sont conservées dans le <code>localStorage</code> de ce navigateur.</p>
 
 <section class="controls" aria-label="Filtres">

@@ -938,17 +938,6 @@
     "pronoun": "ils / elles"
   },
   {
-    "id": "conj-ra7-inf",
-    "bucket": "conjugation",
-    "ar": "راح",
-    "la": "ra7",
-    "fr": "aller",
-    "group": "Infinitif",
-    "verb": "ra7",
-    "tense": "inf",
-    "pronoun": ""
-  },
-  {
     "id": "conj-ra7-past-0",
     "bucket": "conjugation",
     "ar": "رَحْتْ",
@@ -1488,17 +1477,6 @@
     "pronoun": "ils / elles"
   },
   {
-    "id": "conj-rak-inf",
-    "bucket": "conjugation",
-    "ar": "راك",
-    "la": "rak",
-    "fr": "être",
-    "group": "Infinitif",
-    "verb": "rak",
-    "tense": "inf",
-    "pronoun": ""
-  },
-  {
     "id": "conj-rak-past-0",
     "bucket": "conjugation",
     "ar": "كُنْتْ",
@@ -1761,17 +1739,6 @@
     "verb": "rak",
     "tense": "future",
     "pronoun": "ils / elles"
-  },
-  {
-    "id": "conj-3and-inf",
-    "bucket": "conjugation",
-    "ar": "عند",
-    "la": "3and",
-    "fr": "avoir",
-    "group": "Infinitif",
-    "verb": "3and",
-    "tense": "inf",
-    "pronoun": ""
   },
   {
     "id": "conj-3and-past-0",

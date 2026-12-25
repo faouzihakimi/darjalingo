@@ -101,32 +101,42 @@ for (const [bucket, entries] of Object.entries(audioGroups)) {
     else audioOk++;
   }
 }
-check('Audio grammaire/conjugaison déclarés (14 + 175)',
-  Object.keys(audio.grammar || {}).length === 14 && Object.keys(audio.conjugation || {}).length === 175,
+check('Audio grammaire/conjugaison déclarés (14 + 172)',
+  Object.keys(audio.grammar || {}).length === 14 && Object.keys(audio.conjugation || {}).length === 172 &&
+  ['conj-ra7-inf', 'conj-rak-inf', 'conj-3and-inf'].every(id => !audio.conjugation?.[id] && !existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) &&
+  ['hder', 'kal', 'khedem', 'dir'].every(verb => audio.conjugation?.[`conj-${verb}-inf`] && existsSync(path.join(ROOT, 'audio/conjugation', `conj-${verb}-inf.mp3`))),
   `${Object.keys(audio.grammar || {}).length} grammaire, ${Object.keys(audio.conjugation || {}).length} conjugaison`);
 check('Intégrité audio (sha256 + taille des fichiers)', audioBad.length === 0,
   audioBad.length ? audioBad.slice(0, 5).join(', ') + (audioBad.length > 5 ? ` … +${audioBad.length - 5}` : '')
     : `${audioOk} fichiers vérifiés (${Object.keys(vocabAudio).length} vocab + ${audio.alphabet.length} alphabet + ${Object.keys(audio.grammar || {}).length + Object.keys(audio.conjugation || {}).length} grammaire/conjugaison)`);
 const requiredFutureAudioIds = ['hder', 'kal', 'khedem', 'ra7', 'dir'].flatMap(verb =>
   Array.from({ length: 8 }, (_, i) => `conj-${verb}-future-${i}`));
-const duplicateFutureAudioOk = ['hder', 'kal', 'khedem', 'ra7', 'dir'].every(verb =>
-  audio.conjugation?.[`conj-${verb}-future-4`]?.sha256 === audio.conjugation?.[`conj-${verb}-future-1`]?.sha256);
-check('Audios futurs douk déclarés et doublons réutilisés (40)',
-  requiredFutureAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) && duplicateFutureAudioOk,
+check('Audios futurs douk déclarés (40)',
+  requiredFutureAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))),
   `${requiredFutureAudioIds.length} identifiants vérifiés`);
+const reworkedDuplicatePairs = [
+  ['conj-kal-inf', 'conj-kal-past-3'],
+  ['conj-khedem-past-0', 'conj-khedem-past-1'],
+  ['conj-khedem-inf', 'conj-khedem-past-3'],
+  ['conj-dir-past-0', 'conj-dir-past-1'],
+  ['conj-rak-present-3', 'conj-rak-future-3'],
+  ['conj-rak-present-5', 'conj-rak-future-5']
+];
+check('Audios retouchés : 6 doublons réutilisés',
+  reworkedDuplicatePairs.every(([source, copy]) => audio.conjugation?.[source] && audio.conjugation?.[copy] &&
+    audio.conjugation[source].sha256 === audio.conjugation[copy].sha256),
+  `${reworkedDuplicatePairs.length} paires vérifiées`);
 const migratedEtreAudioIds = ['past', 'present'].flatMap(tense =>
   Array.from({ length: 8 }, (_, i) => `conj-rak-${tense}-${i}`));
 const reusedEtreAudioIds = Array.from({ length: 8 }, (_, i) => `conj-rak-future-${i}`);
-const removedEtreAudioIds = ['conj-kane-inf', ...Array.from({ length: 8 }, (_, i) => `conj-kane-future-${i}`)];
+const removedEtreAudioIds = ['conj-kane-inf', ...Array.from({ length: 8 }, (_, i) => `conj-kane-future-${i}`), 'conj-rak-inf'];
 const reusedEtreAudioOk = reusedEtreAudioIds.every((id, i) =>
-  audio.conjugation?.[id]?.sha256 === audio.conjugation?.[`conj-rak-present-${i}`]?.sha256) &&
-  audio.conjugation?.['conj-rak-inf']?.sha256 === audio.conjugation?.['conj-rak-present-1']?.sha256 &&
-  existsSync(path.join(ROOT, 'audio/conjugation/conj-rak-inf.mp3'));
-check('Audios être : 16 conservés, 9 réutilisés et anciens kane retirés',
+  audio.conjugation?.[id]?.sha256 === audio.conjugation?.[`conj-rak-present-${i}`]?.sha256);
+check('Audios être : 16 présents, 8 futurs réutilisés et infinitif retiré',
   migratedEtreAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) &&
   reusedEtreAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) && reusedEtreAudioOk &&
   removedEtreAudioIds.every(id => !audio.conjugation?.[id] && !existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))),
-  '16 audios passé/present conservés, infinitif et futur réutilisés');
+  '16 audios passé/present présents, 8 futurs réutilisés, conj-rak-inf retiré');
 
 /* ---------- 3. Rendu de l'application (jsdom, DOM simulé) ---------- */
 let dom, root;
@@ -241,7 +251,7 @@ try {
   clickButton('Présent'); await tick();
   t = text();
   check('Aller (présent) : نَرُوحْ / تَرُوحْ / يَرُوحْ rendus',
-    t.includes('نَرُوحْ') && t.includes('تَرُوحْ') && t.includes('يَرُوحْ'));
+    t.includes('نَرُوحْ') && t.includes('تَرُوحْ') && t.includes('يَرُوحْ') && !root.querySelector('[data-audio-id="conj-ra7-inf"]'));
 
   // Verbe « aller » — futur (auxiliaire douk)
   clickButton('Futur'); await tick();
@@ -261,13 +271,13 @@ try {
   clickButton('Présent'); await tick();
   t = text();
   check('Avoir (présent) : عِنْدِي / عِنْدُو / عِنْدَهَا rendus',
-    t.includes('عِنْدِي') && t.includes('عِنْدُو') && t.includes('عِنْدَهَا'));
+    t.includes('عِنْدِي') && t.includes('عِنْدُو') && t.includes('عِنْدَهَا') && !root.querySelector('[data-audio-id="conj-3and-inf"]'));
 
   // Verbe « être » (index 5) — présent (rani…)
   selectVerb(5); await tick();
   t = text();
   check('Être (présent) : en-tête rak / راك et رَانِي / رَاكْ / رَاهُمْ rendus',
-    t.includes('rak') && t.includes('راك') && t.includes('رَانِي') && t.includes('رَاكْ') && t.includes('رَاهُمْ'));
+    t.includes('rak') && t.includes('راك') && t.includes('رَانِي') && t.includes('رَاكْ') && t.includes('رَاهُمْ') && !root.querySelector('[data-audio-id="conj-rak-inf"]'));
   clickButton('Futur'); await tick();
   t = text();
   check('Être (futur) : mêmes formes inaccomplies que le présent',
