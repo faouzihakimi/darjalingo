@@ -1006,13 +1006,13 @@
     },
     "gram-2-0": {
       "file": "audio/grammar/gram-2-0.mp3",
-      "sha256": "ef79e165bbf51fe72ed0d0a76b443a557c5d2d32a3dcd6ac81f3000a81d67762",
-      "bytes": 14668
+      "sha256": "5fe2aca99d64522855c47401a605f4700ba7ccb3c02c346ccbee0fdd79f19829",
+      "bytes": 13970
     },
     "gram-2-1": {
       "file": "audio/grammar/gram-2-1.mp3",
-      "sha256": "4ccdd4a901cb6db623ff57260a693b6b03257dd1f2e112a5e138b67a1764a1a6",
-      "bytes": 7830
+      "sha256": "4f2d8e8404af47a13de44c724bd563d8b83e5bf2584407fedb0d7093bf61de81",
+      "bytes": 8037
     },
     "gram-3-0": {
       "file": "audio/grammar/gram-3-0.mp3",
@@ -1041,8 +1041,8 @@
     },
     "gram-5-0": {
       "file": "audio/grammar/gram-5-0.mp3",
-      "sha256": "40b2f41badf74cb8c157caed3bd78712049283586c58acbf3351a939713c0a17",
-      "bytes": 11568
+      "sha256": "954d3009e49ca02b7b186dddf838ec93f70794f51f4c9418c2ea1ef7c90a08de",
+      "bytes": 15840
     },
     "gram-5-1": {
       "file": "audio/grammar/gram-5-1.mp3",
@@ -1051,8 +1051,8 @@
     },
     "gram-5-2": {
       "file": "audio/grammar/gram-5-2.mp3",
-      "sha256": "4f923d7b1daa12f9b65f4afc2495d2a487b9f946435496e24fe1d9ec471eba06",
-      "bytes": 10585
+      "sha256": "4a20818637cbd6ef82fecf1982b4e07dc113aeab5c042450c12ee8eb1c5f2420",
+      "bytes": 8501
     }
   },
   "conjugation": {
@@ -1313,88 +1313,88 @@
     },
     "conj-ra7-inf": {
       "file": "audio/conjugation/conj-ra7-inf.mp3",
-      "sha256": "60a19c5ead33707b27f87c07744b4f6b05448fca03c5a2e9c2a23e6e6d36a0f0",
-      "bytes": 4493
+      "sha256": "3e734707d967ede265683f7004b80b1775574f06fb1b4b2f65febf6eecf8500e",
+      "bytes": 4077
     },
     "conj-ra7-past-0": {
       "file": "audio/conjugation/conj-ra7-past-0.mp3",
-      "sha256": "190fca9542df03243d27f44a0b49eb19e3bf9f4581ee67f1b635945a1a6ca487",
-      "bytes": 4545
+      "sha256": "c00dcdbc7ae0e62d46270c740fdcdd79bb291132ade8e8c4b00367a173a40a67",
+      "bytes": 8637
     },
     "conj-ra7-past-1": {
       "file": "audio/conjugation/conj-ra7-past-1.mp3",
-      "sha256": "4f30d129ca9cdd67f3ec3a13cebd02da658df0503c78a1a487be71b21a5ccc69",
-      "bytes": 8114
+      "sha256": "0d193751f41d2290a9532ba8eaaf8e2d19f6b802a50221143c12c343fd784a23",
+      "bytes": 3871
     },
     "conj-ra7-past-2": {
       "file": "audio/conjugation/conj-ra7-past-2.mp3",
-      "sha256": "424fa773b600b0860de72f5f3957917d44c940e061156dff4f818dcf31c1356d",
-      "bytes": 6576
+      "sha256": "1a06936e3096136826d92c72c4a3dabf15acca28dce24081097be38e78c5b40f",
+      "bytes": 5672
     },
     "conj-ra7-past-3": {
       "file": "audio/conjugation/conj-ra7-past-3.mp3",
-      "sha256": "2906e49502341eb90afbdea2e1fce03b08dd7dcb816dbc03d5f61a730024d676",
-      "bytes": 4990
+      "sha256": "7908c913f3986995a3141d1120fc719b08fd6782abc8560d40c538a3fab9976d",
+      "bytes": 5145
     },
     "conj-ra7-past-4": {
       "file": "audio/conjugation/conj-ra7-past-4.mp3",
-      "sha256": "5179410b3bd54116b7d41071e90c531000993daa3391a1754e40a16e808ec65f",
-      "bytes": 15603
+      "sha256": "ec28a8da57334404faa78ebe9890bde50822f62829b530cb7a5be60cb3a4a83c",
+      "bytes": 5248
     },
     "conj-ra7-past-5": {
       "file": "audio/conjugation/conj-ra7-past-5.mp3",
-      "sha256": "b204112a17919a414e5fe7e349cc7f3be3b10f07e6d86fc82b8a5f7edff8d9b7",
-      "bytes": 5487
+      "sha256": "0be202da8b399f18a2960bd23b62bb8b46630fbecefc9ed45404b4d1dd02a4ef",
+      "bytes": 5120
     },
     "conj-ra7-past-6": {
       "file": "audio/conjugation/conj-ra7-past-6.mp3",
-      "sha256": "3a9994307283f658ff3caa5fd8a7d51f3446e141ac4e4f66e1cd7e8b5d76f226",
-      "bytes": 5379
+      "sha256": "60645552e0d161a892434fe299269b0d09cd0d4e0def3869d12ed32ba3222821",
+      "bytes": 4834
     },
     "conj-ra7-past-7": {
       "file": "audio/conjugation/conj-ra7-past-7.mp3",
-      "sha256": "f127f35312001023f7bf3ff14173a32fd55b22ced9b5ff1c99dbec3f3ed9ec13",
-      "bytes": 10582
+      "sha256": "5a391b425e1128a7ea700f505bee9638d53da9a508128a53e6ee16cfd0e62175",
+      "bytes": 4887
     },
     "conj-ra7-present-0": {
       "file": "audio/conjugation/conj-ra7-present-0.mp3",
-      "sha256": "4410ec5af1cbe84cc3831b15dfd4a82ad0489fbd53b85389d9c70032a03265b9",
-      "bytes": 9960
+      "sha256": "6f4d53ba04cd6afafd925ff00a1f4abdc8dc7445690dbf33ecf35bd969e1e5d5",
+      "bytes": 13726
     },
     "conj-ra7-present-1": {
       "file": "audio/conjugation/conj-ra7-present-1.mp3",
-      "sha256": "92aae10d02d4c59da537c9525267b45ff00fd4a3f6a02e7421a02c6141525ba6",
-      "bytes": 4077
+      "sha256": "1f7352d371d44f3fd5f28bcec86cac3e2ab83e3054cff76ddc0d425c29b0cd24",
+      "bytes": 4288
     },
     "conj-ra7-present-2": {
       "file": "audio/conjugation/conj-ra7-present-2.mp3",
-      "sha256": "d8238a450e79eb13367486af9dc1229f794c1207f901625c92af97b16677fcf6",
-      "bytes": 5119
+      "sha256": "4378709a161237b17c9cf4b00f8bfcb12dc4ef1e16575ebce7fd81b2756dfa4f",
+      "bytes": 5068
     },
     "conj-ra7-present-3": {
       "file": "audio/conjugation/conj-ra7-present-3.mp3",
-      "sha256": "20b4f4df80128121b668e189d09a33c547e1c004b59a1da751b25a0a48e178d8",
-      "bytes": 6990
+      "sha256": "7adfe2fe533543ef50b44f52e3020630871799fc5d4ae0a5ecab269837045a9d",
+      "bytes": 6497
     },
     "conj-ra7-present-4": {
       "file": "audio/conjugation/conj-ra7-present-4.mp3",
-      "sha256": "3278d22eaef7424486c6ca4347c4c5a94af76ce109eb2776f3a2be7d9afd71b3",
-      "bytes": 5745
+      "sha256": "60a063a9ae3b6e6fa953cc65ca0e6f4e8c68a36934447acd86acbf940d767d6a",
+      "bytes": 5302
     },
     "conj-ra7-present-5": {
       "file": "audio/conjugation/conj-ra7-present-5.mp3",
-      "sha256": "a908703347b76d6320468afae21bd04ba0b93da4d05e3803b5d53fa7fe10c06f",
-      "bytes": 8842
+      "sha256": "f05207d81a0823f246cf558c1e878fc2a4a5c6c2c64e1cae13f00c08197a20f1",
+      "bytes": 5172
     },
     "conj-ra7-present-6": {
       "file": "audio/conjugation/conj-ra7-present-6.mp3",
-      "sha256": "d7fbf0fbe07735c562aae57df713fcebe14669bde323a757e23e0c2b0dcbdad2",
-      "bytes": 6030
+      "sha256": "eeecc8789dd32b0244a6bcf55991fedc3d33ad2e281c55142d6c142665ff5eee",
+      "bytes": 6265
     },
     "conj-ra7-present-7": {
       "file": "audio/conjugation/conj-ra7-present-7.mp3",
-      "sha256": "ddf872ea4b430a1ce25eed3fb5145b098b05ae7b6f76f88c5bed7d3aee3eaf9e",
-      "bytes": 6523
+      "sha256": "b901629ee93e019a8e1c390c79ca2279dadc2c6f2104072978aa47b1af585eda",
+      "bytes": 10997
     },
     "conj-dir-inf": {
       "file": "audio/conjugation/conj-dir-inf.mp3",
@@ -1563,128 +1563,128 @@
     },
     "conj-3and-inf": {
       "file": "audio/conjugation/conj-3and-inf.mp3",
-      "sha256": "b31b669dc21a90f115d9d23e200b8e71656890a67fd1c782608d2855c49a3de3",
-      "bytes": 5301
+      "sha256": "63041ad1a86ab7dc67ebbc6a9bac09c655cb60996d36e99ca29560f365b26b16",
+      "bytes": 4027
     },
     "conj-3and-past-0": {
       "file": "audio/conjugation/conj-3and-past-0.mp3",
-      "sha256": "6668519eca9cd8811a9e9a81a59d3511b0d777ca146a1ca240bf727d873891a9",
-      "bytes": 9932
+      "sha256": "e026f0b2b11ea5f5ef596a952641f6f083a4f0aa0e9f7a13f239096f01cc8ea7",
+      "bytes": 6915
     },
     "conj-3and-past-1": {
       "file": "audio/conjugation/conj-3and-past-1.mp3",
-      "sha256": "7670b383b03838da0956f8d3cef9a87bf87a0a8cdcc852563fc268f1da29599c",
-      "bytes": 8580
+      "sha256": "cc58be42ebe5bf82ecf4edd9f276be79d5a0b94099a67366979b88188bd370a8",
+      "bytes": 10244
     },
     "conj-3and-past-2": {
       "file": "audio/conjugation/conj-3and-past-2.mp3",
-      "sha256": "48c5bda81f78dc4f84f21d2b4c9f4c0741a15777de2ef4c1f4e21b5873537b70",
-      "bytes": 14073
+      "sha256": "06e28233625ef91fa850f9ec90c92ebb29548c9d0919eb1d2035460e4ea14b64",
+      "bytes": 7464
     },
     "conj-3and-past-3": {
       "file": "audio/conjugation/conj-3and-past-3.mp3",
-      "sha256": "e2a065b67f652c8a9ac99947b65c9e3bfe9e8f0dcbac3ce1da03392f0a9a020e",
-      "bytes": 6940
+      "sha256": "8f9656825439dfb8e58f2175c6c63d439725566fe00872ea5d67f21a0aa842d4",
+      "bytes": 8424
     },
     "conj-3and-past-4": {
       "file": "audio/conjugation/conj-3and-past-4.mp3",
-      "sha256": "3945522e1e1ae9f087222f169b3e116b2c14775aaa202c0e44f8aa6d8f90a8a9",
-      "bytes": 8763
+      "sha256": "83566a5327330a5cd3ef7da1258d76ccb59dfe421aa45b8a2c64be708cc682bd",
+      "bytes": 7850
     },
     "conj-3and-past-5": {
       "file": "audio/conjugation/conj-3and-past-5.mp3",
-      "sha256": "363959295dadb718944fe68b221bb2308bfe61e7a890bf309019379563e30fe9",
-      "bytes": 12169
+      "sha256": "e17e4975fcd967396be8bb6286b1524452c6929419de4dd6eb106b01b23e230d",
+      "bytes": 7824
     },
     "conj-3and-past-6": {
       "file": "audio/conjugation/conj-3and-past-6.mp3",
-      "sha256": "80ecb9bd5f0ff8495e30004baeb703c3db26d87261c1c8032cb8fcbba2fb7f60",
-      "bytes": 9414
+      "sha256": "6a6718b94391ab3053d07db32a8b1bb38a8220bdc8f7b044d0f7cfdb7200e17b",
+      "bytes": 10065
     },
     "conj-3and-past-7": {
       "file": "audio/conjugation/conj-3and-past-7.mp3",
-      "sha256": "2c503d7fbd30e28473e4f0e75c4fda3d0608730670ab8c4890f11a2eab4ac5af",
-      "bytes": 11756
+      "sha256": "99ba7182351faa291802b77cca6a9146e006b3634e97f81020f87bcf28318f01",
+      "bytes": 9622
     },
     "conj-3and-present-0": {
       "file": "audio/conjugation/conj-3and-present-0.mp3",
-      "sha256": "004934e1ffaa12829ce465f7c1fb1228a0346648fa5e8d15f640ab905c77cf2a",
-      "bytes": 5980
+      "sha256": "a02d185c2ae89c60bf1c1ea4b952cde5f775cebe92dafc074ba2290121742e39",
+      "bytes": 5275
     },
     "conj-3and-present-1": {
       "file": "audio/conjugation/conj-3and-present-1.mp3",
-      "sha256": "7d0e901e95e8051bdede884b75b80a769d8978eaaaa67133f952a660c997bc14",
-      "bytes": 5016
+      "sha256": "7986271015cc5720ddec63dc54657e8b41df6faf035e6356413bb204f1cc8621",
+      "bytes": 6032
     },
     "conj-3and-present-2": {
       "file": "audio/conjugation/conj-3and-present-2.mp3",
-      "sha256": "55f54bd0439b2018ec648ce49b410a09422be3591632d10112cc5878a1a9a26b",
-      "bytes": 5587
+      "sha256": "6d8d2a9cf0deecd8da8da0c062ce6d066b77b6903f60bbdefce5271ebdc3aefc",
+      "bytes": 5927
     },
     "conj-3and-present-3": {
       "file": "audio/conjugation/conj-3and-present-3.mp3",
-      "sha256": "d1afff77f4634eee767f23789c805951d22e62358655717d5582a3cbb8b66635",
-      "bytes": 5145
+      "sha256": "fc1409913c1a5a7b442f5e7383b5015cba921a52988b6c04cb22f17abc500ad8",
+      "bytes": 6419
     },
     "conj-3and-present-4": {
       "file": "audio/conjugation/conj-3and-present-4.mp3",
-      "sha256": "5463ab709cf5f9d30af1085922c16545162369e3392ad41ca9fb592ba451e355",
-      "bytes": 5744
+      "sha256": "dc8d5c71e2c5ccab6a3f854001c12bfb540ceed7b2a5a7daa5ef31f814a1e544",
+      "bytes": 7179
     },
     "conj-3and-present-5": {
       "file": "audio/conjugation/conj-3and-present-5.mp3",
-      "sha256": "17a67bf2c5aa89d38a99fe5a83db2ac45447bdfc57399fc9b76cf792de34f2c0",
-      "bytes": 5769
+      "sha256": "d479c80a50905f42d59fddeb002c9f1224942e5e807573041a70bdecf37a0ef7",
+      "bytes": 5745
     },
     "conj-3and-present-6": {
       "file": "audio/conjugation/conj-3and-present-6.mp3",
-      "sha256": "d136aa2bea806f5f6736ef940baaee186ca38c2390eb84351f9399b1cee8a4ec",
-      "bytes": 5954
+      "sha256": "ee12d934994098f3de64cd763e62fe0df376e4ba1bcb3437c6dbe756f9c68ab0",
+      "bytes": 6630
     },
     "conj-3and-present-7": {
       "file": "audio/conjugation/conj-3and-present-7.mp3",
-      "sha256": "1b75d790730d298d900ded1c31b6a9ce82f8e42d8ebe20e3c7f2c00c9a5b037d",
-      "bytes": 7153
+      "sha256": "d50e0ca936410e50df17f82691a6081a442e456f0b6540857ab12a817a4fda41",
+      "bytes": 6395
     },
     "conj-3and-future-0": {
       "file": "audio/conjugation/conj-3and-future-0.mp3",
-      "sha256": "f9c43a63ea9161139d0a976533c190e9f2d2d6ebf57059c6e9b9450c474545b5",
-      "bytes": 10141
+      "sha256": "69dbed0ec166cbf232f314d0f1f9879787bd8307712136d9d1fb0afa46b4f3ff",
+      "bytes": 9934
     },
     "conj-3and-future-1": {
       "file": "audio/conjugation/conj-3and-future-1.mp3",
-      "sha256": "79cc68e87b7ee37479195b04c865c86becf6f684cf75d553ae28d29476a6380f",
-      "bytes": 8688
+      "sha256": "7529063dfeac0d6118abdac093945f9139ab594e3db07ac78757b367c599df1c",
+      "bytes": 7358
     },
     "conj-3and-future-2": {
       "file": "audio/conjugation/conj-3and-future-2.mp3",
-      "sha256": "171002c6652f6b050faf6217542287156033dbfc4533b2ad1821660eb499d143",
-      "bytes": 8868
+      "sha256": "4613b35e4ddcc2aa6a8631f3c3d0c0b0d649c8eb141fd1310ce3bbde172aed16",
+      "bytes": 9262
     },
     "conj-3and-future-3": {
       "file": "audio/conjugation/conj-3and-future-3.mp3",
-      "sha256": "f48050e8f0666740e1d0214bce11cc72a317a1bd67f1b55c7e564c4969cc97f8",
-      "bytes": 11519
+      "sha256": "6ce3e76481b95d005208a9045f39cb3ae4c76d07431d0adfef24910e1c95d230",
+      "bytes": 7540
     },
     "conj-3and-future-4": {
       "file": "audio/conjugation/conj-3and-future-4.mp3",
-      "sha256": "8e4f4d6a7c94f976c8e339bae79d45069f5c2baaf6a1ddda727dea658bf0af60",
-      "bytes": 9155
+      "sha256": "32b633362ed20e131f7bf03f39cd24a8d06cdbb8af44543d13984b2440a5d53d",
+      "bytes": 8869
     },
     "conj-3and-future-5": {
       "file": "audio/conjugation/conj-3and-future-5.mp3",
-      "sha256": "657141730f02546a35d864fed0603bbe18a8db5e2f3c0bffe3f0b085daef80a6",
-      "bytes": 11833
+      "sha256": "3e7870c5377834a7011527d9bfdbe1faf03642d5e29f25e7ebe048cc49a83112",
+      "bytes": 12117
     },
     "conj-3and-future-6": {
       "file": "audio/conjugation/conj-3and-future-6.mp3",
-      "sha256": "2c10c1c6af97a1d1ee3ad3f08ff15e431529bea019699fc623a3c14bf39e9d2b",
-      "bytes": 10351
+      "sha256": "b0259a9cb910b6f8b84158b0d3a6a2737dae7226f8a35b6837855ab3f4153093",
+      "bytes": 23134
     },
     "conj-3and-future-7": {
       "file": "audio/conjugation/conj-3and-future-7.mp3",
-      "sha256": "745d311fc16a33e406891b10a2c1012dbdef97f0b470ae32452a35d0e6a3a6ec",
-      "bytes": 12717
+      "sha256": "acf0ef269c712af092bd9cc31301359792ace432167025ad1914e48099e76a91",
+      "bytes": 12066
     }
   }
 }
