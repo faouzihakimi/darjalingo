@@ -1,3 +1,8 @@
 .env
 /data
 /refs
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

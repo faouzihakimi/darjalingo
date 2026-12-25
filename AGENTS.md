@@ -52,7 +52,6 @@ darjalingo/
 │   ├── validation-grammar-conjugation.html   # Page de validation manuelle
 │   └── validation-grammar-conjugation-data.json
 ├── refs/                    # Sources Anki, PDF et site (hors déploiement)
-├── vibe_context             # Contexte de reprise de développement
 └── LICENSE
 ```
 

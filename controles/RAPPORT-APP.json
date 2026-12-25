@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-24T10:13:28.471Z",
+  "date": "2026-12-25T11:54:10.987Z",
   "node": "v22.14.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 45,
-  "reussis": 45,
+  "total": 54,
+  "reussis": 54,
   "echoues": 0,
   "resultats": [
     {
@@ -62,19 +62,39 @@
       "detail": ""
     },
     {
+      "name": "Audio grammaire/conjugaison déclarés (14 + 126)",
+      "ok": true,
+      "detail": "14 grammaire, 126 conjugaison"
+    },
+    {
       "name": "Intégrité audio (sha256 + taille des fichiers)",
       "ok": true,
-      "detail": "196 fichiers vérifiés (168 vocab + 28 alphabet)"
+      "detail": "336 fichiers vérifiés (168 vocab + 28 alphabet + 140 grammaire/conjugaison)"
+    },
+    {
+      "name": "Audios futurs obsolètes supprimés (40)",
+      "ok": true,
+      "detail": "40 identifiants vérifiés"
+    },
+    {
+      "name": "Audios être : 16 migrés et 9 obsolètes retirés",
+      "ok": true,
+      "detail": "16 audios passé/present conservés, infinitif et futur retirés"
     },
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
       "ok": true,
-      "detail": "1178 caractères rendus"
+      "detail": "1179 caractères rendus"
     },
     {
       "name": "Grammaire : exemple « Wassmek? » rendu en واش سميتك؟",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "Grammaire : 14 boutons audio rendus (un par exemple)",
+      "ok": true,
+      "detail": "14 boutons"
     },
     {
       "name": "Grammaire : ancienne graphie واسمك؟ absente",
@@ -107,6 +127,16 @@
       "detail": ""
     },
     {
+      "name": "Grammaire : quiz ouvert avec 3 choix",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Grammaire : réponse corrigée et question suivante",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "Conjugaison : tense par défaut = « Présent » (aria-pressed)",
       "ok": true,
       "detail": ""
@@ -117,9 +147,9 @@
       "detail": ""
     },
     {
-      "name": "Conjugaison : aucun bouton audio résiduel",
+      "name": "Conjugaison : bouton infinitif + 8 boutons de formes rendus",
       "ok": true,
-      "detail": ""
+      "detail": "9 boutons"
     },
     {
       "name": "Conjugaison : passé de « parler » affiché (هَدَرْتْ)",
@@ -142,7 +172,7 @@
       "detail": ""
     },
     {
-      "name": "Parler (futur) : « ra7 nahder » affiché",
+      "name": "Parler (futur) : « douk nahder » affiché",
       "ok": true,
       "detail": ""
     },
@@ -177,12 +207,12 @@
       "detail": ""
     },
     {
-      "name": "Aller (futur) : رَاحْ devant le verbe (ex. رَاحْ نَرُوحْ)",
+      "name": "Aller (futur) : دوك devant le verbe (ex. دوك نَرُوحْ)",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Aller (futur) : translittération « ra7 nro7 » affichée",
+      "name": "Aller (futur) : translittération « douk nro7 » affichée",
       "ok": true,
       "detail": ""
     },
@@ -212,7 +242,22 @@
       "detail": ""
     },
     {
-      "name": "Être (présent) : رَانِي / رَاكْ / رَاهُمْ rendus",
+      "name": "Être (présent) : en-tête rak / راك et رَانِي / رَاكْ / رَاهُمْ rendus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Être (futur) : mêmes formes inaccomplies que le présent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Conjugaison : quiz ouvert avec 3 choix",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Conjugaison : réponse corrigée et question suivante",
       "ok": true,
       "detail": ""
     },
