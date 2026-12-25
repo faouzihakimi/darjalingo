@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-25T14:44:04.669Z",
-  "node": "v22.14.0",
+  "date": "2026-12-25T15:42:46.161Z",
+  "node": "v22.24.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
   "total": 54,
   "reussis": 54,
@@ -62,24 +62,24 @@
       "detail": ""
     },
     {
-      "name": "Audio grammaire/conjugaison déclarés (14 + 126)",
+      "name": "Audio grammaire/conjugaison déclarés (14 + 175)",
       "ok": true,
-      "detail": "14 grammaire, 126 conjugaison"
+      "detail": "14 grammaire, 175 conjugaison"
     },
     {
       "name": "Intégrité audio (sha256 + taille des fichiers)",
       "ok": true,
-      "detail": "336 fichiers vérifiés (168 vocab + 28 alphabet + 140 grammaire/conjugaison)"
+      "detail": "385 fichiers vérifiés (168 vocab + 28 alphabet + 189 grammaire/conjugaison)"
     },
     {
-      "name": "Audios futurs obsolètes supprimés (40)",
+      "name": "Audios futurs douk déclarés et doublons réutilisés (40)",
       "ok": true,
       "detail": "40 identifiants vérifiés"
     },
     {
-      "name": "Audios être : 16 migrés et 9 obsolètes retirés",
+      "name": "Audios être : 16 conservés, 9 réutilisés et anciens kane retirés",
       "ok": true,
-      "detail": "16 audios passé/present conservés, infinitif et futur retirés"
+      "detail": "16 audios passé/present conservés, infinitif et futur réutilisés"
     },
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",

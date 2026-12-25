@@ -42,8 +42,8 @@
 </head>
 <body>
 <h1>Validation audio — Grammaire &amp; Conjugaison</h1>
-<p class="notice"><strong>Sources : TTS Mistral archivé + Anki.</strong> Les fichiers du commit <code>089571c</code> sont réutilisés après le refus de la nouvelle requête API (HTTP 402, budget absent). <code>gram-3-0</code> (« dari ») utilise l’extrait Anki <code>Premiers_200/137</code> de « ma maison ». La prononciation reste à vérifier à l’oreille.</p>
-<p class="warning"><strong>Attention :</strong> 49 cartes n’ont pas de fichier audio : les 40 formes futures obsolètes <code>ra7</code> et les 9 formes de l’ancienne entrée <code>kane</code> (infinitif et futur). Les textes <code>douk</code> et <code>rak</code> / <code>rani…</code> sont conservés ; les 16 audios passé/present de <code>rak</code> sont disponibles.</p>
+<p class="notice"><strong>Sources : TTS Mistral Voxtral 3.1 (voix Maryam), archives et Anki.</strong> Les 140 audios existants ont été conservés. Les 40 futurs <code>douk</code> utilisent 35 synthèses et 5 copies de doublons ; les 9 formes <code>rak</code> manquantes réutilisent les audios <code>present</code> à texte identique. <code>gram-3-0</code> (« dari ») utilise l’extrait Anki <code>Premiers_200/137</code>. La prononciation reste à vérifier à l’oreille.</p>
+<p class="notice"><strong>Couverture :</strong> les 189 cartes ont un fichier audio (14 grammaire + 175 conjugaison). Les anciens futurs <code>ra7</code> et les anciennes entrées <code>kane</code> restent exclus.</p>
 <p class="help">Pour ouvrir cette page, lance depuis la racine du dépôt :<br><code>python3 -m http.server 8081</code><br>puis ouvre <code>http://localhost:8081/controles/validation-grammar-conjugation.html</code>.<br>Les notes et les cases « à retravailler » sont conservées dans le <code>localStorage</code> de ce navigateur.</p>
 
 <section class="controls" aria-label="Filtres">

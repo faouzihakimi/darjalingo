@@ -101,24 +101,32 @@ for (const [bucket, entries] of Object.entries(audioGroups)) {
     else audioOk++;
   }
 }
-check('Audio grammaire/conjugaison déclarés (14 + 126)',
-  Object.keys(audio.grammar || {}).length === 14 && Object.keys(audio.conjugation || {}).length === 126,
+check('Audio grammaire/conjugaison déclarés (14 + 175)',
+  Object.keys(audio.grammar || {}).length === 14 && Object.keys(audio.conjugation || {}).length === 175,
   `${Object.keys(audio.grammar || {}).length} grammaire, ${Object.keys(audio.conjugation || {}).length} conjugaison`);
 check('Intégrité audio (sha256 + taille des fichiers)', audioBad.length === 0,
   audioBad.length ? audioBad.slice(0, 5).join(', ') + (audioBad.length > 5 ? ` … +${audioBad.length - 5}` : '')
     : `${audioOk} fichiers vérifiés (${Object.keys(vocabAudio).length} vocab + ${audio.alphabet.length} alphabet + ${Object.keys(audio.grammar || {}).length + Object.keys(audio.conjugation || {}).length} grammaire/conjugaison)`);
-const deletedFutureAudioIds = ['hder', 'kal', 'khedem', 'ra7', 'dir'].flatMap(verb =>
+const requiredFutureAudioIds = ['hder', 'kal', 'khedem', 'ra7', 'dir'].flatMap(verb =>
   Array.from({ length: 8 }, (_, i) => `conj-${verb}-future-${i}`));
-check('Audios futurs obsolètes supprimés (40)',
-  deletedFutureAudioIds.every(id => !audio.conjugation?.[id] && !existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))),
-  `${deletedFutureAudioIds.length} identifiants vérifiés`);
+const duplicateFutureAudioOk = ['hder', 'kal', 'khedem', 'ra7', 'dir'].every(verb =>
+  audio.conjugation?.[`conj-${verb}-future-4`]?.sha256 === audio.conjugation?.[`conj-${verb}-future-1`]?.sha256);
+check('Audios futurs douk déclarés et doublons réutilisés (40)',
+  requiredFutureAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) && duplicateFutureAudioOk,
+  `${requiredFutureAudioIds.length} identifiants vérifiés`);
 const migratedEtreAudioIds = ['past', 'present'].flatMap(tense =>
   Array.from({ length: 8 }, (_, i) => `conj-rak-${tense}-${i}`));
+const reusedEtreAudioIds = Array.from({ length: 8 }, (_, i) => `conj-rak-future-${i}`);
 const removedEtreAudioIds = ['conj-kane-inf', ...Array.from({ length: 8 }, (_, i) => `conj-kane-future-${i}`)];
-check('Audios être : 16 migrés et 9 obsolètes retirés',
+const reusedEtreAudioOk = reusedEtreAudioIds.every((id, i) =>
+  audio.conjugation?.[id]?.sha256 === audio.conjugation?.[`conj-rak-present-${i}`]?.sha256) &&
+  audio.conjugation?.['conj-rak-inf']?.sha256 === audio.conjugation?.['conj-rak-present-1']?.sha256 &&
+  existsSync(path.join(ROOT, 'audio/conjugation/conj-rak-inf.mp3'));
+check('Audios être : 16 conservés, 9 réutilisés et anciens kane retirés',
   migratedEtreAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) &&
+  reusedEtreAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) && reusedEtreAudioOk &&
   removedEtreAudioIds.every(id => !audio.conjugation?.[id] && !existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))),
-  '16 audios passé/present conservés, infinitif et futur retirés');
+  '16 audios passé/present conservés, infinitif et futur réutilisés');
 
 /* ---------- 3. Rendu de l'application (jsdom, DOM simulé) ---------- */
 let dom, root;
