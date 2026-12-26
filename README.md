@@ -75,7 +75,7 @@ darjalingo/
 - **Frontend**: [Preact](https://preactjs.com/) + preact/hooks (vendored, no CDN)
 - **Data**: Static JSON files
 - **Storage**: `localStorage` (user progress)
-- **Audio**: MP3 files (vocabulary) and Opus (alphabet), with fallback to browser speech synthesis
+- **Audio**: MP3 files (vocabulary), Opus (alphabet), and experimental grammar-test WAV files, with fallback to browser speech synthesis
 - **Deployment**: Static, compatible with Netlify Drop, GitHub Pages, or any static file host
 
 ## Quality Control
@@ -87,6 +87,28 @@ Reports in `controles/` document automated checks:
 - **1,577 automated checks** under Node (Preact SSR + simulated DOM)
 
 > **Note**: No testing on real browsers or physical devices has been performed. Some linguistic forms remain simplified and regional variants exist.
+
+## Grammar Audio Validation
+
+`grammar-test.html` is a standalone page for human validation of 14 grammar examples generated locally with OmniVoice (`arq`, 32 diffusion steps). It provides audio playback, validation statuses, comments, filters, and JSON export. Reviews are stored only in the browser's `localStorage`.
+
+These experimental WAV files are not human-validated and do not replace the existing vocabulary or alphabet audio. Ambiguous source texts are identified on the page. OmniVoice weights are licensed under CC-BY-NC 4.0; check attribution and non-commercial terms before use.
+
+Run the local server from the repository root:
+
+```bash
+python3 -m http.server 8080 --directory darjalingo_src
+```
+
+Then open `http://localhost:8080/grammar-test.html`.
+
+To regenerate the samples, install Python dependencies (`torch`, `omnivoice`, `numpy`, and `soundfile`), then run:
+
+```bash
+python3 controles/generer-grammaire-omnivoice.py --language arq --steps 32
+```
+
+The script updates `data/audio.json` and writes `controles/RAPPORT-GRAMMAR-OMNIVOICE.json`.
 
 ## License
 

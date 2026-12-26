@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#58cc02">
+  <meta name="description" content="Validation humaine des exemples audio de grammaire générés avec OmniVoice en arabe algérien.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="stylesheet" href="./grammar-test.css">
+  <title>Validation audio de la grammaire - darjalingo</title>
+  <script src="./grammar-test.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="back-link">← Retour à darjalingo</a>
+    <span class="prototype-label">Page de test</span>
+  </header>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">Grammaire · OmniVoice · arq</p>
+      <h1>Validation audio des exemples</h1>
+      <p>Écoutez les 14 exemples de l’onglet Grammaire, puis indiquez séparément les problèmes de prononciation et les problèmes de texte.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="generation-title">
+      <h2 id="generation-title">Contexte de génération</h2>
+      <dl id="generation-meta" class="metadata"></dl>
+      <p class="warning"><strong>Validation humaine requise.</strong> La voix est automatique, sans enregistrement natif de référence. Le texte arabe est l’entrée TTS ; la translittération affichée provient de l’onglet Grammaire.</p>
+      <p class="license">Modèle : <a href="https://huggingface.co/k2-fsa/OmniVoice" rel="noopener noreferrer">OmniVoice par k2-fsa</a>, poids sous <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener noreferrer">CC-BY-NC 4.0</a>. Vérifiez les conditions avant toute utilisation commerciale.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Outils de validation">
+      <label class="filter-label" for="filter">Afficher
+        <select id="filter" disabled>
+          <option value="all">Tous les exemples</option>
+          <option value="pending">À écouter</option>
+          <option value="valid">Validés</option>
+          <option value="audio">Audio à régénérer</option>
+          <option value="text">Texte à corriger</option>
+          <option value="ambigu">Textes ambigus</option>
+        </select>
+      </label>
+      <div class="toolbar-actions">
+        <button id="export" type="button" class="button primary" disabled>Exporter les validations</button>
+        <button id="reset" type="button" class="button secondary" disabled>Réinitialiser</button>
+      </div>
+    </section>
+
+    <p id="progress" class="progress" role="status">Chargement des exemples…</p>
+    <div id="items" class="items" aria-busy="true"></div>
+    <p id="empty" class="empty" hidden>Aucun exemple ne correspond à ce filtre.</p>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">Active JavaScript pour charger les exemples et enregistrer les validations.</p></noscript>
+</body>
+</html>

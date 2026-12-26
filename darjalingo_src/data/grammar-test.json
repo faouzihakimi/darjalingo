@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "title": "Validation audio de la grammaire",
+  "generation": {
+    "model": "k2-fsa/OmniVoice",
+    "libraryVersion": "0.2.1",
+    "language": "arq",
+    "languageLabel": "Arabe algérien",
+    "steps": 32,
+    "seed": 42,
+    "device": "cpu",
+    "dtype": "float32",
+    "sampleRate": 24000,
+    "reference": "Voix automatique OmniVoice, sans enregistrement de référence",
+    "generatedAt": "2026-12-26T15:17:38.596156+00:00",
+    "note": "Échantillons de validation humaine. La génération automatique ne valide ni la prononciation ni le texte source."
+  },
+  "items": [
+    {
+      "id": "negation-presente",
+      "section": "Négation",
+      "display": "Ma-nefhem-ch.",
+      "french": "Je ne comprends pas.",
+      "tts": "ما نفهمش",
+      "textStatus": "existant",
+      "note": "Forme arabe reprise de la fiche alg-0004."
+    },
+    {
+      "id": "negation-passe",
+      "section": "Négation",
+      "display": "Ma-fhemt-ch.",
+      "french": "Je n’ai pas compris.",
+      "tts": "ما فهمتش",
+      "textStatus": "existant",
+      "note": "Forme arabe reprise de la fiche alg-0079."
+    },
+    {
+      "id": "etat-je-travaille",
+      "section": "État et action en cours",
+      "display": "Rani nakhdem.",
+      "french": "Je travaille ou je suis en train de travailler.",
+      "tts": "راني نخدم",
+      "textStatus": "compose",
+      "note": "Composition à partir de راني et de la forme نخدم présente dans dar-0047."
+    },
+    {
+      "id": "etat-frere-travaille",
+      "section": "État et action en cours",
+      "display": "Khoya rah yekhdem.",
+      "french": "Mon frère travaille.",
+      "tts": "خويا راه يخدم",
+      "textStatus": "compose",
+      "note": "Texte arabe composé pour ce test, à faire valider par un locuteur."
+    },
+    {
+      "id": "avoir-voiture",
+      "section": "Avoir",
+      "display": "3andi wahed tomobil jdid.",
+      "french": "J’ai une voiture neuve.",
+      "tts": "عندي واحد طونوبيل جديد",
+      "textStatus": "ambigu",
+      "note": "Accord à vérifier dans la source : طونوبيل est indiqué comme féminin dans alg-0113, tandis que l’exemple utilise jdid."
+    },
+    {
+      "id": "avoir-temps",
+      "section": "Avoir",
+      "display": "3andek l-waqt?",
+      "french": "As-tu le temps ?",
+      "tts": "عندك الوقت؟",
+      "textStatus": "compose",
+      "note": "Texte arabe composé pour ce test, à faire valider par un locuteur."
+    },
+    {
+      "id": "possession-ma",
+      "section": "Possession",
+      "display": "dari",
+      "french": "ma maison",
+      "tts": "داري",
+      "textStatus": "existant",
+      "note": "Forme arabe reprise de la fiche alg-0042."
+    },
+    {
+      "id": "possession-ta",
+      "section": "Possession",
+      "display": "darek",
+      "french": "ta maison",
+      "tts": "دارك",
+      "duration": 2.0,
+      "textStatus": "existant",
+      "note": "Forme arabe reprise de la fiche alg-0044."
+    },
+    {
+      "id": "possession-sa",
+      "section": "Possession",
+      "display": "darha",
+      "french": "sa maison",
+      "tts": "دارها",
+      "duration": 2.0,
+      "textStatus": "ambigu",
+      "note": "Variante à vérifier : alg-0197 associe dāru / dārha à دارو."
+    },
+    {
+      "id": "question-nom",
+      "section": "Questions",
+      "display": "Wassmek?",
+      "french": "Comment t’appelles-tu ?",
+      "tts": "واش سميتك؟",
+      "textStatus": "existant",
+      "note": "Forme arabe reprise de la fiche dar-0046."
+    },
+    {
+      "id": "question-maison",
+      "section": "Questions",
+      "display": "WEEN RAHI DAR?",
+      "french": "Où est la maison ?",
+      "tts": "وين راهي دار؟",
+      "textStatus": "ambigu",
+      "note": "Nature de دار et article défini à vérifier pour correspondre à « la maison »."
+    },
+    {
+      "id": "genre-bon",
+      "section": "Genre et accord",
+      "display": "mli7 / mli7a",
+      "french": "bon / bonne",
+      "tts": "مليح، مليحة",
+      "textStatus": "compose",
+      "note": "Les deux formes de dar-0156 et dar-0157 sont séparées par une pause au lieu du slash affiché."
+    },
+    {
+      "id": "genre-grand",
+      "section": "Genre et accord",
+      "display": "kbir / kbira",
+      "french": "grand / grande",
+      "tts": "كبير، كبيرة",
+      "textStatus": "compose",
+      "note": "Variantes masculine et féminine séparées par une pause au lieu du slash affiché."
+    },
+    {
+      "id": "genre-nourriture",
+      "section": "Genre et accord",
+      "display": "El-mekla mli7a.",
+      "french": "La nourriture est bonne.",
+      "tts": "الماكلة مليحة",
+      "textStatus": "compose",
+      "note": "Composition à partir de الماكلة dans dar-0142 et de مليحة dans dar-0157."
+    }
+  ]
+}
