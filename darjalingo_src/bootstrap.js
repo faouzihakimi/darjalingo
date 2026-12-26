@@ -13,8 +13,8 @@
       throw new Error('Données invalides');
     }
     if (new Set(VOCAB.map(v => v && v.i)).size !== VOCAB.length) throw new Error('Identifiants de fiches invalides');
-    const entries = [...Object.values(audio.vocab), ...audio.alphabet];
-    if (entries.some(entry => !entry || typeof entry.file !== 'string' || !/^(audio\/(vocab|alphabet)\/)[A-Za-z0-9._-]+$/.test(entry.file))) {
+    const entries = [...Object.values(audio.vocab), ...audio.alphabet, ...Object.values(audio.grammar || {})];
+    if (entries.some(entry => !entry || typeof entry.file !== 'string' || !/^(audio\/(vocab|alphabet|grammar)\/)[A-Za-z0-9._-]+$/.test(entry.file))) {
       throw new Error('Manifeste audio invalide');
     }
     if (typeof window.startDarija !== 'function') throw new Error('Application absente');
