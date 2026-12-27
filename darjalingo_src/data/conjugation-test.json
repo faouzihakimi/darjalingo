@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "title": "Validation audio de la conjugaison",
-  "cellCount": 168,
-  "uniqueCount": 149,
+  "cellCount": 216,
+  "uniqueCount": 189,
   "futurePrefix": "douk ",
   "futurePrefixArabic": "دوك",
   "generation": {
@@ -16,14 +16,14 @@
     "dtype": "float32",
     "sampleRate": 24000,
     "reference": "Voix automatique pour les WAV existants ; alternance male/female équilibrée pour les nouvelles générations, sans enregistrement de référence.",
-    "generatedAt": "2026-12-27T12:23:03.228530+00:00",
-    "note": "Audios et transcriptions OmniVoice validés par l’utilisateur. Les transcriptions actuelles et futures sont couvertes par textValidation, sans validation linguistique supplémentaire."
+    "generatedAt": "2026-12-27T15:54:35.655775+00:00",
+    "note": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27. Les 40 nouveaux WAV restent à écouter ; les 149 WAV existants sont inchangés."
   },
   "textValidation": {
     "status": "valid",
     "updatedAt": "2026-12-27T12:41:08.610Z",
     "source": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
-    "scope": "Applique aux 14 transcriptions de Grammaire, aux 149 de Conjugaison et à toutes les futures transcriptions utilisées avec OmniVoice.",
+    "scope": "Applique aux 14 transcriptions de Grammaire, aux 189 de Conjugaison et à toutes les futures transcriptions utilisées avec OmniVoice.",
     "validationRequired": false,
     "previousStatusCounts": {
       "compose": 149
@@ -31,9 +31,9 @@
   },
   "voicePolicy": {
     "status": "active",
-    "updatedAt": "2026-12-27T12:49:00.647Z",
+    "updatedAt": "2026-12-27T15:47:34.406Z",
     "source": "Demande explicite de l’utilisateur le 2026-12-27 : alternance équilibrée des voix masculine et féminine pour les futures générations OmniVoice.",
-    "appliesTo": "Uniquement aux items nouvellement générés ou régénérés ; les 163 WAV existants restent en mode auto.",
+    "appliesTo": "Uniquement aux 40 items dire/venir nouvellement générés ; les 163 WAV existants restent en mode auto. La séquence de cette branche commence par male puis female.",
     "mode": "alternate",
     "sequence": [
       "male",
@@ -42,16 +42,16 @@
     "balanceTolerance": 1,
     "referenceRequired": false,
     "counts": {
-      "male": 0,
-      "female": 0
+      "male": 20,
+      "female": 20
     },
     "balanceScope": "global"
   },
   "validation": {
-    "summary": "149/149 validés · 0 audio à régénérer · 0 texte(s) à corriger · 0 à écouter",
-    "source": "Demande explicite de l’utilisateur (validation globale des 149 audios)",
-    "updatedAt": "2026-12-27T12:31:37.625Z",
-    "scope": "Validation audio uniquement ; les transcriptions sont couvertes par textValidation."
+    "summary": "149/189 validés · 0 audio à régénérer · 0 texte(s) à corriger · 40 à écouter",
+    "source": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; les 40 nouveaux WAV sont en attente d’écoute.",
+    "updatedAt": "2026-12-27T15:47:34.406Z",
+    "scope": "Validation audio uniquement ; les transcriptions restent couvertes par textValidation. Les 149 audios existants sont conservés."
   },
   "items": [
     {
@@ -3499,6 +3499,854 @@
       "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
+    },
+    {
+      "id": "n9oul-past-9olt",
+      "display": "9olt",
+      "tts": "قلت",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "je",
+        "tu (m.)"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-past-9olti",
+      "display": "9olti",
+      "tts": "قلتي",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "tu (f.)"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-past-9al",
+      "display": "9al",
+      "tts": "قال",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "il"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-past-9alet",
+      "display": "9alet",
+      "tts": "قالت",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "elle"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-past-9olna",
+      "display": "9olna",
+      "tts": "قلنا",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "nous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-past-9oltou",
+      "display": "9oltou",
+      "tts": "قلتو",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "vous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-past-9alou",
+      "display": "9alou",
+      "tts": "قالو",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "ils / elles"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-present-n9oul",
+      "display": "n9oul",
+      "tts": "نقول",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "je"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-present-t9oul",
+      "display": "t9oul",
+      "tts": "تقول",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "tu (m.)",
+        "elle"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-present-t9ouli",
+      "display": "t9ouli",
+      "tts": "تقولي",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "tu (f.)"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-present-y9oul",
+      "display": "y9oul",
+      "tts": "يقول",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "il"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-present-n9oulou",
+      "display": "n9oulou",
+      "tts": "نقولو",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "nous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-present-t9oulou",
+      "display": "t9oulou",
+      "tts": "تقولو",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "vous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-present-y9oulou",
+      "display": "y9oulou",
+      "tts": "يقولو",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "ils / elles"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-future-douk-n9oul",
+      "display": "douk n9oul",
+      "tts": "دوك نقول",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "je"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-future-douk-t9oul",
+      "display": "douk t9oul",
+      "tts": "دوك تقول",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "tu (m.)",
+        "elle"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-future-douk-t9ouli",
+      "display": "douk t9ouli",
+      "tts": "دوك تقولي",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "tu (f.)"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-future-douk-y9oul",
+      "display": "douk y9oul",
+      "tts": "دوك يقول",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "il"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-future-douk-n9oulou",
+      "display": "douk n9oulou",
+      "tts": "دوك نقولو",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "nous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-future-douk-t9oulou",
+      "display": "douk t9oulou",
+      "tts": "دوك تقولو",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "vous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "n9oul-future-douk-y9oulou",
+      "display": "douk y9oulou",
+      "tts": "دوك يقولو",
+      "verb": "n9oul",
+      "verbLabel": "dire",
+      "verbArabic": "نقول",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "ils / elles"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-past-jit",
+      "display": "jit",
+      "tts": "جيت",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "je",
+        "tu (m.)"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-past-jiti",
+      "display": "jiti",
+      "tts": "جيتي",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "tu (f.)"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-past-ja",
+      "display": "ja",
+      "tts": "جا",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "il"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-past-jat",
+      "display": "jat",
+      "tts": "جات",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "elle"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-past-jina",
+      "display": "jina",
+      "tts": "جينا",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "nous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-past-jitou",
+      "display": "jitou",
+      "tts": "جيتو",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "vous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-past-jaou",
+      "display": "jaou",
+      "tts": "جاو",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "past",
+      "tenseLabel": "Passé",
+      "pronouns": [
+        "ils / elles"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-present-nji",
+      "display": "nji",
+      "tts": "نجي",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "je"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-present-tji",
+      "display": "tji",
+      "tts": "تجي",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "tu (m.)",
+        "tu (f.)",
+        "elle"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-present-yji",
+      "display": "yji",
+      "tts": "يجي",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "il"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-present-njiw",
+      "display": "njiw",
+      "tts": "نجيو",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "nous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-present-tjiw",
+      "display": "tjiw",
+      "tts": "تجيو",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "vous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-present-yjiw",
+      "display": "yjiw",
+      "tts": "يجيوا",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "present",
+      "tenseLabel": "Présent",
+      "pronouns": [
+        "ils / elles"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-future-douk-nji",
+      "display": "douk nji",
+      "tts": "دوك نجي",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "je"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-future-douk-tji",
+      "display": "douk tji",
+      "tts": "دوك تجي",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "tu (m.)",
+        "tu (f.)",
+        "elle"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-future-douk-yji",
+      "display": "douk yji",
+      "tts": "دوك يجي",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "il"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-future-douk-njiw",
+      "display": "douk njiw",
+      "tts": "دوك نجيو",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "nous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-future-douk-tjiw",
+      "display": "douk tjiw",
+      "tts": "دوك تجيو",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "vous"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "male",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
+    },
+    {
+      "id": "nji-future-douk-yjiw",
+      "display": "douk yjiw",
+      "tts": "دوك يجيوا",
+      "verb": "nji",
+      "verbLabel": "venir",
+      "verbArabic": "نجي",
+      "tense": "future",
+      "tenseLabel": "Futur",
+      "pronouns": [
+        "ils / elles"
+      ],
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T15:47:34.406Z",
+      "textValidationSource": "Validation écrite explicite de l’utilisateur le 2026-12-27 pour les verbes dire et venir.",
+      "voiceGender": "female",
+      "voiceMode": "design",
+      "validationStatus": "pending",
+      "note": "Transcription arabe validée explicitement par l’utilisateur ; audio OmniVoice à écouter.",
+      "validationSource": "Ajout des verbes dire et venir validé par l’utilisateur le 2026-12-27 ; écoute audio requise."
     }
   ]
 }

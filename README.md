@@ -9,10 +9,10 @@ Static web app for learning Algerian Arabic (darija) for French speakers.
 - **664 vocabulary cards** organized into 12 thematic units and 111 lessons
 - **116 useful phrases** with translations and transliterations
 - **28 letters** of the Arabic alphabet with audio
-- **545 audio files**: 382 `develop` files (vocabulary, alphabet, grammar and conjugation MP3/Opus) plus 163 OmniVoice WAV files (14 grammar examples and 149 unique conjugation forms)
+- **585 audio files**: 382 `develop` files (vocabulary, alphabet, grammar and conjugation MP3/Opus) plus 203 OmniVoice WAV files (14 grammar examples and 189 unique conjugation forms)
 - **Spaced repetition system** (SRS) for long-term retention
 - **Lesson and chapter validation** with at most two errors; chapter tests require 8 correct answers out of 10
-- **Conjugation** of 7 essential verbs at 3 tenses, with feminine forms
+- **Conjugation** of 9 essential verbs at 3 tenses, with feminine forms
 - **Preserved `develop` exercises** with multiple-choice questions, immediate feedback, final score and restart
 - **Progress saved** locally in the browser (key `darija-v3`)
 - **PWA**: installable on mobile with splash screen and icons
@@ -25,7 +25,7 @@ Static web app for learning Algerian Arabic (darija) for French speakers.
 | **Reviews** | Spaced repetition of due cards, with difficulty rating |
 | **Alphabet** | The 28 Arabic letters with audio pronunciation |
 | **Grammar** | 14 OmniVoice examples with Arabic transcriptions and WAV playback; `develop` exercises remain available separately |
-| **Conjugation** | OmniVoice tables for 7 verbs × 3 tenses, Arabic transcriptions and 149 WAV files covering 168 cells; `develop` exercises remain available separately |
+| **Conjugation** | OmniVoice tables for 9 verbs × 3 tenses, Arabic transcriptions and 189 WAV files covering 216 cells; 40 new « dire »/« venir » audios await listening; `develop` exercises remain available separately |
 
 ## Usage
 
@@ -79,7 +79,7 @@ darjalingo/
 │   ├── manifest.webmanifest # PWA configuration
 │   ├── data/                # Vocab, sentences, alphabet, units and audio manifest
 │   ├── vendor/              # Preact + hooks (served locally)
-│   ├── audio/               # 382 develop files + 163 OmniVoice WAV files
+│   ├── audio/               # 382 develop files + 203 OmniVoice WAV files
 │   └── assets/              # PWA icons and splash screens
 ├── controles/               # Active quality controls and manual validation
 │   ├── controle-app.mjs
@@ -141,7 +141,7 @@ Grammar and Conjugation audio is generated **locally** with [`k2-fsa/OmniVoice`]
 - Diffusion steps: 32; random seed: 42
 - Default execution: CPU, `float32`, 5 threads
 - Input: the Arabic `tts` field of each item, not the Latin `display` transliteration
-- Voice: the existing 163 WAV files use automatic OmniVoice voice without reference audio; future generations use balanced male/female voice design
+- Voice: the existing 163 WAV files use automatic OmniVoice voice without reference audio; the 40 new « dire »/« venir » WAV files use balanced male/female voice design
 - Output: PCM 16-bit mono WAV at 24 kHz
 
 Python dependencies are managed exclusively with **uv** through the root `pyproject.toml` and `uv.lock`, including CPU PyTorch wheels and the Jupyter development group. They are only needed for generation. The deployed application remains fully static and needs neither Python nor a CDN. The first generation downloads the model weights from Hugging Face into the local cache.
@@ -163,7 +163,7 @@ uv run python tts_generation/generer-grammaire-omnivoice.py \
   --language arq --steps 32 --seed 42 --device cpu --dtype float32 --threads 5
 ```
 
-Generate the 149 unique Conjugation forms:
+Generate the 189 unique Conjugation forms (149 existing forms and 40 additions for « dire » and « venir »):
 
 ```bash
 uv run python tts_generation/generer-conjugaison-omnivoice.py \
@@ -178,7 +178,7 @@ Both scripts resume idempotently: an existing WAV is reused when its SHA-256 mat
 - `darjalingo_src/data/audio.json` with path, SHA-256, byte size, duration and sample rate;
 - `controles/RAPPORT-GRAMMAR-OMNIVOICE.json` and `controles/RAPPORT-CONJUGATION-OMNIVOICE.json`.
 
-The 149 Conjugation WAV files cover 168 table cells because identical forms share one file. Future forms use `douk` / `دوك`.
+The 189 Conjugation WAV files cover 216 table cells because identical forms share one file. Future forms use `douk` / `دوك`. The 149 existing audios are validated; the 40 new « dire »/« venir » audios await listening.
 
 ### Interactive notebook
 
@@ -192,7 +192,7 @@ The notebook locates the repository, configures CPU generation, loads OmniVoice,
 
 ### Voice balance for future generations
 
-By explicit user decision on **2026-12-27**, every new OmniVoice generation or regeneration must alternate evenly between masculine and feminine voices. The existing 163 WAV files are not regenerated and remain in `auto` mode.
+By explicit user decision on **2026-12-27**, every new OmniVoice generation or regeneration must alternate evenly between masculine and feminine voices. The existing 163 WAV files are not regenerated and remain in `auto` mode. The 40 new « dire »/« venir » items use `design` mode with 20 `male` and 20 `female` voices.
 
 - The sequence starts with `male`, then `female`, and repeats. Across all items in `voiceMode: "design"` in **both manifests**, the difference between the two counts must never exceed **1**.
 - `assign_voice_genders` assigns only items actually waiting for generation. It stores `voiceGender` and `voiceMode: "design"` on each item, plus a global snapshot in `voicePolicy.counts`, recalculated from both manifests, so retries, resumes and `--only` selections preserve the balance across Grammar and Conjugation.
@@ -201,18 +201,18 @@ By explicit user decision on **2026-12-27**, every new OmniVoice generation or r
 
 ### Transcription validation policy
 
-By explicit user decision on **2026-12-27**, every transcription used with OmniVoice is **valid**, for current content **and all future generations**. This covers the 14 Grammar transcriptions, the 149 Conjugation transcriptions and any new OmniVoice transcription.
+By explicit user decision on **2026-12-27**, every transcription used with OmniVoice is **valid**, for current content **and all future generations**. This covers the 14 Grammar transcriptions, the 189 Conjugation transcriptions and any new OmniVoice transcription.
 
 - Current items use `textStatus: "valid"`; new OmniVoice items must use the same status.
 - No additional linguistic validation may be requested, and these items must not be moved back to `compose`, `ambigu` or `pending`.
 - `previousTextStatus` preserves the historical status only. `textValidation`, `textValidatedAt` and `textValidationSource` record the global approval.
 - Both generation scripts apply this policy. `grammar-test.html` and `conjugation-test.html` remain optional listening/comment tools, not mandatory linguistic-validation steps.
-- Audio pronunciation is tracked separately by `validationStatus`. All current 14 Grammar and 149 Conjugation audios are user-validated; a future regenerated audio may be reviewed without reopening its transcription.
+- Audio pronunciation is tracked separately by `validationStatus`. The 14 Grammar and 149 existing Conjugation audios are user-validated; the 40 new « dire »/« venir » audios remain `pending` until listened to, without reopening their validated transcriptions.
 
 ### Current outputs and resource use
 
 - Grammar: 14 WAV files, 811,816 bytes and 16.9 seconds of audio. Initial generation took 243.733 seconds with a measured 2.443 GiB peak.
-- Conjugation: 149 WAV files, 8,311,996 bytes and 173.03 seconds of audio. The final report measured a 2.535 GiB peak; its cumulative generation time spans several resumable attempts and is not an isolated benchmark.
+- Conjugation: 189 WAV files, 10,402,716 bytes and 216.55 seconds of audio. The 40 new « dire »/« venir » files total 2,090,720 bytes and 43.52 seconds, with 260.504 seconds of generation. The final report measured a 2.701 GiB peak; its cumulative generation time includes earlier attempts and is not an isolated benchmark.
 - A CPU-only machine is sufficient. Allow approximately 3 GiB of memory for the model and batches. The JSON reports contain the authoritative measurements. On Windows, `maxRssGiB` is `null` because the Unix `resource` module is unavailable; generation still works.
 
 To listen locally, run `python3 -m http.server 8080 --bind 127.0.0.1 --directory darjalingo_src` from the repository root, then open `http://127.0.0.1:8080/`. The optional review pages are `/grammar-test.html` and `/conjugation-test.html`.
