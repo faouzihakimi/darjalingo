@@ -90,7 +90,9 @@
       "tts": "داري",
       "textStatus": "existant",
       "note": "Forme arabe reprise de la fiche alg-0042.",
-      "validationStatus": "pending"
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T11:17:14.092Z",
+      "validationSource": "Demande explicite de l’utilisateur"
     },
     {
       "id": "possession-ta",
@@ -174,7 +176,17 @@
   ],
   "validation": {
     "exportedAt": "2026-12-27T11:00:19.574Z",
-    "summary": "13/14 validés · 0 audio à régénérer · 0 texte(s) à corriger · 1 à écouter",
-    "source": "controles/validation-grammaire-omnivoice-arq.json"
+    "summary": "14/14 validés · 0 audio à régénérer · 0 texte(s) à corriger · 0 à écouter",
+    "source": "controles/validation-grammaire-omnivoice-arq.json",
+    "updatedAt": "2026-12-27T11:17:14.092Z",
+    "overrides": [
+      {
+        "id": "possession-ma",
+        "from": "pending",
+        "to": "valid",
+        "updatedAt": "2026-12-27T11:17:14.092Z",
+        "reason": "Demande explicite de l’utilisateur"
+      }
+    ]
   }
 }

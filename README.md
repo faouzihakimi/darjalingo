@@ -92,7 +92,7 @@ Reports in `controles/` document automated checks:
 
 `grammar-test.html` is a standalone page for human validation of 14 grammar examples generated locally with OmniVoice (`arq`, 32 diffusion steps). It provides audio playback, validation statuses, comments, filters, and JSON export. Reviews are stored only in the browser's `localStorage`.
 
-The exported review validates 13 of the 14 WAV files. These 13 files are now playable directly in the **Grammar** tab. `dari` (`possession-ma`) remains pending and is labeled **En validation** rather than receiving an active audio button. The other vocabulary and alphabet audio files are unchanged. OmniVoice weights are licensed under CC-BY-NC 4.0; check attribution and non-commercial terms before use.
+The exported review and a subsequent explicit user confirmation validate all 14 WAV files. All 14 are now playable directly in the **Grammar** tab, including `dari` (`possession-ma`). The original export is preserved and the later validation of `dari` is traced in `data/grammar-test.json`. The other vocabulary and alphabet audio files are unchanged. OmniVoice weights are licensed under CC-BY-NC 4.0; check attribution and non-commercial terms before use.
 
 Run the local server from the repository root:
 
