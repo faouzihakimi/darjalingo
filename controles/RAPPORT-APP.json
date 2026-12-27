@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-27T17:01:42.440Z",
-  "node": "v22.24.0",
+  "date": "2026-12-27T17:52:19.771Z",
+  "node": "v22.14.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 54,
-  "reussis": 54,
+  "total": 56,
+  "reussis": 56,
   "echoues": 0,
   "resultats": [
     {
@@ -29,7 +29,7 @@
     {
       "name": "Identifiants de fiches uniques",
       "ok": true,
-      "detail": "665 fiches"
+      "detail": "666 fiches"
     },
     {
       "name": "Manifeste audio : motif de fichier valide (miroir bootstrap.js)",
@@ -39,7 +39,7 @@
     {
       "name": "Thèmes des fiches présents dans unit-order.json",
       "ok": true,
-      "detail": "665 fiches OK"
+      "detail": "666 fiches OK"
     },
     {
       "name": "Index de leçon ls dans [0, 665]",
@@ -63,6 +63,11 @@
     },
     {
       "name": "Leçon Verbes & actions : arwa7/أرواح « viens » ajouté sans renuméroter les fiches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Leçon Verbes & actions : variante féminine arwa7i/أرواحي (Glosbe, Said Tadjer)",
       "ok": true,
       "detail": ""
     },
@@ -273,6 +278,11 @@
     },
     {
       "name": "UnitBrowser Verbes & actions : arwa7, son sens et son exemple sont rendus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UnitBrowser Verbes & actions : variante féminine arwa7i rendue",
       "ok": true,
       "detail": ""
     }

@@ -829,7 +829,7 @@
     "ls": 96
   },
   {
-    "fr": "viens (impératif)",
+    "fr": "viens (impératif, masculin) (variante 1)",
     "ar": "أرواح",
     "la": "arwa7",
     "th": "Verbes & actions",
@@ -837,6 +837,18 @@
     "ex": [
       "arwa7 wella nro7.",
       "Viens, sinon je pars."
+    ],
+    "ls": 97
+  },
+  {
+    "fr": "viens (impératif, féminin) (variante 2)",
+    "ar": "أرواحي",
+    "la": "arwa7i",
+    "th": "Verbes & actions",
+    "i": "b1-131b",
+    "ex": [
+      "arwa7i wella nro7.",
+      "Viens, sinon je pars. (à une femme)"
     ],
     "ls": 97
   },
