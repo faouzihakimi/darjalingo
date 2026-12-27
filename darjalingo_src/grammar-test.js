@@ -258,16 +258,28 @@
   }
 
   function resetReviews() {
-    if (!window.confirm("Effacer tous les statuts et commentaires enregistrés dans ce navigateur ?")) return;
+    if (!window.confirm("Rétablir le bilan importé et effacer vos modifications locales ?")) return;
     reviews = {};
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (error) {
       showToast("Le stockage local est indisponible.");
     }
+    applyManifestValidation();
     records.forEach(updateRecord);
     updateSummary();
-    showToast("Validations réinitialisées.");
+    showToast("Bilan importé restauré.");
+  }
+
+  function applyManifestValidation() {
+    manifest.items.forEach(item => {
+      if (reviews[item.id] || !Object.prototype.hasOwnProperty.call(statusLabels, item.validationStatus)) return;
+      reviews[item.id] = {
+        status: item.validationStatus,
+        comment: "",
+        updatedAt: item.validatedAt || null
+      };
+    });
   }
 
   async function fetchJson(path) {
@@ -287,6 +299,7 @@
         fetchJson("./data/audio.json")
       ]);
       validateData();
+      applyManifestValidation();
       renderGeneration();
       records = manifest.items.map(item => createRecord(item, audioManifest.grammar[item.id]));
       itemsRoot.replaceChildren(...records.map(record => record.article));

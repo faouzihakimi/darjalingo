@@ -12,7 +12,7 @@ Un cas à vérifier n'est pas nécessairement une erreur : la transcription auto
 Les rapports détaillés sont dans le dossier controles de l'archive, hors du dossier à déployer.
 
 Page de test dédiée : grammar-test.html, également liée depuis l'onglet Grammaire.
-Elle présente 14 exemples WAV générés localement avec OmniVoice en arabe algérien (arq), sans validation humaine préalable.
+Elle présente 14 exemples WAV générés localement avec OmniVoice en arabe algérien (arq). Le bilan importé valide 13 exemples, dont les boutons d’écoute sont maintenant intégrés à l’onglet Grammaire. L’exemple « dari » reste indiqué « En validation ».
 Les statuts et commentaires sont stockés dans le navigateur et peuvent être exportés en JSON.
-Conserver data/grammar-test.json et audio/grammar/ avec la page. Ces audios expérimentaux ne remplacent pas les audios existants.
+Conserver data/grammar-test.json et audio/grammar/ avec la page. Les 694 audios de vocabulaire et d’alphabet existants sont inchangés.
 Les poids OmniVoice sont sous licence CC-BY-NC 4.0 : vérifier l'attribution et les conditions non commerciales avant utilisation.

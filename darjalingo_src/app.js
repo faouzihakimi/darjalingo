@@ -1,5 +1,5 @@
 window.startDarija=function(data){
-const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET}=data;
+const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET,GRAMMAR_AUDIO={}}=data;
 function createElement(type,props,...children){
 if(props&&typeof type==="string"){
 props=Object.assign({},props);
@@ -190,6 +190,23 @@ const playback=el.play();
 if(playback&&playback.catch)playback.catch(fallback);
 return true;
 }catch(e){return fallback();}
+}
+function playGrammar(text,onError){
+const sample=GRAMMAR_AUDIO[text];
+if(!sample||!sample.validated||!sample.src)return false;
+const key="grammar:"+text;
+try{
+const el=audioCache[key]||(audioCache[key]=new Audio(audioUrl(sample.src)));
+el.currentTime=0;
+const playback=el.play();
+if(playback&&playback.catch)playback.catch(()=>{
+if(!speak(sample.tts)&&onError)onError();
+});
+return true;
+}catch(e){}
+const ok=speak(sample.tts);
+if(!ok&&onError)onError();
+return ok;
 }
 function speak(text){
 try{
@@ -561,13 +578,20 @@ return(
 React.createElement("main",{"className":"max-w-xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Révisions"),React.createElement("p",{"className":"text-sm text-stone-500"},"Basé sur un système de révisions espacées : les fiches difficiles reviennent plus souvent, les fiches bien maîtrisées plus rarement.")),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5 text-center"},React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(due)),React.createElement("div",{"className":"text-xs text-stone-500"},"à revoir")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(strong)),React.createElement("div",{"className":"text-xs text-stone-500"},"acquises")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(practice.streak)),React.createElement("div",{"className":"text-xs text-stone-500"},"jours de suite"))),React.createElement("button",{"disabled":(!due),"onClick":(()=>go({type:"lesson",lesson:-1,mode:"review"})),"className":("w-full rounded-2xl border-2 border-b-4 p-4 text-lg font-extrabold "+(due?"bg-[#ddf4ff] border-[#84d8ff] text-[#1499d6]":"bg-stone-100 border-stone-200 text-stone-400"))},(due?"Commencer la révision":"Aucune fiche due aujourd’hui")),React.createElement("section",{"className":"mt-6 rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"font-extrabold mb-2"},"Comment ça marche ?"),React.createElement("p",{"className":"text-sm text-stone-600"},"Chaque réponse ajuste le prochain rappel. Les fiches difficiles reviennent plus souvent, les fiches acquises plus tard.")))
 );
 }
+function GrammarExample({darija,french}){
+const sample=GRAMMAR_AUDIO[darija];
+const available=sample&&sample.validated&&sample.src;
+return(
+React.createElement("div",{"className":"rounded-xl bg-stone-50 p-3 flex items-center justify-between gap-3"},React.createElement("div",null,React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"className":"text-sm text-stone-500"},(french))),available?React.createElement("button",{"type":"button","onClick":(()=>playGrammar(darija)),"className":"rounded-xl border-2 border-stone-200 bg-white p-3 text-xl","aria-label":("Écouter "+darija),"data-grammar-audio":(darija),"style":({minWidth:"44px",minHeight:"44px"})},"🔊"):sample?React.createElement("span",{"className":"text-xs text-stone-400","data-grammar-pending":(darija)},"En validation"):null)
+);
+}
 function Grammar(){
 return(
 React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Grammaire de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Repères essentiels en arabe algérien translittéré.")),React.createElement("div",{"className":"grid gap-4"},(GRAMMAR.map(g=>(
 React.createElement("section",{"key":(g.t),"className":"rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"text-lg font-extrabold mb-2"},(g.t)),React.createElement("p",{"className":"text-sm text-stone-600 mb-3"},(g.d)),React.createElement("div",{"className":"grid gap-2"},(g.e.map(([darija,french])=>(
-React.createElement("div",{"key":(darija),"className":"rounded-xl bg-stone-50 p-3"},React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"className":"text-sm text-stone-500"},(french)))
+React.createElement(GrammarExample,{"key":(darija),"darija":(darija),"french":(french)})
 )))))
-)))),React.createElement("a",{"href":"./grammar-test.html","className":"mt-5 block rounded-2xl border-2 border-[#84d8ff] bg-[#ddf4ff] p-3 text-center text-sm font-extrabold text-[#1499d6]"},"Page de test : valider les 14 audios OmniVoice"),React.createElement("p",{"className":"mt-5 text-xs text-stone-400"},"Repères simplifiés. Les formes varient selon les régions ; les entrées marquées « à valider » dans les leçons restent à confirmer par un locuteur algérien."))
+)))),React.createElement("a",{"href":"./grammar-test.html","className":"mt-5 block rounded-2xl border-2 border-[#84d8ff] bg-[#ddf4ff] p-3 text-center text-sm font-extrabold text-[#1499d6]"},"Bilan et nouvelle écoute OmniVoice"),React.createElement("p",{"className":"mt-5 text-xs text-stone-400"},"Repères simplifiés. Les formes varient selon les régions ; les entrées marquées « à valider » dans les leçons restent à confirmer par un locuteur algérien."))
 );
 }
 function Conjugation(){

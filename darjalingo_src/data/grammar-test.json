@@ -23,7 +23,9 @@
       "french": "Je ne comprends pas.",
       "tts": "ما نفهمش",
       "textStatus": "existant",
-      "note": "Forme arabe reprise de la fiche alg-0004."
+      "note": "Forme arabe reprise de la fiche alg-0004.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T10:58:18.960Z"
     },
     {
       "id": "negation-passe",
@@ -32,7 +34,9 @@
       "french": "Je n’ai pas compris.",
       "tts": "ما فهمتش",
       "textStatus": "existant",
-      "note": "Forme arabe reprise de la fiche alg-0079."
+      "note": "Forme arabe reprise de la fiche alg-0079.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T10:58:21.390Z"
     },
     {
       "id": "etat-je-travaille",
@@ -41,7 +45,9 @@
       "french": "Je travaille ou je suis en train de travailler.",
       "tts": "راني نخدم",
       "textStatus": "compose",
-      "note": "Composition à partir de راني et de la forme نخدم présente dans dar-0047."
+      "note": "Composition à partir de راني et de la forme نخدم présente dans dar-0047.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T10:58:27.188Z"
     },
     {
       "id": "etat-frere-travaille",
@@ -50,7 +56,9 @@
       "french": "Mon frère travaille.",
       "tts": "خويا راه يخدم",
       "textStatus": "compose",
-      "note": "Texte arabe composé pour ce test, à faire valider par un locuteur."
+      "note": "Texte arabe composé pour ce test, à faire valider par un locuteur.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T10:58:31.417Z"
     },
     {
       "id": "avoir-voiture",
@@ -59,7 +67,9 @@
       "french": "J’ai une voiture neuve.",
       "tts": "عندي واحد طونوبيل جديد",
       "textStatus": "ambigu",
-      "note": "Accord à vérifier dans la source : طونوبيل est indiqué comme féminin dans alg-0113, tandis que l’exemple utilise jdid."
+      "note": "Accord à vérifier dans la source : طونوبيل est indiqué comme féminin dans alg-0113, tandis que l’exemple utilise jdid.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T10:58:35.648Z"
     },
     {
       "id": "avoir-temps",
@@ -68,7 +78,9 @@
       "french": "As-tu le temps ?",
       "tts": "عندك الوقت؟",
       "textStatus": "compose",
-      "note": "Texte arabe composé pour ce test, à faire valider par un locuteur."
+      "note": "Texte arabe composé pour ce test, à faire valider par un locuteur.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T10:58:40.037Z"
     },
     {
       "id": "possession-ma",
@@ -77,7 +89,8 @@
       "french": "ma maison",
       "tts": "داري",
       "textStatus": "existant",
-      "note": "Forme arabe reprise de la fiche alg-0042."
+      "note": "Forme arabe reprise de la fiche alg-0042.",
+      "validationStatus": "pending"
     },
     {
       "id": "possession-ta",
@@ -87,7 +100,9 @@
       "tts": "دارك",
       "duration": 2.0,
       "textStatus": "existant",
-      "note": "Forme arabe reprise de la fiche alg-0044."
+      "note": "Forme arabe reprise de la fiche alg-0044.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T10:59:04.067Z"
     },
     {
       "id": "possession-sa",
@@ -97,7 +112,9 @@
       "tts": "دارها",
       "duration": 2.0,
       "textStatus": "ambigu",
-      "note": "Variante à vérifier : alg-0197 associe dāru / dārha à دارو."
+      "note": "Variante à vérifier : alg-0197 associe dāru / dārha à دارو.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T10:59:09.991Z"
     },
     {
       "id": "question-nom",
@@ -106,7 +123,9 @@
       "french": "Comment t’appelles-tu ?",
       "tts": "واش سميتك؟",
       "textStatus": "existant",
-      "note": "Forme arabe reprise de la fiche dar-0046."
+      "note": "Forme arabe reprise de la fiche dar-0046.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T10:59:13.841Z"
     },
     {
       "id": "question-maison",
@@ -115,7 +134,9 @@
       "french": "Où est la maison ?",
       "tts": "وين راهي دار؟",
       "textStatus": "ambigu",
-      "note": "Nature de دار et article défini à vérifier pour correspondre à « la maison »."
+      "note": "Nature de دار et article défini à vérifier pour correspondre à « la maison ».",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T10:59:17.658Z"
     },
     {
       "id": "genre-bon",
@@ -124,7 +145,9 @@
       "french": "bon / bonne",
       "tts": "مليح، مليحة",
       "textStatus": "compose",
-      "note": "Les deux formes de dar-0156 et dar-0157 sont séparées par une pause au lieu du slash affiché."
+      "note": "Les deux formes de dar-0156 et dar-0157 sont séparées par une pause au lieu du slash affiché.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T11:00:01.211Z"
     },
     {
       "id": "genre-grand",
@@ -133,7 +156,9 @@
       "french": "grand / grande",
       "tts": "كبير، كبيرة",
       "textStatus": "compose",
-      "note": "Variantes masculine et féminine séparées par une pause au lieu du slash affiché."
+      "note": "Variantes masculine et féminine séparées par une pause au lieu du slash affiché.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T11:00:06.537Z"
     },
     {
       "id": "genre-nourriture",
@@ -142,7 +167,14 @@
       "french": "La nourriture est bonne.",
       "tts": "الماكلة مليحة",
       "textStatus": "compose",
-      "note": "Composition à partir de الماكلة dans dar-0142 et de مليحة dans dar-0157."
+      "note": "Composition à partir de الماكلة dans dar-0142 et de مليحة dans dar-0157.",
+      "validationStatus": "valid",
+      "validatedAt": "2026-12-27T11:00:12.650Z"
     }
-  ]
+  ],
+  "validation": {
+    "exportedAt": "2026-12-27T11:00:19.574Z",
+    "summary": "13/14 validés · 0 audio à régénérer · 0 texte(s) à corriger · 1 à écouter",
+    "source": "controles/validation-grammaire-omnivoice-arq.json"
+  }
 }
