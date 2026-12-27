@@ -45,7 +45,7 @@
   },
   {
     "i": "alg-0033",
-    "fr": "dieu merci (variante 1, forme contractée)",
+    "fr": "Dieu merci (variante 1, forme contractée)",
     "ar": "الحمد لله",
     "la": "7amdullah",
     "th": "Salutations & politesse",
@@ -53,7 +53,7 @@
   },
   {
     "i": "alg-0033b",
-    "fr": "dieu merci (variante 2, forme classique)",
+    "fr": "Dieu merci (variante 2, forme classique)",
     "ar": "الْحَمْدُ لِلَّهِ",
     "la": "l-7amdu l-ilah",
     "th": "Salutations & politesse",
@@ -142,8 +142,8 @@
   {
     "i": "dar-0000",
     "fr": "salut",
-    "ar": "صَحَ",
-    "la": "sa7a",
+    "ar": "سلام",
+    "la": "salam",
     "th": "Salutations & politesse",
     "ls": 15
   },
@@ -505,7 +505,7 @@
   },
   {
     "i": "alg-0085",
-    "fr": "tu aimes...? (variante 1)",
+    "fr": "tu aimes… ? (variante 1)",
     "ar": "تحبّ؟",
     "la": "t7ab",
     "th": "Opinions & connecteurs",
@@ -513,7 +513,7 @@
   },
   {
     "i": "alg-0085b",
-    "fr": "tu aimes...? (variante 2)",
+    "fr": "tu aimes… ? (variante 2)",
     "ar": "تحبّ؟",
     "la": "t7abi",
     "th": "Opinions & connecteurs",
@@ -1204,7 +1204,7 @@
     "th": "Nombres & temps",
     "ex": [
       "3andi zuj 5wat.",
-      "J'ai deux frères."
+      "J'ai deux sœurs."
     ],
     "ls": 136
   },
@@ -1363,7 +1363,7 @@
   {
     "i": "dar-0314",
     "fr": "vendredi",
-    "ar": "الجَمْعَ",
+    "ar": "الجَمْعَة",
     "la": "il-jim3a",
     "th": "Nombres & temps",
     "ls": 154
@@ -1395,7 +1395,7 @@
   {
     "i": "dar-0318",
     "fr": "demain",
-    "ar": "غُدوَ",
+    "ar": "غُدوَة",
     "la": "ghudwa",
     "th": "Nombres & temps",
     "ls": 158
@@ -1419,7 +1419,7 @@
   {
     "i": "dar-0321",
     "fr": "semaine",
-    "ar": "السْمَانَ",
+    "ar": "السْمَانَة",
     "la": "is-smaana",
     "th": "Nombres & temps",
     "ls": 161
@@ -1491,7 +1491,7 @@
   {
     "i": "dar-0330",
     "fr": "après-midi",
-    "ar": "لَعْشِيَ",
+    "ar": "لَعْشِيَة",
     "la": "la3sheeya",
     "th": "Nombres & temps",
     "ls": 170
@@ -1634,7 +1634,7 @@
   {
     "i": "dar-0195",
     "fr": "haricots",
-    "ar": "لوبيَ",
+    "ar": "لوبيَة",
     "la": "loobya",
     "th": "Nourriture & boisson",
     "ls": 187
@@ -1695,7 +1695,7 @@
     "th": "Nourriture & boisson",
     "ex": [
       "wel-lah nesweb tay ela sukker.",
-      "Je ne bois jamais le thé sans sucre."
+      "Je jure que je bois le thé sans sucre."
     ],
     "ls": 194
   },
@@ -1854,7 +1854,7 @@
   {
     "i": "dar-0188",
     "fr": "nourriture",
-    "ar": "المَاكْلَ",
+    "ar": "المَاكْلَة",
     "la": "il-maakla",
     "th": "Nourriture & boisson",
     "ls": 210
@@ -1886,7 +1886,7 @@
   {
     "i": "dar-0199",
     "fr": "café",
-    "ar": "القَهْوَ",
+    "ar": "القَهْوَة",
     "la": "il-9ah-wa",
     "th": "Nourriture & boisson",
     "ls": 214
@@ -1926,7 +1926,7 @@
   {
     "i": "dar-0209",
     "fr": "soupe",
-    "ar": "الشُرْبَ",
+    "ar": "الشُورْبَة",
     "la": "ish-shurba",
     "th": "Nourriture & boisson",
     "ls": 219
@@ -1966,7 +1966,7 @@
   {
     "i": "dar-0217",
     "fr": "ne pousse pas ! nous avons beaucoup de nourriture",
-    "ar": "ماطَبعش! عندنا الماكلَ بزافَ",
+    "ar": "ماطَبعش! عندنا الماكلَة بزافَ",
     "la": "maa-tbaash! 3and-naa al-maakla bizaaf",
     "th": "Nourriture & boisson",
     "ls": 224
@@ -1982,7 +1982,7 @@
   {
     "i": "dar-0229",
     "fr": "la nourriture est-elle fraîche ?",
-    "ar": "هَدِ الماكلَ فريشكَ؟",
+    "ar": "هَدِ الماكلَة فريشكَ؟",
     "la": "haad il-maakla freeshka?",
     "th": "Nourriture & boisson",
     "ls": 227
@@ -1990,7 +1990,7 @@
   {
     "i": "dar-0230",
     "fr": "la nourriture est-elle avariée ?",
-    "ar": "هَدِ الماكلَ فاسدَة؟",
+    "ar": "هَدِ الماكلَة فاسدَة؟",
     "la": "haad il-maakla faasda?",
     "th": "Nourriture & boisson",
     "ls": 228
@@ -2014,7 +2014,7 @@
   {
     "i": "dar-0212",
     "fr": "légumes",
-    "ar": "الخُضْرَ",
+    "ar": "الخُضْرَة",
     "la": "il-5udra",
     "th": "Nourriture & boisson",
     "ls": 231
@@ -2230,7 +2230,7 @@
   {
     "i": "dar-0191",
     "fr": "fourchette",
-    "ar": "فَرشيَطَ",
+    "ar": "فَرشيَطَة",
     "la": "fursheeta",
     "th": "Nourriture & boisson",
     "ls": 258
@@ -2254,15 +2254,15 @@
   {
     "i": "dar-0194",
     "fr": "cuillère",
-    "ar": "مغَرفَ",
-    "la": "mughraf",
+    "ar": "مغَرفَة",
+    "la": "mugharfa",
     "th": "Nourriture & boisson",
     "ls": 261
   },
   {
     "i": "dar-0197",
     "fr": "beurre",
-    "ar": "الزْبْدَ",
+    "ar": "الزْبْدَة",
     "la": "iz-zibda",
     "th": "Nourriture & boisson",
     "ls": 262
@@ -2317,7 +2317,7 @@
   },
   {
     "i": "alg-0100",
-    "fr": "je te rajoute ?",
+    "fr": "je t’en rajoute ?",
     "ar": "نزيدلك؟",
     "la": "nzidlek",
     "th": "Nourriture & boisson",
@@ -2442,7 +2442,7 @@
   },
   {
     "i": "alg-0054",
-    "fr": "fille (girl)",
+    "fr": "fille (enfant)",
     "ar": "طفلة",
     "la": "tefla | bnat",
     "th": "Famille & personnes",
@@ -2634,7 +2634,7 @@
   },
   {
     "i": "dar-0181",
-    "fr": "proches / parents",
+    "fr": "proches",
     "ar": "لِكولونَّا",
     "la": "leekooloonaa",
     "th": "Famille & personnes",
@@ -3306,7 +3306,7 @@
   },
   {
     "i": "alg-0128",
-    "fr": "plaques de cuisson",
+    "fr": "gazinière",
     "ar": "فرنو",
     "la": "forno",
     "th": "Maison & vie quotidienne",
@@ -3657,7 +3657,7 @@
   {
     "i": "dar-0286",
     "fr": "estomac (organe)",
-    "ar": "المَعدَ",
+    "ar": "المَعدَة",
     "la": "il-me3da",
     "th": "Corps & santé",
     "ls": 429
@@ -3745,7 +3745,7 @@
   {
     "i": "dar-0271",
     "fr": "rein",
-    "ar": "الكُلوَ",
+    "ar": "الكُلوَة",
     "la": "il-kilwa",
     "th": "Corps & santé",
     "ls": 440
@@ -3753,7 +3753,7 @@
   {
     "i": "dar-0272",
     "fr": "genou",
-    "ar": "الرُكبَ",
+    "ar": "الرُكبَة",
     "la": "ir-rukba",
     "th": "Corps & santé",
     "ls": 441
@@ -3769,7 +3769,7 @@
   {
     "i": "dar-0275",
     "fr": "foie",
-    "ar": "الكَبدَ",
+    "ar": "الكَبدَة",
     "la": "il-kibda",
     "th": "Corps & santé",
     "ls": 443
@@ -3777,15 +3777,15 @@
   {
     "i": "dar-0276",
     "fr": "poumons",
-    "ar": "الرِيَ",
-    "la": "ir-reeya",
+    "ar": "ريات",
+    "la": "riyyat",
     "th": "Corps & santé",
     "ls": 444
   },
   {
     "i": "dar-0278",
     "fr": "cou",
-    "ar": "الرَقبَ",
+    "ar": "الرَقبَة",
     "la": "ir-ra9ba",
     "th": "Corps & santé",
     "ls": 445
@@ -4297,7 +4297,7 @@
   {
     "i": "dar-0234",
     "fr": "pont",
-    "ar": "القَنْطْرَ",
+    "ar": "القَنْطْرَة",
     "la": "il-gantara",
     "th": "Voyage, ville & nature",
     "ls": 505
@@ -4409,7 +4409,7 @@
   {
     "i": "dar-0252",
     "fr": "arbre",
-    "ar": "شَجْرَ",
+    "ar": "شَجْرَة",
     "la": "shijra",
     "th": "Voyage, ville & nature",
     "ls": 519
@@ -4433,7 +4433,7 @@
   {
     "i": "dar-0292",
     "fr": "tremblement de terre",
-    "ar": "الزَنْزْلَ",
+    "ar": "الزَنْزْلَة",
     "la": "iz-zinzila",
     "th": "Voyage, ville & nature",
     "ls": 522
@@ -4465,7 +4465,7 @@
   {
     "i": "dar-0299",
     "fr": "pluie",
-    "ar": "الشْتَ",
+    "ar": "الشْتَا",
     "la": "ish-shta",
     "th": "Voyage, ville & nature",
     "ls": 526
@@ -4689,7 +4689,7 @@
   },
   {
     "i": "dar-0157",
-    "fr": "bon (fém.)",
+    "fr": "bonne (fém.)",
     "ar": "مليحة",
     "la": "mli7a (f)",
     "th": "Couleurs & qualités",
@@ -5105,7 +5105,7 @@
   },
   {
     "i": "dar-0159",
-    "fr": "mauvais (fém.)",
+    "fr": "mauvaise (fém.)",
     "ar": "ماشي مليحة",
     "la": "mashi mli7a (f)",
     "th": "Couleurs & qualités",
