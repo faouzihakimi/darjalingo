@@ -20,6 +20,7 @@ SOURCE = ROOT / "darjalingo_src"
 MANIFEST_PATH = SOURCE / "data" / "conjugation-test.json"
 AUDIO_MANIFEST_PATH = SOURCE / "data" / "audio.json"
 REPORT_PATH = ROOT / "controles" / "RAPPORT-CONJUGATION-OMNIVOICE.json"
+OTHER_MANIFEST_PATH = SOURCE / "data" / "grammar-test.json"
 
 
 def read_json(path):
@@ -56,6 +57,38 @@ def apply_text_validation_policy(manifest):
         item.setdefault("textValidationSource", text_validation["source"])
 
 
+def assign_voice_genders(manifest, pending_items, other_items=()):
+    policy = manifest.setdefault("voicePolicy", {
+        "status": "active",
+        "updatedAt": "2026-12-27T12:49:00.647Z",
+        "source": "Demande explicite de l’utilisateur le 2026-12-27 : alternance équilibrée des voix masculine et féminine pour les futures générations OmniVoice.",
+        "appliesTo": "Uniquement aux items nouvellement générés ou régénérés ; les 163 WAV existants restent en mode auto.",
+        "mode": "alternate",
+        "balanceScope": "global",
+        "sequence": ["male", "female"],
+        "balanceTolerance": 1,
+        "referenceRequired": False,
+        "counts": {"male": 0, "female": 0}
+    })
+    counts = {"male": 0, "female": 0}
+    for item in list(manifest["items"]) + list(other_items):
+        gender = item.get("voiceGender")
+        if item.get("voiceMode") == "design" and gender in counts:
+            counts[gender] += 1
+    for item in pending_items:
+        gender = item.get("voiceGender")
+        if item.get("voiceMode") == "design" and gender in counts:
+            continue
+        gender = "male" if counts["male"] <= counts["female"] else "female"
+        item["voiceGender"] = gender
+        item["voiceMode"] = "design"
+        counts[gender] += 1
+    if abs(counts["male"] - counts["female"]) > policy["balanceTolerance"]:
+        raise ValueError(f"Déséquilibre des voix: {counts}")
+    policy["counts"] = counts
+    return counts
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description="Génère les formes de conjugaison avec OmniVoice.")
     parser.add_argument("--model", default="k2-fsa/OmniVoice")
@@ -80,6 +113,7 @@ def main():
     conjugation_audio = audio_manifest.setdefault("conjugation", {})
     apply_text_validation_policy(manifest)
     items = manifest["items"]
+    other_items = read_json(OTHER_MANIFEST_PATH).get("items", []) if OTHER_MANIFEST_PATH.is_file() else []
     selected = None
     if args.only is not None:
         selected = set(args.only)
@@ -106,6 +140,8 @@ def main():
                 "status": "skipped",
                 "validationStatus": item["validationStatus"],
                 "textStatus": item["textStatus"],
+                "voiceGender": item.get("voiceGender", "auto"),
+                "voiceMode": item.get("voiceMode", "auto"),
                 "file": relative.as_posix(),
                 "sha256": previous_audio["sha256"],
                 "bytes": path.stat().st_size,
@@ -120,11 +156,14 @@ def main():
                 "status": "pending",
                 "validationStatus": item["validationStatus"],
                 "textStatus": item["textStatus"],
+                "voiceGender": item.get("voiceGender", "auto"),
+                "voiceMode": item.get("voiceMode", "auto"),
                 "file": relative.as_posix(),
                 "generationSeconds": previous.get("generationSeconds", 0)
             })
             continue
         pending.append((item, relative, path))
+    assign_voice_genders(manifest, [item for item, _, _ in pending], other_items)
     print(f"{sum(r['status'] == 'skipped' for r in results)} fichier(s) valide(s), {len(pending)} à générer", flush=True)
     attempt_seconds = {item["id"]: 0.0 for item, _, _ in pending}
 
@@ -148,6 +187,8 @@ def main():
             "status": "generated",
             "validationStatus": item["validationStatus"],
             "textStatus": item["textStatus"],
+            "voiceGender": item.get("voiceGender", "auto"),
+            "voiceMode": item.get("voiceMode", "auto"),
             "file": relative.as_posix(),
             "sha256": digest,
             "bytes": path.stat().st_size,
@@ -161,6 +202,8 @@ def main():
             "status": "error",
             "validationStatus": item["validationStatus"],
             "textStatus": item["textStatus"],
+            "voiceGender": item.get("voiceGender", "auto"),
+            "voiceMode": item.get("voiceMode", "auto"),
             "file": relative.as_posix(),
             "generationSeconds": round(attempt_seconds[item["id"]], 3),
             "error": message
@@ -195,10 +238,11 @@ def main():
                 "batchSize": args.batch_size
             },
             "textValidation": manifest["textValidation"],
+            "voicePolicy": manifest["voicePolicy"],
             "limits": [
                 "Les statuts de prononciation sont suivis dans validationStatus ; un nouvel audio peut être réécouté séparément.",
                 "Transcriptions OmniVoice validées pour les contenus actuels et futurs ; aucune validation linguistique requise.",
-                "Voix automatique sans enregistrement natif de référence."
+                "Voix automatique pour les WAV existants ; alternance male/female équilibrée pour les nouvelles générations, sans audio de référence."
             ],
             "items": results
         })
@@ -218,7 +262,8 @@ def main():
                 audios = model.generate(
                     text=[item["tts"] for item, _, _ in chunk],
                     language=args.language,
-                    num_step=args.steps
+                    num_step=args.steps,
+                    instruct=[item["voiceGender"] for item, _, _ in chunk]
                 )
                 if len(audios) != len(chunk):
                     raise ValueError(f"Batch incomplet: {len(audios)} audios pour {len(chunk)} textes")
@@ -254,7 +299,8 @@ def main():
                             text=item["tts"],
                             language=args.language,
                             num_step=args.steps,
-                            duration=duration
+                            duration=duration,
+                            instruct=item["voiceGender"]
                         )[0]
                         attempt_seconds[item["id"]] += time.monotonic() - started
                         results.append(save_audio(item, relative, path, audio))

@@ -14,7 +14,7 @@
   "limits": [
     "Validation globale des 149 audios par l’utilisateur le 2026-12-27 ; aucune nouvelle écoute indépendante par l’agent.",
     "Transcriptions OmniVoice validées pour les contenus actuels et futurs ; aucune validation linguistique requise.",
-    "Voix automatique sans enregistrement natif de référence."
+    "Voix automatique pour les WAV existants ; alternance male/female équilibrée pour les nouvelles générations, sans audio de référence."
   ],
   "validation": {
     "summary": "149/149 validés · 0 audio à régénérer · 0 texte(s) à corriger · 0 à écouter",
@@ -32,7 +32,9 @@
       "bytes": 55724,
       "durationSeconds": 1.16,
       "generationSeconds": 6.713,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-past-hdarti",
@@ -43,7 +45,9 @@
       "bytes": 55244,
       "durationSeconds": 1.15,
       "generationSeconds": 6.713,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-past-hder",
@@ -54,7 +58,9 @@
       "bytes": 45644,
       "durationSeconds": 0.95,
       "generationSeconds": 6.713,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-past-hedrat",
@@ -65,7 +71,9 @@
       "bytes": 49484,
       "durationSeconds": 1.03,
       "generationSeconds": 6.713,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-past-hderna",
@@ -76,7 +84,9 @@
       "bytes": 53804,
       "durationSeconds": 1.12,
       "generationSeconds": 6.713,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-past-hdertu",
@@ -87,7 +97,9 @@
       "bytes": 63884,
       "durationSeconds": 1.33,
       "generationSeconds": 6.713,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-past-hedru",
@@ -98,7 +110,9 @@
       "bytes": 45644,
       "durationSeconds": 0.95,
       "generationSeconds": 6.713,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-present-nhder",
@@ -109,7 +123,9 @@
       "bytes": 56684,
       "durationSeconds": 1.18,
       "generationSeconds": 6.713,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-present-thder",
@@ -120,7 +136,9 @@
       "bytes": 48524,
       "durationSeconds": 1.01,
       "generationSeconds": 7.545,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-present-thderi",
@@ -131,7 +149,9 @@
       "bytes": 56684,
       "durationSeconds": 1.18,
       "generationSeconds": 7.545,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-present-yhder",
@@ -142,7 +162,9 @@
       "bytes": 50444,
       "durationSeconds": 1.05,
       "generationSeconds": 7.545,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-present-nhderu",
@@ -153,7 +175,9 @@
       "bytes": 64364,
       "durationSeconds": 1.34,
       "generationSeconds": 7.545,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-present-thderu",
@@ -164,7 +188,9 @@
       "bytes": 47564,
       "durationSeconds": 0.99,
       "generationSeconds": 7.545,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-present-yhderu",
@@ -175,7 +201,9 @@
       "bytes": 59564,
       "durationSeconds": 1.24,
       "generationSeconds": 7.545,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-future-douk-nhder",
@@ -186,7 +214,9 @@
       "bytes": 53804,
       "durationSeconds": 1.12,
       "generationSeconds": 7.545,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-future-douk-thder",
@@ -197,7 +227,9 @@
       "bytes": 78764,
       "durationSeconds": 1.64,
       "generationSeconds": 7.545,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-future-douk-thderi",
@@ -208,7 +240,9 @@
       "bytes": 61484,
       "durationSeconds": 1.28,
       "generationSeconds": 14.281,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-future-douk-yhder",
@@ -219,7 +253,9 @@
       "bytes": 59564,
       "durationSeconds": 1.24,
       "generationSeconds": 14.281,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-future-douk-nhderu",
@@ -230,7 +266,9 @@
       "bytes": 65804,
       "durationSeconds": 1.37,
       "generationSeconds": 14.281,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-future-douk-thderu",
@@ -241,7 +279,9 @@
       "bytes": 65324,
       "durationSeconds": 1.36,
       "generationSeconds": 14.281,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "hder-future-douk-yhderu",
@@ -252,7 +292,9 @@
       "bytes": 73484,
       "durationSeconds": 1.53,
       "generationSeconds": 14.281,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-past-klit",
@@ -263,7 +305,9 @@
       "bytes": 46604,
       "durationSeconds": 0.97,
       "generationSeconds": 14.281,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-past-kliti",
@@ -274,7 +318,9 @@
       "bytes": 49004,
       "durationSeconds": 1.02,
       "generationSeconds": 14.281,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-past-kal",
@@ -285,7 +331,9 @@
       "bytes": 31724,
       "durationSeconds": 0.66,
       "generationSeconds": 14.281,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-past-kalat",
@@ -296,7 +344,9 @@
       "bytes": 38444,
       "durationSeconds": 0.8,
       "generationSeconds": 21.637,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-past-klina",
@@ -307,7 +357,9 @@
       "bytes": 63884,
       "durationSeconds": 1.33,
       "generationSeconds": 22.249,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-past-klitu",
@@ -318,7 +370,9 @@
       "bytes": 48524,
       "durationSeconds": 1.01,
       "generationSeconds": 20.999,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-past-kalu",
@@ -329,7 +383,9 @@
       "bytes": 44684,
       "durationSeconds": 0.93,
       "generationSeconds": 20.702,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-present-nkoul",
@@ -340,7 +396,9 @@
       "bytes": 45164,
       "durationSeconds": 0.94,
       "generationSeconds": 21.145,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-present-tkoul",
@@ -351,7 +409,9 @@
       "bytes": 46124,
       "durationSeconds": 0.96,
       "generationSeconds": 20.895,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-present-tkouli",
@@ -362,7 +422,9 @@
       "bytes": 52844,
       "durationSeconds": 1.1,
       "generationSeconds": 21.673,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-present-ykoul",
@@ -373,7 +435,9 @@
       "bytes": 44684,
       "durationSeconds": 0.93,
       "generationSeconds": 21.997,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-present-nkoulou",
@@ -384,7 +448,9 @@
       "bytes": 56684,
       "durationSeconds": 1.18,
       "generationSeconds": 22.469,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-present-tkoulou",
@@ -395,7 +461,9 @@
       "bytes": 62444,
       "durationSeconds": 1.3,
       "generationSeconds": 23.402,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-present-ykoulou",
@@ -406,7 +474,9 @@
       "bytes": 57644,
       "durationSeconds": 1.2,
       "generationSeconds": 22.883,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-future-douk-nkoul",
@@ -417,7 +487,9 @@
       "bytes": 59084,
       "durationSeconds": 1.23,
       "generationSeconds": 24.194,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-future-douk-tkoul",
@@ -428,7 +500,9 @@
       "bytes": 69644,
       "durationSeconds": 1.45,
       "generationSeconds": 22.683,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-future-douk-tkouli",
@@ -439,7 +513,9 @@
       "bytes": 57164,
       "durationSeconds": 1.19,
       "generationSeconds": 23.472,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-future-douk-ykoul",
@@ -450,7 +526,9 @@
       "bytes": 66284,
       "durationSeconds": 1.38,
       "generationSeconds": 23.858,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-future-douk-nkoulou",
@@ -461,7 +539,9 @@
       "bytes": 49484,
       "durationSeconds": 1.03,
       "generationSeconds": 22.862,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-future-douk-tkoulou",
@@ -472,7 +552,9 @@
       "bytes": 61484,
       "durationSeconds": 1.28,
       "generationSeconds": 7.056,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kal-future-douk-ykoulou",
@@ -483,7 +565,9 @@
       "bytes": 62444,
       "durationSeconds": 1.3,
       "generationSeconds": 7.056,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-past-khedmet",
@@ -494,7 +578,9 @@
       "bytes": 52844,
       "durationSeconds": 1.1,
       "generationSeconds": 7.056,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-past-khedmeti",
@@ -505,7 +591,9 @@
       "bytes": 59564,
       "durationSeconds": 1.24,
       "generationSeconds": 7.056,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-past-khedem",
@@ -516,7 +604,9 @@
       "bytes": 61484,
       "durationSeconds": 1.28,
       "generationSeconds": 7.056,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-past-khedmat",
@@ -527,7 +617,9 @@
       "bytes": 62924,
       "durationSeconds": 1.31,
       "generationSeconds": 7.056,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-past-khedemna",
@@ -538,7 +630,9 @@
       "bytes": 62444,
       "durationSeconds": 1.3,
       "generationSeconds": 7.056,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-past-khedemtu",
@@ -549,7 +643,9 @@
       "bytes": 49484,
       "durationSeconds": 1.03,
       "generationSeconds": 7.056,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-past-khedmu",
@@ -560,7 +656,9 @@
       "bytes": 44204,
       "durationSeconds": 0.92,
       "generationSeconds": 6.501,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-present-nakhdem",
@@ -571,7 +669,9 @@
       "bytes": 52364,
       "durationSeconds": 1.09,
       "generationSeconds": 6.501,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-present-takhdem",
@@ -582,7 +682,9 @@
       "bytes": 52364,
       "durationSeconds": 1.09,
       "generationSeconds": 6.501,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-present-takhdemi",
@@ -593,7 +695,9 @@
       "bytes": 46124,
       "durationSeconds": 0.96,
       "generationSeconds": 6.501,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-present-ykhdem",
@@ -604,7 +708,9 @@
       "bytes": 46604,
       "durationSeconds": 0.97,
       "generationSeconds": 6.501,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-present-nakhdemu",
@@ -615,7 +721,9 @@
       "bytes": 58124,
       "durationSeconds": 1.21,
       "generationSeconds": 6.501,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-present-takhdemu",
@@ -626,7 +734,9 @@
       "bytes": 68684,
       "durationSeconds": 1.43,
       "generationSeconds": 6.501,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-present-ykhdemu",
@@ -637,7 +747,9 @@
       "bytes": 51884,
       "durationSeconds": 1.08,
       "generationSeconds": 6.501,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-future-douk-nakhdem",
@@ -648,7 +760,9 @@
       "bytes": 64844,
       "durationSeconds": 1.35,
       "generationSeconds": 7.443,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-future-douk-takhdem",
@@ -659,7 +773,9 @@
       "bytes": 65804,
       "durationSeconds": 1.37,
       "generationSeconds": 7.443,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-future-douk-takhdemi",
@@ -670,7 +786,9 @@
       "bytes": 67724,
       "durationSeconds": 1.41,
       "generationSeconds": 7.443,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-future-douk-ykhdem",
@@ -681,7 +799,9 @@
       "bytes": 54764,
       "durationSeconds": 1.14,
       "generationSeconds": 7.443,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-future-douk-nakhdemu",
@@ -692,7 +812,9 @@
       "bytes": 72044,
       "durationSeconds": 1.5,
       "generationSeconds": 7.443,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-future-douk-takhdemu",
@@ -703,7 +825,9 @@
       "bytes": 72044,
       "durationSeconds": 1.5,
       "generationSeconds": 7.443,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "khedem-future-douk-ykhdemu",
@@ -714,7 +838,9 @@
       "bytes": 76364,
       "durationSeconds": 1.59,
       "generationSeconds": 7.443,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-past-ra7t",
@@ -725,7 +851,9 @@
       "bytes": 48524,
       "durationSeconds": 1.01,
       "generationSeconds": 7.443,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-past-ra7ti",
@@ -736,7 +864,9 @@
       "bytes": 45644,
       "durationSeconds": 0.95,
       "generationSeconds": 21.811,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-past-ra7",
@@ -747,7 +877,9 @@
       "bytes": 38924,
       "durationSeconds": 0.81,
       "generationSeconds": 20.419,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-past-ra7at",
@@ -758,7 +890,9 @@
       "bytes": 56684,
       "durationSeconds": 1.18,
       "generationSeconds": 20.969,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-past-ra7na",
@@ -769,7 +903,9 @@
       "bytes": 51884,
       "durationSeconds": 1.08,
       "generationSeconds": 20.59,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-past-ra7tu",
@@ -780,7 +916,9 @@
       "bytes": 48044,
       "durationSeconds": 1.0,
       "generationSeconds": 20.024,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-past-ra7u",
@@ -791,7 +929,9 @@
       "bytes": 45164,
       "durationSeconds": 0.94,
       "generationSeconds": 20.56,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-present-nro7",
@@ -802,7 +942,9 @@
       "bytes": 51884,
       "durationSeconds": 1.08,
       "generationSeconds": 19.837,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-present-tro7",
@@ -813,7 +955,9 @@
       "bytes": 38924,
       "durationSeconds": 0.81,
       "generationSeconds": 20.623,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-present-tro7i",
@@ -824,7 +968,9 @@
       "bytes": 53804,
       "durationSeconds": 1.12,
       "generationSeconds": 7.113,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-present-yro7",
@@ -835,7 +981,9 @@
       "bytes": 51404,
       "durationSeconds": 1.07,
       "generationSeconds": 7.113,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-present-nro7u",
@@ -846,7 +994,9 @@
       "bytes": 55244,
       "durationSeconds": 1.15,
       "generationSeconds": 7.113,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-present-tro7u",
@@ -857,7 +1007,9 @@
       "bytes": 56684,
       "durationSeconds": 1.18,
       "generationSeconds": 7.113,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-present-yro7u",
@@ -868,7 +1020,9 @@
       "bytes": 48524,
       "durationSeconds": 1.01,
       "generationSeconds": 7.113,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-future-douk-nro7",
@@ -879,7 +1033,9 @@
       "bytes": 58124,
       "durationSeconds": 1.21,
       "generationSeconds": 7.113,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-future-douk-tro7",
@@ -890,7 +1046,9 @@
       "bytes": 53324,
       "durationSeconds": 1.11,
       "generationSeconds": 7.113,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-future-douk-tro7i",
@@ -901,7 +1059,9 @@
       "bytes": 76844,
       "durationSeconds": 1.6,
       "generationSeconds": 7.113,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-future-douk-yro7",
@@ -912,7 +1072,9 @@
       "bytes": 57164,
       "durationSeconds": 1.19,
       "generationSeconds": 7.11,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-future-douk-nro7u",
@@ -923,7 +1085,9 @@
       "bytes": 61004,
       "durationSeconds": 1.27,
       "generationSeconds": 7.11,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-future-douk-tro7u",
@@ -934,7 +1098,9 @@
       "bytes": 57644,
       "durationSeconds": 1.2,
       "generationSeconds": 7.11,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "ra7-future-douk-yro7u",
@@ -945,7 +1111,9 @@
       "bytes": 70124,
       "durationSeconds": 1.46,
       "generationSeconds": 7.11,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-past-dert",
@@ -956,7 +1124,9 @@
       "bytes": 48044,
       "durationSeconds": 1.0,
       "generationSeconds": 7.11,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-past-derti",
@@ -967,7 +1137,9 @@
       "bytes": 52364,
       "durationSeconds": 1.09,
       "generationSeconds": 7.11,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-past-dar",
@@ -978,7 +1150,9 @@
       "bytes": 38444,
       "durationSeconds": 0.8,
       "generationSeconds": 7.11,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-past-daret",
@@ -989,7 +1163,9 @@
       "bytes": 45164,
       "durationSeconds": 0.94,
       "generationSeconds": 7.11,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-past-derna",
@@ -1000,7 +1176,9 @@
       "bytes": 47084,
       "durationSeconds": 0.98,
       "generationSeconds": 6.913,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-past-dertu",
@@ -1011,7 +1189,9 @@
       "bytes": 46124,
       "durationSeconds": 0.96,
       "generationSeconds": 6.913,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-past-daru",
@@ -1022,7 +1202,9 @@
       "bytes": 43724,
       "durationSeconds": 0.91,
       "generationSeconds": 6.913,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-present-ndir",
@@ -1033,7 +1215,9 @@
       "bytes": 46124,
       "durationSeconds": 0.96,
       "generationSeconds": 6.913,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-present-tdir",
@@ -1044,7 +1228,9 @@
       "bytes": 49004,
       "durationSeconds": 1.02,
       "generationSeconds": 6.913,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-present-tdiri",
@@ -1055,7 +1241,9 @@
       "bytes": 49964,
       "durationSeconds": 1.04,
       "generationSeconds": 6.913,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-present-ydir",
@@ -1066,7 +1254,9 @@
       "bytes": 50444,
       "durationSeconds": 1.05,
       "generationSeconds": 6.913,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-present-ndirou",
@@ -1077,7 +1267,9 @@
       "bytes": 51884,
       "durationSeconds": 1.08,
       "generationSeconds": 6.913,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-present-tdirou",
@@ -1088,7 +1280,9 @@
       "bytes": 41324,
       "durationSeconds": 0.86,
       "generationSeconds": 23.133,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-present-ydirou",
@@ -1099,7 +1293,9 @@
       "bytes": 48044,
       "durationSeconds": 1.0,
       "generationSeconds": 40.208,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-future-douk-ndir",
@@ -1110,7 +1306,9 @@
       "bytes": 61484,
       "durationSeconds": 1.28,
       "generationSeconds": 22.803,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-future-douk-tdir",
@@ -1121,7 +1319,9 @@
       "bytes": 66284,
       "durationSeconds": 1.38,
       "generationSeconds": 22.976,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-future-douk-tdiri",
@@ -1132,7 +1332,9 @@
       "bytes": 75884,
       "durationSeconds": 1.58,
       "generationSeconds": 22.811,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-future-douk-ydir",
@@ -1143,7 +1345,9 @@
       "bytes": 55724,
       "durationSeconds": 1.16,
       "generationSeconds": 23.615,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-future-douk-ndirou",
@@ -1154,7 +1358,9 @@
       "bytes": 55244,
       "durationSeconds": 1.15,
       "generationSeconds": 23.714,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-future-douk-tdirou",
@@ -1165,7 +1371,9 @@
       "bytes": 69164,
       "durationSeconds": 1.44,
       "generationSeconds": 23.731,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "dir-future-douk-ydirou",
@@ -1176,7 +1384,9 @@
       "bytes": 50444,
       "durationSeconds": 1.05,
       "generationSeconds": 23.714,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-past-kount",
@@ -1187,7 +1397,9 @@
       "bytes": 39404,
       "durationSeconds": 0.82,
       "generationSeconds": 22.626,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-past-kounti",
@@ -1198,7 +1410,9 @@
       "bytes": 45644,
       "durationSeconds": 0.95,
       "generationSeconds": 39.726,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-past-kane",
@@ -1209,7 +1423,9 @@
       "bytes": 21164,
       "durationSeconds": 0.44,
       "generationSeconds": 22.383,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-past-kanet",
@@ -1220,7 +1436,9 @@
       "bytes": 48044,
       "durationSeconds": 1.0,
       "generationSeconds": 22.415,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-past-kounna",
@@ -1231,7 +1449,9 @@
       "bytes": 48044,
       "durationSeconds": 1.0,
       "generationSeconds": 21.299,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-past-kountou",
@@ -1242,7 +1462,9 @@
       "bytes": 39884,
       "durationSeconds": 0.83,
       "generationSeconds": 22.134,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-past-kanou",
@@ -1253,7 +1475,9 @@
       "bytes": 50444,
       "durationSeconds": 1.05,
       "generationSeconds": 22.491,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-present-rani",
@@ -1264,7 +1488,9 @@
       "bytes": 58124,
       "durationSeconds": 1.21,
       "generationSeconds": 20.989,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-present-rak",
@@ -1275,7 +1501,9 @@
       "bytes": 20204,
       "durationSeconds": 0.42,
       "generationSeconds": 19.629,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-present-raki",
@@ -1286,7 +1514,9 @@
       "bytes": 49484,
       "durationSeconds": 1.03,
       "generationSeconds": 22.362,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-present-rah",
@@ -1297,7 +1527,9 @@
       "bytes": 40844,
       "durationSeconds": 0.85,
       "generationSeconds": 20.346,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-present-rahi",
@@ -1308,7 +1540,9 @@
       "bytes": 49484,
       "durationSeconds": 1.03,
       "generationSeconds": 21.232,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-present-rana",
@@ -1319,7 +1553,9 @@
       "bytes": 46604,
       "durationSeconds": 0.97,
       "generationSeconds": 21.381,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-present-rakoum",
@@ -1330,7 +1566,9 @@
       "bytes": 46124,
       "durationSeconds": 0.96,
       "generationSeconds": 21.927,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-present-rahoum",
@@ -1341,7 +1579,9 @@
       "bytes": 37484,
       "durationSeconds": 0.78,
       "generationSeconds": 21.856,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-future-douk-nkoun",
@@ -1352,7 +1592,9 @@
       "bytes": 55724,
       "durationSeconds": 1.16,
       "generationSeconds": 7.345,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-future-douk-tkoun",
@@ -1363,7 +1605,9 @@
       "bytes": 59084,
       "durationSeconds": 1.23,
       "generationSeconds": 7.345,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-future-douk-tkouni",
@@ -1374,7 +1618,9 @@
       "bytes": 73484,
       "durationSeconds": 1.53,
       "generationSeconds": 7.345,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-future-douk-ykoun",
@@ -1385,7 +1631,9 @@
       "bytes": 59564,
       "durationSeconds": 1.24,
       "generationSeconds": 7.345,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-future-douk-nkounou",
@@ -1396,7 +1644,9 @@
       "bytes": 61964,
       "durationSeconds": 1.29,
       "generationSeconds": 7.345,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-future-douk-tkounou",
@@ -1407,7 +1657,9 @@
       "bytes": 61004,
       "durationSeconds": 1.27,
       "generationSeconds": 7.345,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "kane-future-douk-ykounou",
@@ -1418,7 +1670,9 @@
       "bytes": 59084,
       "durationSeconds": 1.23,
       "generationSeconds": 7.345,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-past-kane-3andi",
@@ -1429,7 +1683,9 @@
       "bytes": 62444,
       "durationSeconds": 1.3,
       "generationSeconds": 7.345,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-past-kane-3andek",
@@ -1440,7 +1696,9 @@
       "bytes": 63884,
       "durationSeconds": 1.33,
       "generationSeconds": 7.844,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-past-kane-3andou",
@@ -1451,7 +1709,9 @@
       "bytes": 49484,
       "durationSeconds": 1.03,
       "generationSeconds": 7.844,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-past-kane-3andha",
@@ -1462,7 +1722,9 @@
       "bytes": 56204,
       "durationSeconds": 1.17,
       "generationSeconds": 7.844,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-past-kane-3andna",
@@ -1473,7 +1735,9 @@
       "bytes": 69644,
       "durationSeconds": 1.45,
       "generationSeconds": 7.844,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-past-kane-3andkoum",
@@ -1484,7 +1748,9 @@
       "bytes": 58604,
       "durationSeconds": 1.22,
       "generationSeconds": 7.844,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-past-kane-3andhoum",
@@ -1495,7 +1761,9 @@
       "bytes": 60044,
       "durationSeconds": 1.25,
       "generationSeconds": 7.844,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-present-3andi",
@@ -1506,7 +1774,9 @@
       "bytes": 61484,
       "durationSeconds": 1.28,
       "generationSeconds": 7.844,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-present-3andek",
@@ -1517,7 +1787,9 @@
       "bytes": 53804,
       "durationSeconds": 1.12,
       "generationSeconds": 7.844,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-present-3andou",
@@ -1528,7 +1800,9 @@
       "bytes": 44204,
       "durationSeconds": 0.92,
       "generationSeconds": 8.849,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-present-3andha",
@@ -1539,7 +1813,9 @@
       "bytes": 57164,
       "durationSeconds": 1.19,
       "generationSeconds": 8.849,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-present-3andna",
@@ -1550,7 +1826,9 @@
       "bytes": 59564,
       "durationSeconds": 1.24,
       "generationSeconds": 8.849,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-present-3andkoum",
@@ -1561,7 +1839,9 @@
       "bytes": 49484,
       "durationSeconds": 1.03,
       "generationSeconds": 8.849,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-present-3andhoum",
@@ -1572,7 +1852,9 @@
       "bytes": 49964,
       "durationSeconds": 1.04,
       "generationSeconds": 8.849,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-future-douk-nkoun-3andi",
@@ -1583,7 +1865,9 @@
       "bytes": 77804,
       "durationSeconds": 1.62,
       "generationSeconds": 8.849,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-future-douk-tkoun-3andek",
@@ -1594,7 +1878,9 @@
       "bytes": 90284,
       "durationSeconds": 1.88,
       "generationSeconds": 8.849,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-future-douk-tkouni-3andek",
@@ -1605,7 +1891,9 @@
       "bytes": 88364,
       "durationSeconds": 1.84,
       "generationSeconds": 8.849,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-future-douk-ykoun-3andou",
@@ -1616,7 +1904,9 @@
       "bytes": 84044,
       "durationSeconds": 1.75,
       "generationSeconds": 10.286,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-future-douk-tkoun-3andha",
@@ -1627,7 +1917,9 @@
       "bytes": 84044,
       "durationSeconds": 1.75,
       "generationSeconds": 10.286,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-future-douk-nkounou-3andna",
@@ -1638,7 +1930,9 @@
       "bytes": 84044,
       "durationSeconds": 1.75,
       "generationSeconds": 10.286,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-future-douk-tkounou-3andkoum",
@@ -1649,7 +1943,9 @@
       "bytes": 72524,
       "durationSeconds": 1.51,
       "generationSeconds": 10.286,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     },
     {
       "id": "3and-future-douk-ykounou-3andhoum",
@@ -1660,7 +1956,9 @@
       "bytes": 78284,
       "durationSeconds": 1.63,
       "generationSeconds": 10.286,
-      "textStatus": "valid"
+      "textStatus": "valid",
+      "voiceGender": "auto",
+      "voiceMode": "auto"
     }
   ],
   "textValidation": {
@@ -1672,5 +1970,23 @@
     "previousStatusCounts": {
       "compose": 149
     }
+  },
+  "voicePolicy": {
+    "status": "active",
+    "updatedAt": "2026-12-27T12:49:00.647Z",
+    "source": "Demande explicite de l’utilisateur le 2026-12-27 : alternance équilibrée des voix masculine et féminine pour les futures générations OmniVoice.",
+    "appliesTo": "Uniquement aux items nouvellement générés ou régénérés ; les 163 WAV existants restent en mode auto.",
+    "mode": "alternate",
+    "sequence": [
+      "male",
+      "female"
+    ],
+    "balanceTolerance": 1,
+    "referenceRequired": false,
+    "counts": {
+      "male": 0,
+      "female": 0
+    },
+    "balanceScope": "global"
   }
 }

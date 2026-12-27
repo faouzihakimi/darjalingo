@@ -92,7 +92,7 @@ Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons te
 
 - Les audios Grammaire et Conjugaison sont générés **localement** avec `k2-fsa/OmniVoice`, bibliothèque `omnivoice==0.2.1` — modèle d’environ 813 M de paramètres (812 921 057).
 - La langue est `arq` (arabe algérien), avec 32 étapes de diffusion, la graine 42, le CPU en `float32` et cinq threads par défaut. Aucun GPU n’est requis.
-- Le texte envoyé au modèle est le champ arabe `tts` de chaque item, jamais la translittération latine `display`. La voix est automatique, sans enregistrement natif de référence.
+- Le texte envoyé au modèle est le champ arabe `tts` de chaque item, jamais la translittération latine `display`. Les 163 WAV actuels utilisent la voix automatique, sans enregistrement de référence ; les futures générations utilisent le mode « voice design » avec alternance masculine/féminine.
 - Le résultat est un WAV PCM 16 bits, mono, 24 kHz. L’application déployée reste statique : Python et OmniVoice ne sont nécessaires qu’à la génération, pas à l’écoute.
 - Dépendances de génération : `torch`, `omnivoice==0.2.1`, `numpy` et `soundfile`. Au premier lancement, les poids sont téléchargés depuis Hugging Face et mis en cache localement.
 - Les poids OmniVoice sont sous **CC-BY-NC 4.0** : conserver l’attribution et vérifier les conditions non commerciales avant toute utilisation.
@@ -114,6 +114,14 @@ python3 controles/generer-conjugaison-omnivoice.py \
 - Pour les formes longues, utiliser des lots de 16 maximum. Ne pas lancer deux générateurs simultanément sur les mêmes fichiers.
 - Les WAV sont écrits dans `darjalingo_src/audio/grammar/` et `darjalingo_src/audio/conjugation/`. Les scripts mettent à jour `data/audio.json` avec le chemin, le SHA-256, la taille, la durée et la fréquence, puis écrivent les rapports dans `controles/`.
 - Conjugaison compte 149 formes uniques pour 168 cellules : les formes identiques partagent le même WAV. Le futur utilise le préfixe arabe `دوك`, correspondant à `douk`.
+
+### Alternance des voix — futures générations
+
+- Par décision explicite de l’utilisateur le **2026-12-27**, toute nouvelle génération ou régénération OmniVoice doit alterner de façon équilibrée entre voix masculine et féminine. Les 163 WAV existants ne sont pas régénérés et conservent leur mode `auto`.
+- La séquence commence par `male`, puis `female`, et se répète. Sur l’ensemble global des items en `voiceMode: "design"` dans les **deux manifestes**, l’écart entre les compteurs ne doit jamais dépasser **1**.
+- `assign_voice_genders` attribue uniquement les items effectivement en attente de génération. Le genre est persisté dans `voiceGender`, avec `voiceMode: "design"`, et un instantané des compteurs globaux dans `voicePolicy.counts`, recalculé à partir des deux manifestes : une reprise ou une sélection `--only` conserve donc l’équilibre entre Grammaire et Conjugaison.
+- La génération transmet `instruct="male"` ou `instruct="female"` — ou la liste correspondante pour un lot Conjugaison. Ce mode « voice design » ne nécessite aucun audio de référence.
+- L’équilibrage porte sur les instructions envoyées au modèle. La perception effective de la voix reste un contrôle audio séparé, sans rouvrir la validation de la transcription.
 
 ### Validité des transcriptions
 
@@ -161,6 +169,7 @@ Déposer le dossier `darjalingo_src/` complet sur [Netlify Drop](https://app.net
 - Les identifiants de fiches (`i`) doivent rester uniques ; `bootstrap.js` les valide au chargement.
 - Tout nouveau fichier audio doit être déclaré dans `data/audio.json` avec son sha256 et sa taille.
 - **Toute transcription utilisée avec OmniVoice est valide**, actuelle ou future : conserver `textStatus: "valid"` et ne pas réclamer de validation linguistique.
+- **Toute future génération OmniVoice alterne `male` et `female` de façon équilibrée**, avec un écart maximal de 1 et persistance du genre pour les reprises.
 
 ## Limites connues
 

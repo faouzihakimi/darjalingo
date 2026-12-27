@@ -99,7 +99,7 @@ Grammar and Conjugation audio is generated **locally** with [`k2-fsa/OmniVoice`]
 - Diffusion steps: 32; random seed: 42
 - Default execution: CPU, `float32`, 5 threads
 - Input: the Arabic `tts` field of each item, not the Latin `display` transliteration
-- Voice: automatic OmniVoice voice, without a native reference recording
+- Voice: the existing 163 WAV files use automatic OmniVoice voice without reference audio; future generations use balanced male/female voice design
 - Output: PCM 16-bit mono WAV at 24 kHz
 
 Python, PyTorch, OmniVoice, NumPy and SoundFile are only needed for generation. The deployed application remains fully static and needs neither Python nor a CDN. The first generation downloads the model weights from Hugging Face into the local cache.
@@ -137,6 +137,15 @@ Both scripts resume idempotently: an existing WAV is reused when its SHA-256 mat
 - `controles/RAPPORT-GRAMMAR-OMNIVOICE.json` and `controles/RAPPORT-CONJUGATION-OMNIVOICE.json`.
 
 The 149 Conjugation WAV files cover 168 table cells because identical forms share one file. Future forms use `douk` / `دوك`.
+
+### Voice balance for future generations
+
+By explicit user decision on **2026-12-27**, every new OmniVoice generation or regeneration must alternate evenly between masculine and feminine voices. The existing 163 WAV files are not regenerated and remain in `auto` mode.
+
+- The sequence starts with `male`, then `female`, and repeats. Across all items in `voiceMode: "design"` in **both manifests**, the difference between the two counts must never exceed **1**.
+- `assign_voice_genders` assigns only items actually waiting for generation. It stores `voiceGender` and `voiceMode: "design"` on each item, plus a global snapshot in `voicePolicy.counts`, recalculated from both manifests, so retries, resumes and `--only` selections preserve the balance across Grammar and Conjugation.
+- Generation passes `instruct="male"` or `instruct="female"`, or the corresponding list for a Conjugation batch. This voice-design mode needs no reference audio.
+- Balance applies to the instructions sent to the model. Perceived voice gender remains a separate optional audio check and never reopens transcription validation.
 
 ### Transcription validation policy
 
