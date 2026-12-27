@@ -1,5 +1,5 @@
 window.startDarija=function(data){
-const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET,GRAMMAR_AUDIO={}}=data;
+const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET,GRAMMAR_AUDIO={},CONJUGATION_AUDIO={}}=data;
 function createElement(type,props,...children){
 if(props&&typeof type==="string"){
 props=Object.assign({},props);
@@ -195,6 +195,23 @@ function playGrammar(text,onError){
 const sample=GRAMMAR_AUDIO[text];
 if(!sample||!sample.validated||!sample.src)return false;
 const key="grammar:"+text;
+try{
+const el=audioCache[key]||(audioCache[key]=new Audio(audioUrl(sample.src)));
+el.currentTime=0;
+const playback=el.play();
+if(playback&&playback.catch)playback.catch(()=>{
+if(!speak(sample.tts)&&onError)onError();
+});
+return true;
+}catch(e){}
+const ok=speak(sample.tts);
+if(!ok&&onError)onError();
+return ok;
+}
+function playConjugation(text,onError){
+const sample=CONJUGATION_AUDIO[text];
+if(!sample||!sample.src)return false;
+const key="conjugation:"+text;
 try{
 const el=audioCache[key]||(audioCache[key]=new Audio(audioUrl(sample.src)));
 el.currentTime=0;
@@ -594,6 +611,14 @@ React.createElement(GrammarExample,{"key":(darija),"darija":(darija),"french":(f
 )))),React.createElement("a",{"href":"./grammar-test.html","className":"mt-5 block rounded-2xl border-2 border-[#84d8ff] bg-[#ddf4ff] p-3 text-center text-sm font-extrabold text-[#1499d6]"},"Bilan et nouvelle écoute OmniVoice"),React.createElement("p",{"className":"mt-5 text-xs text-stone-400"},"Repères simplifiés. Les formes varient selon les régions ; les entrées marquées « à valider » dans les leçons restent à confirmer par un locuteur algérien."))
 );
 }
+function ConjugationForm({pronoun,form,feminine}){
+const sample=CONJUGATION_AUDIO[form];
+const available=sample&&sample.src;
+const validated=sample&&sample.validated;
+return(
+React.createElement("div",{"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("div",{"className":"flex items-center justify-end gap-2"},React.createElement("span",{"className":"text-lg font-extrabold text-end","data-feminine-form":feminine?pronoun:undefined},(form)),available?React.createElement("button",{"type":"button","onClick":(()=>playConjugation(form)),"className":"rounded-xl border-2 bg-white p-2 text-lg","aria-label":("Écouter "+form+(validated?"":" (audio à valider)")),"title":validated?"Audio validé":"Audio à valider","data-conjugation-audio":(form),"data-validation-status":validated?"valid":"pending","style":({minWidth:"44px",minHeight:"44px",borderColor:validated?"#a5ed6a":"#ffc7a8"})},"🔊"):sample?React.createElement("span",{"className":"text-xs text-stone-400","data-conjugation-pending":(form)},"Audio en cours"):null))
+);
+}
 function Conjugation(){
 const [verbIndex,setVerbIndex]=useState(0);
 const [tense,setTense]=useState("present");
@@ -601,12 +626,12 @@ const verb=VERBS[verbIndex];
 const baseForms=verb[tense]||verb.present;
 const forms=tense==="future"?baseForms.map(x=>"douk "+x):baseForms;
 return(
-React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Conjugaison de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Passé, présent et futur : cinq verbes d’action, être et avoir.")),React.createElement("section",{"className":"mb-5 rounded-2xl bg-stone-50 p-4"},React.createElement("p",{"className":"text-sm text-stone-600"},"Présent et futur partagent l’inaccompli pour les verbes d’action. Dans cet onglet, le futur est écrit avec douk (دوك) devant le verbe : douk nkoul (دوك نقول), douk tkoul (دوك تقول). Les variantes râyeh (رايح), ghadi (غادي) et ra7 (رح) existent également ; ghadi est notamment utilisée dans l’Ouest. Ghedwa (غدوة) précise « demain »."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Faire utilise dir à l’inaccompli et dar à l’accompli. Tdir peut aussi être prononcé ddir selon les régions."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Imparfait : kane conjugué + verbe à l’inaccompli. Être utilise kane au passé et koun au futur. Avoir place kane au passé, ou koun conjugué au futur, devant 3and conjugué."),React.createElement("p",{"className":"mt-3 text-xs text-stone-400"},"Formes simplifiées en translittération. Variantes régionales possibles ; validation par un locuteur algérien recommandée.")),React.createElement("label",{"className":"block mb-4 text-sm font-extrabold","htmlFor":"verb-select"},"Verbe"),React.createElement("select",{"id":"verb-select","value":(verbIndex),"onChange":(e=>setVerbIndex(Number(e.target.value))),"className":"w-full mb-4 rounded-2xl border-2 border-stone-300 bg-white p-3 outline-none focus:border-[#1cb0f6]"},(VERBS.map((v,i)=>React.createElement("option",{"key":(v.inf),"value":(i)},(v.label)," · ",(v.inf))))),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5","role":"group","aria-label":"Temps"},(TENSES.map(([id,label])=>(
+React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Conjugaison de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Passé, présent et futur : cinq verbes d’action, être et avoir.")),React.createElement("a",{"href":"./conjugation-test.html","className":"mb-5 block rounded-2xl border-2 border-[#84d8ff] bg-[#ddf4ff] p-3 text-center text-sm font-extrabold text-[#1499d6]"},"Page de test et bilan audio OmniVoice"),React.createElement("section",{"className":"mb-5 rounded-2xl bg-stone-50 p-4"},React.createElement("p",{"className":"text-sm text-stone-600"},"Présent et futur partagent l’inaccompli pour les verbes d’action. Dans cet onglet, le futur est écrit avec douk (دوك) devant le verbe : douk nkoul (دوك نقول), douk tkoul (دوك تقول). Les variantes râyeh (رايح), ghadi (غادي) et ra7 (رح) existent également ; ghadi est notamment utilisée dans l’Ouest. Ghedwa (غدوة) précise « demain »."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Faire utilise dir à l’inaccompli et dar à l’accompli. Tdir peut aussi être prononcé ddir selon les régions."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Imparfait : kane conjugué + verbe à l’inaccompli. Être utilise kane au passé et koun au futur. Avoir place kane au passé, ou koun conjugué au futur, devant 3and conjugué."),React.createElement("p",{"className":"mt-3 text-xs text-stone-400"},"Formes simplifiées en translittération. Variantes régionales possibles ; validation par un locuteur algérien recommandée."),React.createElement("p",{"className":"mt-2 text-xs text-stone-500"},"Audio OmniVoice : bouton orange = à valider, bouton vert = validé.")),React.createElement("label",{"className":"block mb-4 text-sm font-extrabold","htmlFor":"verb-select"},"Verbe"),React.createElement("select",{"id":"verb-select","value":(verbIndex),"onChange":(e=>setVerbIndex(Number(e.target.value))),"className":"w-full mb-4 rounded-2xl border-2 border-stone-300 bg-white p-3 outline-none focus:border-[#1cb0f6]"},(VERBS.map((v,i)=>React.createElement("option",{"key":(v.inf),"value":(i)},(v.label)," · ",(v.inf))))),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5","role":"group","aria-label":"Temps"},(TENSES.map(([id,label])=>(
 React.createElement("button",{"key":(id),"type":"button","onClick":(()=>setTense(id)),"aria-pressed":(tense===id),"className":("rounded-xl border-2 p-3 font-extrabold "+(tense===id?"bg-[#ddf4ff] border-[#1cb0f6] text-[#1499d6]":"border-stone-200 text-stone-500"))},(label))
 )))),React.createElement("section",{"className":"rounded-2xl border-2 border-stone-200 overflow-hidden"},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("span",{"dir":"rtl","lang":"ar","className":"text-2xl font-extrabold ml-2"},(verb.ar)),React.createElement("span",{"className":"font-extrabold"},(verb.inf)),React.createElement("span",{"className":"text-sm text-stone-500"}," · ",(verb.label))),React.createElement("div",null,(PRONOUNS.map((pronoun,i)=>(
-React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("span",{"className":"text-lg font-extrabold text-end"},(forms[i])))
+React.createElement(ConjugationForm,{"key":(pronoun),"pronoun":(pronoun),"form":(forms[i])})
 ))))),React.createElement("section",{"className":"mt-5 rounded-2xl border-2 border-stone-200 overflow-hidden","data-feminine-forms":true},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("h2",{"className":"text-lg font-extrabold"},"Formes au féminin")),React.createElement("div",null,([[2,"tu (f.)"],[4,"elle"],[7,"elles"]].map(([index,pronoun])=>(
-React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("span",{"className":"text-lg font-extrabold text-end","data-feminine-form":(pronoun)},(forms[index])))
+React.createElement(ConjugationForm,{"key":(pronoun),"pronoun":(pronoun),"form":(forms[index]),"feminine":true})
 )))),React.createElement("p",{"className":"bg-stone-50 px-4 py-3 text-xs text-stone-500"},"Je, nous et vous utilisent la même forme verbale qu’au masculin. La forme de « elles » est identique à celle de « ils ».")))
 );
 }

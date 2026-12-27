@@ -75,7 +75,7 @@ darjalingo/
 - **Frontend**: [Preact](https://preactjs.com/) + preact/hooks (vendored, no CDN)
 - **Data**: Static JSON files
 - **Storage**: `localStorage` (user progress)
-- **Audio**: MP3 files (vocabulary), Opus (alphabet), and experimental grammar-test WAV files, with fallback to browser speech synthesis
+- **Audio**: MP3 files (vocabulary), Opus (alphabet), and grammar/conjugation-test WAV files, with fallback to browser speech synthesis
 - **Deployment**: Static, compatible with Netlify Drop, GitHub Pages, or any static file host
 
 ## Quality Control
@@ -109,6 +109,20 @@ python3 controles/generer-grammaire-omnivoice.py --language arq --steps 32
 ```
 
 The script updates `data/audio.json` and writes `controles/RAPPORT-GRAMMAR-OMNIVOICE.json`.
+
+## Conjugation Audio Validation
+
+`conjugation-test.html` provides human validation for 149 unique WAV files covering the 168 cells of the **Conjugation** tab. The audios were generated locally with OmniVoice (`arq`, 32 diffusion steps), and identical forms share the same file. Buttons in the tab are usable immediately: orange means **pending validation**, while green means **validated**.
+
+All 149 Arabic transcriptions are currently marked as composed and pending human review. The validation page provides status, verb, tense, and text filters, comments, local storage, and JSON export. The future prefix is `douk (دوك)`.
+
+To regenerate the samples, install Python dependencies (`torch`, `omnivoice`, `numpy`, and `soundfile`), then run:
+
+```bash
+python3 controles/generer-conjugaison-omnivoice.py --language arq --steps 32 --batch-size 8
+```
+
+The script resumes valid files, retries empty audios individually, updates `data/audio.json`, and writes `controles/RAPPORT-CONJUGATION-OMNIVOICE.json`.
 
 ## License
 

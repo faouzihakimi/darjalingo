@@ -16,3 +16,8 @@ Elle présente 14 exemples WAV générés localement avec OmniVoice en arabe alg
 Les statuts et commentaires sont stockés dans le navigateur et peuvent être exportés en JSON.
 Conserver data/grammar-test.json et audio/grammar/ avec la page. Les 694 audios de vocabulaire et d’alphabet existants sont inchangés.
 Les poids OmniVoice sont sous licence CC-BY-NC 4.0 : vérifier l'attribution et les conditions non commerciales avant utilisation.
+
+Page de test de la conjugaison : conjugation-test.html, également liée depuis l’onglet Conjugaison.
+Elle présente 149 audios uniques couvrant les 168 cellules de conjugaison. Les boutons sont utilisables dans l’onglet : orange pour « à valider », vert pour « validé ».
+Les 149 transcriptions arabes sont composées et en attente de validation humaine. La page propose des filtres par statut, verbe, temps et recherche, ainsi que l’export JSON.
+Conserver data/conjugation-test.json et audio/conjugation/ avec la page. Le préfixe du futur est douk (دوك).
