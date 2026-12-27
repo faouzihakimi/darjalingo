@@ -3060,6 +3060,286 @@
       "bytes": 78284,
       "durationSeconds": 1.63,
       "sampleRate": 24000
+    },
+    "n9oul-past-9olt": {
+      "file": "audio/conjugation/n9oul-past-9olt.wav",
+      "sha256": "0641418d87f38064a440e9b076b7c47f8dcd3215ae991478899e148c3c832799",
+      "bytes": 40364,
+      "durationSeconds": 0.84,
+      "sampleRate": 24000
+    },
+    "n9oul-past-9olti": {
+      "file": "audio/conjugation/n9oul-past-9olti.wav",
+      "sha256": "7205e1335468e24efed650ca851b91d8216df25e56d67dbfd0a53c6f040742f4",
+      "bytes": 47084,
+      "durationSeconds": 0.98,
+      "sampleRate": 24000
+    },
+    "n9oul-past-9al": {
+      "file": "audio/conjugation/n9oul-past-9al.wav",
+      "sha256": "10da3e90dde526c7d0ecd147a9fab9bbc2766a17ea73ecb488747c6886b73d07",
+      "bytes": 39404,
+      "durationSeconds": 0.82,
+      "sampleRate": 24000
+    },
+    "n9oul-past-9alet": {
+      "file": "audio/conjugation/n9oul-past-9alet.wav",
+      "sha256": "974cd3e87e7a4328492aad5127c1850c0d9ca43490ce159d79d5f225e3726aa6",
+      "bytes": 55724,
+      "durationSeconds": 1.16,
+      "sampleRate": 24000
+    },
+    "n9oul-past-9olna": {
+      "file": "audio/conjugation/n9oul-past-9olna.wav",
+      "sha256": "a1e9404623cd6334524e9f69718770d8fb88913af048c4196d21ccf84abcae8f",
+      "bytes": 45644,
+      "durationSeconds": 0.95,
+      "sampleRate": 24000
+    },
+    "n9oul-past-9oltou": {
+      "file": "audio/conjugation/n9oul-past-9oltou.wav",
+      "sha256": "4ac1c963609b1cb355d5ba006b4046444fac18b56c2979f9a27daa3076f3e5cb",
+      "bytes": 43724,
+      "durationSeconds": 0.91,
+      "sampleRate": 24000
+    },
+    "n9oul-past-9alou": {
+      "file": "audio/conjugation/n9oul-past-9alou.wav",
+      "sha256": "2c6fc59c7ecd0d10c8bfa0318e5652e2200a17739c13162dc85877579d8abd2c",
+      "bytes": 44684,
+      "durationSeconds": 0.93,
+      "sampleRate": 24000
+    },
+    "n9oul-present-n9oul": {
+      "file": "audio/conjugation/n9oul-present-n9oul.wav",
+      "sha256": "43d31b79feb5eadea10f7878e66c9d23193ff416b7664c485d00b336f75f56ee",
+      "bytes": 48524,
+      "durationSeconds": 1.01,
+      "sampleRate": 24000
+    },
+    "n9oul-present-t9oul": {
+      "file": "audio/conjugation/n9oul-present-t9oul.wav",
+      "sha256": "da235401107702ba3681297909428a3ecb0f8c2fbaab024d642588ae7a3660bb",
+      "bytes": 56204,
+      "durationSeconds": 1.17,
+      "sampleRate": 24000
+    },
+    "n9oul-present-t9ouli": {
+      "file": "audio/conjugation/n9oul-present-t9ouli.wav",
+      "sha256": "c95a5b8b62d7d1564763ec1f63bab1b83272650e8d3b31f29eb7ce70a11ab50c",
+      "bytes": 64844,
+      "durationSeconds": 1.35,
+      "sampleRate": 24000
+    },
+    "n9oul-present-y9oul": {
+      "file": "audio/conjugation/n9oul-present-y9oul.wav",
+      "sha256": "e99f8d1dbef5197eba5ae9a27f18e6fe96851eefa3508b92aa9ae6d863ad9a85",
+      "bytes": 49964,
+      "durationSeconds": 1.04,
+      "sampleRate": 24000
+    },
+    "n9oul-present-n9oulou": {
+      "file": "audio/conjugation/n9oul-present-n9oulou.wav",
+      "sha256": "58ff3cd7824d7125907478a796fc8eb5485fca04f2547c6e2c9c8b64d718d4fe",
+      "bytes": 49964,
+      "durationSeconds": 1.04,
+      "sampleRate": 24000
+    },
+    "n9oul-present-t9oulou": {
+      "file": "audio/conjugation/n9oul-present-t9oulou.wav",
+      "sha256": "053e3defdfc8fe04a7f89dadca18fbf539846d30178b8d53ae9b72a0b2c91f76",
+      "bytes": 54284,
+      "durationSeconds": 1.13,
+      "sampleRate": 24000
+    },
+    "n9oul-present-y9oulou": {
+      "file": "audio/conjugation/n9oul-present-y9oulou.wav",
+      "sha256": "ffc3dceeb07aca41206e3eed2be6abb7901a1229264272641c4a327ff06dca27",
+      "bytes": 50924,
+      "durationSeconds": 1.06,
+      "sampleRate": 24000
+    },
+    "n9oul-future-douk-n9oul": {
+      "file": "audio/conjugation/n9oul-future-douk-n9oul.wav",
+      "sha256": "420e0a510780aef82ab40d5f8799e56a4213ece136ff6d874c2f159536ab9f0c",
+      "bytes": 60524,
+      "durationSeconds": 1.26,
+      "sampleRate": 24000
+    },
+    "n9oul-future-douk-t9oul": {
+      "file": "audio/conjugation/n9oul-future-douk-t9oul.wav",
+      "sha256": "e6b72144086f4bba5df62a2b46e8dc0167348cef99f4bf2b25bf7fa13475ffde",
+      "bytes": 61484,
+      "durationSeconds": 1.28,
+      "sampleRate": 24000
+    },
+    "n9oul-future-douk-t9ouli": {
+      "file": "audio/conjugation/n9oul-future-douk-t9ouli.wav",
+      "sha256": "e646d251257e21b6864816ffb423dc89d87526bcb0a1c60694f3ae46837f069d",
+      "bytes": 63404,
+      "durationSeconds": 1.32,
+      "sampleRate": 24000
+    },
+    "n9oul-future-douk-y9oul": {
+      "file": "audio/conjugation/n9oul-future-douk-y9oul.wav",
+      "sha256": "20784ba4c009db0ebd4fec4f4bd1c92b14c98400a06aacd589d3bf6aae259ce5",
+      "bytes": 62444,
+      "durationSeconds": 1.3,
+      "sampleRate": 24000
+    },
+    "n9oul-future-douk-n9oulou": {
+      "file": "audio/conjugation/n9oul-future-douk-n9oulou.wav",
+      "sha256": "bf96b693d1b661d8d3db827acb65235dffeafa45948d75f1939ab8feb65e0fa7",
+      "bytes": 53804,
+      "durationSeconds": 1.12,
+      "sampleRate": 24000
+    },
+    "n9oul-future-douk-t9oulou": {
+      "file": "audio/conjugation/n9oul-future-douk-t9oulou.wav",
+      "sha256": "c828e1755fc05b5666b2e1e222ff09d18a9035aa10f76d336eef08d1059d335a",
+      "bytes": 62924,
+      "durationSeconds": 1.31,
+      "sampleRate": 24000
+    },
+    "n9oul-future-douk-y9oulou": {
+      "file": "audio/conjugation/n9oul-future-douk-y9oulou.wav",
+      "sha256": "db0e46cf8dd5f40c2843e1cc8a75174aea11203ddbbdbae344521aba2289f148",
+      "bytes": 59564,
+      "durationSeconds": 1.24,
+      "sampleRate": 24000
+    },
+    "nji-past-jit": {
+      "file": "audio/conjugation/nji-past-jit.wav",
+      "sha256": "58c7adc1b2dd31c570553e84831875465b754831112554c7e2027b86a73bce98",
+      "bytes": 51404,
+      "durationSeconds": 1.07,
+      "sampleRate": 24000
+    },
+    "nji-past-jiti": {
+      "file": "audio/conjugation/nji-past-jiti.wav",
+      "sha256": "c76e915f84ecd48bb9c068f879dc55e2c9c81e82dd7651886c968841906ca8d4",
+      "bytes": 57164,
+      "durationSeconds": 1.19,
+      "sampleRate": 24000
+    },
+    "nji-past-ja": {
+      "file": "audio/conjugation/nji-past-ja.wav",
+      "sha256": "37eace7ecc3b1862d51f43ae9b351bfbba8386e6e3ece2410d571fb3fe5a631f",
+      "bytes": 43724,
+      "durationSeconds": 0.91,
+      "sampleRate": 24000
+    },
+    "nji-past-jat": {
+      "file": "audio/conjugation/nji-past-jat.wav",
+      "sha256": "2118fd5debd66e97588d056660123dd98e7b3c071cd0f052f455df2982408cdd",
+      "bytes": 40364,
+      "durationSeconds": 0.84,
+      "sampleRate": 24000
+    },
+    "nji-past-jina": {
+      "file": "audio/conjugation/nji-past-jina.wav",
+      "sha256": "5ce6153b85cc1adb23b5ee3f6149a514baf05d16d6b4afdf80241374e10f11a9",
+      "bytes": 45644,
+      "durationSeconds": 0.95,
+      "sampleRate": 24000
+    },
+    "nji-past-jitou": {
+      "file": "audio/conjugation/nji-past-jitou.wav",
+      "sha256": "2c440ea6c5ae5f6e3cf2324c678b76462103867ab1bad2e3cb9facff109dd950",
+      "bytes": 50444,
+      "durationSeconds": 1.05,
+      "sampleRate": 24000
+    },
+    "nji-past-jaou": {
+      "file": "audio/conjugation/nji-past-jaou.wav",
+      "sha256": "2a086f63b347dce7a241ad422a9183985fe299ccfa4c155eb9b403db5ad4c0a2",
+      "bytes": 45644,
+      "durationSeconds": 0.95,
+      "sampleRate": 24000
+    },
+    "nji-present-nji": {
+      "file": "audio/conjugation/nji-present-nji.wav",
+      "sha256": "943724f31ea6077f63c8f1e36dfab67c8fb405801a2a28b7f3d50c370d9c511d",
+      "bytes": 42284,
+      "durationSeconds": 0.88,
+      "sampleRate": 24000
+    },
+    "nji-present-tji": {
+      "file": "audio/conjugation/nji-present-tji.wav",
+      "sha256": "0f6e3fdd742347313656dda6a12c929161905988195e8b57a103e3344cb091ea",
+      "bytes": 38444,
+      "durationSeconds": 0.8,
+      "sampleRate": 24000
+    },
+    "nji-present-yji": {
+      "file": "audio/conjugation/nji-present-yji.wav",
+      "sha256": "ac8e575afe16a3b6d800a2ec3fa6db447f5559f337b6abe8b930b18614106d1f",
+      "bytes": 38444,
+      "durationSeconds": 0.8,
+      "sampleRate": 24000
+    },
+    "nji-present-njiw": {
+      "file": "audio/conjugation/nji-present-njiw.wav",
+      "sha256": "f488e277c6c668b3953c81b2d83280b4f396f2a6b182bb655ce9a58ae0093e91",
+      "bytes": 56204,
+      "durationSeconds": 1.17,
+      "sampleRate": 24000
+    },
+    "nji-present-tjiw": {
+      "file": "audio/conjugation/nji-present-tjiw.wav",
+      "sha256": "3f4c688e73271054a88895ad4ddce974d99088a2e89e76b82c1b08d0095d6972",
+      "bytes": 65324,
+      "durationSeconds": 1.36,
+      "sampleRate": 24000
+    },
+    "nji-present-yjiw": {
+      "file": "audio/conjugation/nji-present-yjiw.wav",
+      "sha256": "52393d1ebf12fb4f1af0d4b6372c99f04dce0edc126c343253f1d2aafa99c7ad",
+      "bytes": 47084,
+      "durationSeconds": 0.98,
+      "sampleRate": 24000
+    },
+    "nji-future-douk-nji": {
+      "file": "audio/conjugation/nji-future-douk-nji.wav",
+      "sha256": "9d18d36e012ff5c8d78528863bd0204fa285c429ea1a18b2287b24b27b32db7a",
+      "bytes": 58124,
+      "durationSeconds": 1.21,
+      "sampleRate": 24000
+    },
+    "nji-future-douk-tji": {
+      "file": "audio/conjugation/nji-future-douk-tji.wav",
+      "sha256": "8d899b5df7e9a62ceb4469a3a884fd579211a11f85303b4a6ee7bf88b22ff7bb",
+      "bytes": 61484,
+      "durationSeconds": 1.28,
+      "sampleRate": 24000
+    },
+    "nji-future-douk-yji": {
+      "file": "audio/conjugation/nji-future-douk-yji.wav",
+      "sha256": "f1c316f3b8b12e669787b0cc35549c97c36d6c93fcafc8838b0da461d8ab82af",
+      "bytes": 46604,
+      "durationSeconds": 0.97,
+      "sampleRate": 24000
+    },
+    "nji-future-douk-njiw": {
+      "file": "audio/conjugation/nji-future-douk-njiw.wav",
+      "sha256": "a8ed90738a9547b3aa1fdc708b24b18b77c8405c2176e03ee428793fef38f1d5",
+      "bytes": 60044,
+      "durationSeconds": 1.25,
+      "sampleRate": 24000
+    },
+    "nji-future-douk-tjiw": {
+      "file": "audio/conjugation/nji-future-douk-tjiw.wav",
+      "sha256": "6302eb009f5f3b4ad88289c51524cf8b0d441292e3c9d22b5f3835f06b58ece3",
+      "bytes": 58124,
+      "durationSeconds": 1.21,
+      "sampleRate": 24000
+    },
+    "nji-future-douk-yjiw": {
+      "file": "audio/conjugation/nji-future-douk-yjiw.wav",
+      "sha256": "2ac4a91be544f0e2666866bd12934de8df3273ffc8eb366f848c9ad09e5d012f",
+      "bytes": 68684,
+      "durationSeconds": 1.43,
+      "sampleRate": 24000
     }
   }
 }

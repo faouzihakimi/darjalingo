@@ -42,7 +42,7 @@ uv run python tts_generation/generer-grammaire-omnivoice.py \
   --language arq --steps 32 --seed 42 --device cpu --dtype float32 --threads 5
 ```
 
-Generate the 149 unique Conjugation forms:
+Generate the 189 unique Conjugation forms (149 existing forms and 40 additions for « dire » and « venir »):
 
 ```bash
 uv run python tts_generation/generer-conjugaison-omnivoice.py \

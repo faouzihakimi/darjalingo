@@ -164,21 +164,35 @@ check('Audios être : 16 présents, 8 futurs réutilisés et infinitif retiré',
   removedEtreAudioIds.every(id => !audio.conjugation?.[id] && !existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))),
   '16 audios passé/present présents, 8 futurs réutilisés, conj-rak-inf retiré');
 
+const addedVerbItems = conjugationTest.items.filter(item => item.verb === 'n9oul' || item.verb === 'nji');
 const mangerCorrectionItems = conjugationTest.items.filter(item => item.verb === 'nakoul' && item.tense !== 'past');
-const otherOmnivoiceItems = [...grammarTest.items, ...conjugationTest.items.filter(item => !mangerCorrectionItems.includes(item))];
-check('Audios OmniVoice déclarés (14 + 149) : 135 validés et 14 manger à réécouter',
-  Object.keys(grammarOmnivoice).length === 14 && Object.keys(conjugationOmnivoice).length === 149 &&
+const pendingOmnivoiceItems = [...addedVerbItems, ...mangerCorrectionItems];
+const validatedOmnivoiceItems = [...grammarTest.items, ...conjugationTest.items].filter(item => !pendingOmnivoiceItems.includes(item));
+check('Audios OmniVoice déclarés (14 + 189) : 149 validés et 54 à écouter',
+  Object.keys(grammarOmnivoice).length === 14 && Object.keys(conjugationOmnivoice).length === 189 &&
+  conjugationTest.cellCount === 216 && conjugationTest.uniqueCount === 189 &&
   [...grammarTest.items, ...conjugationTest.items].every(item => item.textStatus === 'valid') &&
+  grammarTest.items.every(item => grammarOmnivoice[item.id]) && conjugationTest.items.every(item => conjugationOmnivoice[item.id]) &&
+  addedVerbItems.length === 40 && addedVerbItems.every(item => item.validationStatus === 'pending') &&
   mangerCorrectionItems.length === 14 && mangerCorrectionItems.every(item => item.validationStatus === 'pending') &&
-  otherOmnivoiceItems.every(item => item.validationStatus === 'valid') &&
+  validatedOmnivoiceItems.length === 149 && validatedOmnivoiceItems.every(item => item.validationStatus === 'valid') &&
   [grammarTest, conjugationTest].every(manifest => manifest.voicePolicy?.balanceScope === 'global' && Math.abs(manifest.voicePolicy.counts.male - manifest.voicePolicy.counts.female) <= 1),
   `${Object.keys(grammarOmnivoice).length} grammaire, ${Object.keys(conjugationOmnivoice).length} conjugaison`);
 const designItems = [...grammarTest.items, ...conjugationTest.items].filter(item => item.voiceMode === 'design');
+check('Voix OmniVoice : 54 régénérations design avec 27 voix male et 27 female',
+  designItems.length === 54 && designItems.every(item => pendingOmnivoiceItems.includes(item)) &&
+  designItems.filter(item => item.voiceGender === 'male').length === 27 &&
+  designItems.filter(item => item.voiceGender === 'female').length === 27 &&
+  conjugationTest.voicePolicy.counts.male === 27 && conjugationTest.voicePolicy.counts.female === 27);
 check('Correction manger : 14 régénérations design avec 7 voix male et 7 female',
-  designItems.length === 14 && designItems.every(item => mangerCorrectionItems.includes(item)) &&
-  designItems.filter(item => item.voiceGender === 'male').length === 7 &&
-  designItems.filter(item => item.voiceGender === 'female').length === 7 &&
-  conjugationTest.voicePolicy.counts.male === 7 && conjugationTest.voicePolicy.counts.female === 7);
+  mangerCorrectionItems.every(item => item.voiceMode === 'design') &&
+  mangerCorrectionItems.filter(item => item.voiceGender === 'male').length === 7 &&
+  mangerCorrectionItems.filter(item => item.voiceGender === 'female').length === 7);
+check('Ajout dire et venir : 40 voix design alternées, 20 male et 20 female',
+  addedVerbItems.every(item => item.voiceMode === 'design') &&
+  addedVerbItems.filter(item => item.voiceGender === 'male').length === 20 &&
+  addedVerbItems.filter(item => item.voiceGender === 'female').length === 20 &&
+  addedVerbItems.every((item, index) => item.voiceGender === (index % 2 === 0 ? 'male' : 'female')));
 const declaredAudioFiles = new Set(audioEntries.map(entry => entry.file));
 const actualAudioFiles = [];
 function walkAudio(directory, relative = '') {
@@ -284,7 +298,7 @@ try {
   const arabicForms = new Map();
   const futureForms = [];
   const statusByForm = new Map();
-  for (let verbIndex = 0; verbIndex < 7; verbIndex += 1) {
+  for (let verbIndex = 0; verbIndex < 9; verbIndex += 1) {
     selectVerb(verbIndex); await tick();
     for (const tense of ['Passé', 'Présent', 'Futur']) {
       clickButton(tense); await tick();
@@ -297,12 +311,49 @@ try {
       root.querySelectorAll('[data-conjugation-arabic]').forEach(span => arabicForms.set(span.dataset.conjugationArabic, span.textContent));
     }
   }
-  check('Conjugaison OmniVoice : 149 formes uniques sur les 21 contextes, statuts conformes',
-    seenForms.size === 149 && conjugationTest.items.every(item => seenForms.has(item.display) && statusByForm.get(item.display) === item.validationStatus), `${seenForms.size} formes`);
-  check('Conjugaison OmniVoice : 149 transcriptions arabes correspondant aux manifestes',
-    arabicForms.size === 149 && conjugationTest.items.every(item => arabicForms.get(item.display) === item.tts), `${arabicForms.size} transcriptions`);
-  check('Conjugaison OmniVoice : tous les futurs des 7 verbes utilisent douk',
+  check('Conjugaison OmniVoice : 189 formes uniques sur les 27 contextes, statuts conformes',
+    seenForms.size === 189 && conjugationTest.items.every(item => seenForms.has(item.display) && statusByForm.get(item.display) === item.validationStatus), `${seenForms.size} formes`);
+  check('Conjugaison OmniVoice : 189 transcriptions arabes correspondant aux manifestes',
+    arabicForms.size === 189 && conjugationTest.items.every(item => arabicForms.get(item.display) === item.tts), `${arabicForms.size} transcriptions`);
+  check('Conjugaison OmniVoice : tous les futurs des 9 verbes utilisent douk',
     futureForms.length > 0 && futureForms.every(form => form.startsWith('douk ')), `${futureForms.length} boutons de futur`);
+  const expectedAddedVerbs = [
+    {
+      index: 7, name: 'Dire', inf: 'n9oul', arabic: 'نقول',
+      past: [['9olt', 'قلت'], ['9olt', 'قلت'], ['9olti', 'قلتي'], ['9al', 'قال'], ['9alet', 'قالت'], ['9olna', 'قلنا'], ['9oltou', 'قلتو'], ['9alou', 'قالو']],
+      present: [['n9oul', 'نقول'], ['t9oul', 'تقول'], ['t9ouli', 'تقولي'], ['y9oul', 'يقول'], ['t9oul', 'تقول'], ['n9oulou', 'نقولو'], ['t9oulou', 'تقولو'], ['y9oulou', 'يقولو']]
+    },
+    {
+      index: 8, name: 'Venir', inf: 'nji', arabic: 'نجي',
+      past: [['jit', 'جيت'], ['jit', 'جيت'], ['jiti', 'جيتي'], ['ja', 'جا'], ['jat', 'جات'], ['jina', 'جينا'], ['jitou', 'جيتو'], ['jaou', 'جاو']],
+      present: [['nji', 'نجي'], ['tji', 'تجي'], ['tji', 'تجي'], ['yji', 'يجي'], ['tji', 'تجي'], ['njiw', 'نجيو'], ['tjiw', 'تجيو'], ['yjiw', 'يجيوا']]
+    }
+  ];
+  for (const verb of expectedAddedVerbs) {
+    selectVerb(verb.index); await tick();
+    for (const tense of ['Passé', 'Présent', 'Futur']) {
+      clickButton(tense); await tick();
+      const tenseKey = tense === 'Passé' ? 'past' : tense === 'Présent' ? 'present' : 'future';
+      const source = tenseKey === 'future' ? verb.present : verb[tenseKey];
+      const expected = source.map(([latin, arabic]) => tenseKey === 'future' ? [`douk ${latin}`, `دوك ${arabic}`] : [latin, arabic]);
+      const allButtons = [...root.querySelectorAll('[data-conjugation-audio]')];
+      const buttons = allButtons.slice(0, 8);
+      const arabicSpans = [...root.querySelectorAll('[data-conjugation-arabic]')].slice(0, 8);
+      t = text();
+      check(`${verb.name} OmniVoice : ${tense}, tableau validé et audios à écouter`,
+        t.includes(verb.inf) && t.includes(verb.arabic) && allButtons.length === 11 &&
+        allButtons.every(button => button.dataset.validationStatus === 'pending') &&
+        expected.every(([latin, arabic], index) => buttons[index]?.dataset.conjugationAudio === latin && arabicSpans[index]?.textContent === arabic));
+    }
+  }
+  selectVerb(7); await tick(); clickButton('Présent'); await tick();
+  root.querySelector('[data-conjugation-audio="n9oul"]').click(); await tick();
+  check('Dire OmniVoice : n9oul lit le nouveau WAV déclaré',
+    played.includes('./' + conjugationOmnivoice['n9oul-present-n9oul'].file), played.at(-1) || 'aucune lecture');
+  selectVerb(8); await tick(); clickButton('Futur'); await tick();
+  root.querySelector('[data-conjugation-audio="douk nji"]').click(); await tick();
+  check('Venir OmniVoice : douk nji lit le nouveau WAV déclaré',
+    played.includes('./' + conjugationOmnivoice['nji-future-douk-nji'].file), played.at(-1) || 'aucune lecture');
   selectVerb(1); await tick();
   clickButton('Présent'); await tick();
   t = text();
