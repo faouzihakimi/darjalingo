@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-25T18:07:08.857Z",
+  "date": "2026-12-27T14:55:22.187Z",
   "node": "v22.24.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 55,
-  "reussis": 55,
+  "total": 36,
+  "reussis": 36,
   "echoues": 0,
   "resultats": [
     {
@@ -17,7 +17,7 @@
       "detail": ""
     },
     {
-      "name": "Lecture des 5 fichiers JSON",
+      "name": "Lecture des 7 fichiers JSON",
       "ok": true,
       "detail": ""
     },
@@ -69,7 +69,7 @@
     {
       "name": "Intégrité audio (sha256 + taille des fichiers)",
       "ok": true,
-      "detail": "382 fichiers vérifiés (168 vocab + 28 alphabet + 186 grammaire/conjugaison)"
+      "detail": "545 fichiers vérifiés (168 vocab + 28 alphabet + 186 MP3 develop + 163 WAV OmniVoice)"
     },
     {
       "name": "Audios futurs douk déclarés (40)",
@@ -87,182 +87,87 @@
       "detail": "16 audios passé/present présents, 8 futurs réutilisés, conj-rak-inf retiré"
     },
     {
+      "name": "Audios OmniVoice déclarés (14 + 149) et validés",
+      "ok": true,
+      "detail": "14 grammaire, 149 conjugaison"
+    },
+    {
+      "name": "Tous les fichiers audio présents sont déclarés, sans collision de chemin",
+      "ok": true,
+      "detail": "545 fichiers présents, 545 chemins déclarés"
+    },
+    {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
       "ok": true,
       "detail": "1179 caractères rendus"
     },
     {
-      "name": "Grammaire : exemple « Wassmek? » rendu en واش سميتك؟",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Grammaire : 14 boutons audio rendus (un par exemple)",
+      "name": "Grammaire OmniVoice : 14 boutons et transcriptions arabes rendus",
       "ok": true,
       "detail": "14 boutons"
     },
     {
-      "name": "Grammaire : ancienne graphie واسمك؟ absente",
+      "name": "Grammaire OmniVoice : page de test liée",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Grammaire : négation ما نفهمش rendue",
+      "name": "Grammaire OmniVoice : le bouton lit le WAV déclaré",
+      "ok": true,
+      "detail": "./audio/grammar/negation-presente.wav"
+    },
+    {
+      "name": "Exercices develop Grammaire : quiz ouvert avec 3 choix",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Grammaire : action en cours راني نخدم rendue",
+      "name": "Exercices develop Grammaire : contenu develop distinct préservé",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Grammaire : avoir عندي واحد توموبيل جديد rendu",
+      "name": "Conjugaison OmniVoice : présent nhder/thder/yahder et formes féminines",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Grammaire : possession داري/دارك/دارها rendues",
+      "name": "Conjugaison OmniVoice : 11 boutons validés et 11 transcriptions dans le contexte initial",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Grammaire : genre مليح / مليحة rendu",
+      "name": "Conjugaison OmniVoice : le bouton lit le WAV déclaré",
+      "ok": true,
+      "detail": "./audio/conjugation/hder-present-nhder.wav"
+    },
+    {
+      "name": "Conjugaison OmniVoice : futur douk et variantes arabes documentées",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Grammaire : quiz ouvert avec 3 choix",
+      "name": "Conjugaison OmniVoice : 149 formes uniques sur les 21 contextes, toutes validées",
+      "ok": true,
+      "detail": "149 formes"
+    },
+    {
+      "name": "Conjugaison OmniVoice : 149 transcriptions arabes correspondant aux manifestes",
+      "ok": true,
+      "detail": "149 transcriptions"
+    },
+    {
+      "name": "Conjugaison OmniVoice : tous les futurs des 7 verbes utilisent douk",
+      "ok": true,
+      "detail": "77 boutons de futur"
+    },
+    {
+      "name": "Exercices develop Conjugaison : quiz ouvert avec 3 choix",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Grammaire : réponse corrigée et question suivante",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Conjugaison : tense par défaut = « Présent » (aria-pressed)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Conjugaison : section « Formes au féminin » absente",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Conjugaison : bouton infinitif + 8 boutons de formes rendus",
-      "ok": true,
-      "detail": "9 boutons"
-    },
-    {
-      "name": "Conjugaison : passé de « parler » affiché (هَدَرْتْ)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Parler (présent) : nahder / tahder / yahder rendus",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Parler (présent) : nahderu / tahderi / yahderu rendus",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Parler (présent) : anciennes formes nhder/thder/yhder absentes",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Parler (futur) : « douk nahder » affiché",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (passé) : infinitif راح affiché",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (passé) : رَحْتْ rendu",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (passé) : رَحْتِي / رَحْنَا / رَحْتُوا rendus",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (passé) : رَاحْ / رَاحَتْ / رَاحُوا rendus",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (passé) : ancienne graphie رُحْت absente",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (présent) : نَرُوحْ / تَرُوحْ / يَرُوحْ rendus",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (futur) : دوك devant le verbe (ex. دوك نَرُوحْ)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (futur) : translittération « douk nro7 » affichée",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Aller (futur) : ancienne graphie رَايح absente",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Avoir (futur) : يَكُونْ عِنْدُو rendu",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Avoir (futur) : ancienne graphie عِنْدُوهْ absente",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Avoir (passé) : كَانَ عِنْدُو rendu",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Avoir (présent) : عِنْدِي / عِنْدُو / عِنْدَهَا rendus",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Être (présent) : en-tête rak / راك et رَانِي / رَاكْ / رَاهُمْ rendus",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Être (futur) : mêmes formes inaccomplies que le présent",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Conjugaison : quiz ouvert avec 3 choix",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "Conjugaison : réponse corrigée et question suivante",
+      "name": "Exercices develop Conjugaison : être utilise rak / راك, distinct du contenu OmniVoice",
       "ok": true,
       "detail": ""
     },
