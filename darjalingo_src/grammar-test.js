@@ -9,9 +9,7 @@
     text: "Texte à corriger"
   };
   const textStatusLabels = {
-    existant: "Arabe existant",
-    compose: "Texte composé",
-    ambigu: "Texte ambigu"
+    valid: "Transcription validée"
   };
   const itemsRoot = document.getElementById("items");
   const progress = document.getElementById("progress");
@@ -123,8 +121,7 @@
     let visible = 0;
     records.forEach(record => {
       const review = reviewFor(record.item.id);
-      const matches = filter.value === "all" ||
-        (filter.value === "ambigu" ? record.item.textStatus === "ambigu" : review.status === filter.value);
+      const matches = filter.value === "all" || review.status === filter.value;
       record.article.hidden = !matches;
       if (matches) visible += 1;
     });
@@ -152,7 +149,8 @@
     const header = element("div", "item-header");
     const badges = element("div", "badges");
     const reviewBadge = element("span", "badge status-pending", statusLabels.pending);
-    badges.append(reviewBadge, element("span", `badge ${item.textStatus}`, textStatusLabels[item.textStatus]));
+    const textBadgeClass = item.textStatus === "valid" ? "status-valid" : item.textStatus;
+    badges.append(reviewBadge, element("span", `badge ${textBadgeClass}`, textStatusLabels[item.textStatus] || "Transcription OmniVoice"));
     header.append(element("h2", "section-name", item.section), badges);
 
     const translit = element("div", "translit", item.display);

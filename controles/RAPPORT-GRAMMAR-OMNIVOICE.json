@@ -10,15 +10,15 @@
     "maxRssGiB": 2.443
   },
   "limits": [
-    "Validation humaine de la prononciation encore requise.",
+    "Les 14 audios sont validés par l’utilisateur ; aucune nouvelle écoute indépendante par l’agent.",
     "Voix automatique sans enregistrement natif de référence.",
-    "Les textes composés ou ambigus restent à valider."
+    "Transcriptions OmniVoice validées pour les contenus actuels et futurs ; aucune validation linguistique requise."
   ],
   "items": [
     {
       "id": "negation-presente",
       "status": "generated",
-      "textStatus": "existant",
+      "textStatus": "valid",
       "file": "audio/grammar/negation-presente.wav",
       "sha256": "ca89cfa1319c3a149c01994c617f3a8c1233f4a17cb36b0773cc193e3ca98d57",
       "bytes": 62924,
@@ -28,7 +28,7 @@
     {
       "id": "negation-passe",
       "status": "generated",
-      "textStatus": "existant",
+      "textStatus": "valid",
       "file": "audio/grammar/negation-passe.wav",
       "sha256": "5c17f2e2d66138bd473a02ca7294c6e138ae494d0831a5717fee63901ee61009",
       "bytes": 59564,
@@ -38,7 +38,7 @@
     {
       "id": "etat-je-travaille",
       "status": "generated",
-      "textStatus": "compose",
+      "textStatus": "valid",
       "file": "audio/grammar/etat-je-travaille.wav",
       "sha256": "cfe0e7b79d4af77239579f4a6dcba8c9e3ad4d5db1c232a5d6bf56e3879be83e",
       "bytes": 51884,
@@ -48,7 +48,7 @@
     {
       "id": "etat-frere-travaille",
       "status": "generated",
-      "textStatus": "compose",
+      "textStatus": "valid",
       "file": "audio/grammar/etat-frere-travaille.wav",
       "sha256": "7a387ec6a3b09dcb9afa90bdc74c12b020ab28257c19050385746f0bc210e1f6",
       "bytes": 62444,
@@ -58,7 +58,7 @@
     {
       "id": "avoir-voiture",
       "status": "generated",
-      "textStatus": "ambigu",
+      "textStatus": "valid",
       "file": "audio/grammar/avoir-voiture.wav",
       "sha256": "e8b7e625e427f3eedac54cdf420b35e7d86bae468ac98ef0b72f937c7505be5a",
       "bytes": 79724,
@@ -68,7 +68,7 @@
     {
       "id": "avoir-temps",
       "status": "generated",
-      "textStatus": "compose",
+      "textStatus": "valid",
       "file": "audio/grammar/avoir-temps.wav",
       "sha256": "2798dd2d906b435442da998cceea2b7ce923e4b9d75a6a0a9c0c4e42ae4ecc13",
       "bytes": 48044,
@@ -78,7 +78,7 @@
     {
       "id": "possession-ma",
       "status": "generated",
-      "textStatus": "existant",
+      "textStatus": "valid",
       "file": "audio/grammar/possession-ma.wav",
       "sha256": "a21384e82894f5d9eb7f94bf8558c0138778b9291d05a724736b30f5b8a41bd6",
       "bytes": 43724,
@@ -88,7 +88,7 @@
     {
       "id": "possession-ta",
       "status": "generated",
-      "textStatus": "existant",
+      "textStatus": "valid",
       "file": "audio/grammar/possession-ta.wav",
       "sha256": "a8a1c1d67886dd1b1d7710041d6570962bb66e58949e754d79e2e0bfd497ae9a",
       "bytes": 44684,
@@ -98,7 +98,7 @@
     {
       "id": "possession-sa",
       "status": "generated",
-      "textStatus": "ambigu",
+      "textStatus": "valid",
       "file": "audio/grammar/possession-sa.wav",
       "sha256": "b0f59a4d11b824fa10875a00c73a5d59b0971c8f809443386bed52fa9e0f77c4",
       "bytes": 49484,
@@ -108,7 +108,7 @@
     {
       "id": "question-nom",
       "status": "generated",
-      "textStatus": "existant",
+      "textStatus": "valid",
       "file": "audio/grammar/question-nom.wav",
       "sha256": "4d58bd57d901ed5c1529f3f6d5dfd01d4bc8e23a7995ea2b86341cc06830ac7f",
       "bytes": 49484,
@@ -118,7 +118,7 @@
     {
       "id": "question-maison",
       "status": "generated",
-      "textStatus": "ambigu",
+      "textStatus": "valid",
       "file": "audio/grammar/question-maison.wav",
       "sha256": "b2e3330bef6590eac2f658a4e676965997f217f885808ea5b3d30e506fe2ab83",
       "bytes": 65324,
@@ -128,7 +128,7 @@
     {
       "id": "genre-bon",
       "status": "generated",
-      "textStatus": "compose",
+      "textStatus": "valid",
       "file": "audio/grammar/genre-bon.wav",
       "sha256": "9ce717dfadefb14fb0c33016602165fadca90bf9fc00bfbb53c3f118e27fe6c9",
       "bytes": 62924,
@@ -138,7 +138,7 @@
     {
       "id": "genre-grand",
       "status": "generated",
-      "textStatus": "compose",
+      "textStatus": "valid",
       "file": "audio/grammar/genre-grand.wav",
       "sha256": "208a5e9aae48c3d3aadc8ee977acedf619f5f6678757afd1e7b015513e72dccf",
       "bytes": 62444,
@@ -148,12 +148,40 @@
     {
       "id": "genre-nourriture",
       "status": "generated",
-      "textStatus": "compose",
+      "textStatus": "valid",
       "file": "audio/grammar/genre-nourriture.wav",
       "sha256": "3f18d6f46c43894ee57e9bf6370eb09d639cd4b74c5c62da200cbf9f6e8a4f37",
       "bytes": 69164,
       "durationSeconds": 1.44,
       "generationSeconds": 17.491
     }
-  ]
+  ],
+  "textValidation": {
+    "status": "valid",
+    "updatedAt": "2026-12-27T12:41:08.610Z",
+    "source": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
+    "scope": "Applique aux 14 transcriptions de Grammaire, aux 149 de Conjugaison et à toutes les futures transcriptions utilisées avec OmniVoice.",
+    "validationRequired": false,
+    "previousStatusCounts": {
+      "existant": 5,
+      "compose": 6,
+      "ambigu": 3
+    }
+  },
+  "validation": {
+    "exportedAt": "2026-12-27T11:00:19.574Z",
+    "summary": "14/14 validés · 0 audio à régénérer · 0 texte(s) à corriger · 0 à écouter",
+    "source": "controles/validation-grammaire-omnivoice-arq.json",
+    "updatedAt": "2026-12-27T11:17:14.092Z",
+    "overrides": [
+      {
+        "id": "possession-ma",
+        "from": "pending",
+        "to": "valid",
+        "updatedAt": "2026-12-27T11:17:14.092Z",
+        "reason": "Demande explicite de l’utilisateur"
+      }
+    ],
+    "scope": "Validation audio uniquement ; les transcriptions sont couvertes par textValidation."
+  }
 }

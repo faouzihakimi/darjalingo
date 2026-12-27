@@ -17,13 +17,23 @@
     "sampleRate": 24000,
     "reference": "Voix automatique OmniVoice, sans enregistrement de référence",
     "generatedAt": "2026-12-27T12:23:03.228530+00:00",
-    "note": "Audios validés globalement par l’utilisateur le 2026-12-27. Les transcriptions arabes sont composées et affichées dans l’onglet ; leur validation linguistique reste distincte."
+    "note": "Audios et transcriptions OmniVoice validés par l’utilisateur. Les transcriptions actuelles et futures sont couvertes par textValidation, sans validation linguistique supplémentaire."
+  },
+  "textValidation": {
+    "status": "valid",
+    "updatedAt": "2026-12-27T12:41:08.610Z",
+    "source": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
+    "scope": "Applique aux 14 transcriptions de Grammaire, aux 149 de Conjugaison et à toutes les futures transcriptions utilisées avec OmniVoice.",
+    "validationRequired": false,
+    "previousStatusCounts": {
+      "compose": 149
+    }
   },
   "validation": {
     "summary": "149/149 validés · 0 audio à régénérer · 0 texte(s) à corriger · 0 à écouter",
     "source": "Demande explicite de l’utilisateur (validation globale des 149 audios)",
     "updatedAt": "2026-12-27T12:31:37.625Z",
-    "scope": "Validation des audios uniquement ; les transcriptions arabes restent composées et leur validation linguistique est distincte."
+    "scope": "Validation audio uniquement ; les transcriptions sont couvertes par textValidation."
   },
   "items": [
     {
@@ -39,9 +49,12 @@
         "je",
         "tu (m.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -57,9 +70,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -75,9 +91,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -93,9 +112,12 @@
       "pronouns": [
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -111,9 +133,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -129,9 +154,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -147,9 +175,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -165,9 +196,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -184,9 +218,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -202,9 +239,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -220,9 +260,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -238,9 +281,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -256,9 +302,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -274,9 +323,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -292,9 +344,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -311,9 +366,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -329,9 +387,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -347,9 +408,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -365,9 +429,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -383,9 +450,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -401,9 +471,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -420,9 +493,12 @@
         "je",
         "tu (m.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -438,9 +514,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -456,9 +535,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -474,9 +556,12 @@
       "pronouns": [
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -492,9 +577,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -510,9 +598,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -528,9 +619,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -546,9 +640,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -565,9 +662,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -583,9 +683,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -601,9 +704,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -619,9 +725,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -637,9 +746,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -655,9 +767,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -673,9 +788,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -692,9 +810,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -710,9 +831,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -728,9 +852,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -746,9 +873,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -764,9 +894,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -782,9 +915,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -801,9 +937,12 @@
         "je",
         "tu (m.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -819,9 +958,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -837,9 +979,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -855,9 +1000,12 @@
       "pronouns": [
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -873,9 +1021,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -891,9 +1042,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -909,9 +1063,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -927,9 +1084,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -946,9 +1106,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -964,9 +1127,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -982,9 +1148,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1000,9 +1169,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1018,9 +1190,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1036,9 +1211,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1054,9 +1232,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1073,9 +1254,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1091,9 +1275,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1109,9 +1296,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1127,9 +1317,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1145,9 +1338,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1163,9 +1359,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1182,9 +1381,12 @@
         "je",
         "tu (m.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1200,9 +1402,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1218,9 +1423,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1236,9 +1444,12 @@
       "pronouns": [
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1254,9 +1465,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1272,9 +1486,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1290,9 +1507,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1308,9 +1528,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1327,9 +1550,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1345,9 +1571,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1363,9 +1592,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1381,9 +1613,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1399,9 +1634,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1417,9 +1655,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1435,9 +1676,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1454,9 +1698,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1472,9 +1719,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1490,9 +1740,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1508,9 +1761,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1526,9 +1782,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1544,9 +1803,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1563,9 +1825,12 @@
         "je",
         "tu (m.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1581,9 +1846,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1599,9 +1867,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1617,9 +1888,12 @@
       "pronouns": [
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1635,9 +1909,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1653,9 +1930,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1671,9 +1951,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1689,9 +1972,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1708,9 +1994,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1726,9 +2015,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1744,9 +2036,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1762,9 +2057,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1780,9 +2078,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1798,9 +2099,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1816,9 +2120,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1835,9 +2142,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1853,9 +2163,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1871,9 +2184,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1889,9 +2205,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1907,9 +2226,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1925,9 +2247,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1944,9 +2269,12 @@
         "je",
         "tu (m.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1962,9 +2290,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1980,9 +2311,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -1998,9 +2332,12 @@
       "pronouns": [
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2016,9 +2353,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2034,9 +2374,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2052,9 +2395,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2070,9 +2416,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2088,9 +2437,12 @@
       "pronouns": [
         "tu (m.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2106,9 +2458,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2124,9 +2479,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2142,9 +2500,12 @@
       "pronouns": [
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2160,9 +2521,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2178,9 +2542,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2196,9 +2563,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2214,9 +2584,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2233,9 +2606,12 @@
         "tu (m.)",
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2251,9 +2627,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2269,9 +2648,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2287,9 +2669,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2305,9 +2690,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2323,9 +2711,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2341,9 +2732,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2360,9 +2754,12 @@
         "tu (m.)",
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2378,9 +2775,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2396,9 +2796,12 @@
       "pronouns": [
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2414,9 +2817,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2432,9 +2838,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2450,9 +2859,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2468,9 +2880,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2487,9 +2902,12 @@
         "tu (m.)",
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2505,9 +2923,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2523,9 +2944,12 @@
       "pronouns": [
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2541,9 +2965,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2559,9 +2986,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2577,9 +3007,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2595,9 +3028,12 @@
       "pronouns": [
         "je"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2613,9 +3049,12 @@
       "pronouns": [
         "tu (m.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2631,9 +3070,12 @@
       "pronouns": [
         "tu (f.)"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2649,9 +3091,12 @@
       "pronouns": [
         "il"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2667,9 +3112,12 @@
       "pronouns": [
         "elle"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2685,9 +3133,12 @@
       "pronouns": [
         "nous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2703,9 +3154,12 @@
       "pronouns": [
         "vous"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
@@ -2721,9 +3175,12 @@
       "pronouns": [
         "ils / elles"
       ],
-      "textStatus": "compose",
+      "previousTextStatus": "compose",
+      "textStatus": "valid",
+      "textValidatedAt": "2026-12-27T12:41:08.610Z",
+      "textValidationSource": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
       "validationStatus": "valid",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "note": "Transcription arabe utilisée pour OmniVoice, validée par l’utilisateur sans validation linguistique supplémentaire.",
       "validatedAt": "2026-12-27T12:31:37.625Z",
       "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     }

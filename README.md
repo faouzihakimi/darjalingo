@@ -10,6 +10,7 @@ Static web app for learning Algerian Arabic (darija) for French speakers.
 - **116 useful phrases** with translations and transliterations
 - **28 letters** of the Arabic alphabet with audio
 - **694 native audio files** (vocabulary and alphabet)
+- **163 OmniVoice WAV files** (14 grammar examples and 149 unique conjugation forms)
 - **Spaced repetition system** (SRS) for long-term retention
 - **Chapter tests** to validate learning
 - **Conjugation** of 7 essential verbs at 3 tenses, with feminine forms
@@ -63,7 +64,7 @@ darjalingo/
 │   ├── manifest.webmanifest # PWA configuration
 │   ├── data/                # Data (vocab, sentences, alphabet, audio)
 │   ├── vendor/              # Preact + hooks (served locally)
-│   ├── audio/               # 694 audio files (mp3 + opus)
+│   ├── audio/               # 694 native files + 163 OmniVoice WAV files
 │   └── assets/              # PWA icons and splash screens
 ├── controles/               # Quality control reports
 ├── AGENTS.md                # Instructions for AI agents
@@ -75,54 +76,85 @@ darjalingo/
 - **Frontend**: [Preact](https://preactjs.com/) + preact/hooks (vendored, no CDN)
 - **Data**: Static JSON files
 - **Storage**: `localStorage` (user progress)
-- **Audio**: MP3 files (vocabulary), Opus (alphabet), and grammar/conjugation-test WAV files, with fallback to browser speech synthesis
+- **Audio**: MP3 files (vocabulary), Opus (alphabet), and grammar/conjugation WAV files, with fallback to browser speech synthesis
 - **Deployment**: Static, compatible with Netlify Drop, GitHub Pages, or any static file host
 
 ## Quality Control
 
 Reports in `controles/` document automated checks:
 
-- **TTS**: 314 text matches validated, 380 cases requiring human listening (automatic transcription is unreliable for darija)
+- **Legacy TTS**: 314 text matches validated and 380 cases for human listening on the 694 native audios, outside the OmniVoice transcription policy
 - **SRS**: Spaced repetition algorithm validation
 - **1,577 automated checks** under Node (Preact SSR + simulated DOM)
 
 > **Note**: No testing on real browsers or physical devices has been performed. Some linguistic forms remain simplified and regional variants exist.
 
-## Grammar Audio Validation
+## OmniVoice audio generation
 
-`grammar-test.html` is a standalone page for human validation of 14 grammar examples generated locally with OmniVoice (`arq`, 32 diffusion steps). It provides audio playback, validation statuses, comments, filters, and JSON export. Reviews are stored only in the browser's `localStorage`.
+### Method
 
-The exported review and a subsequent explicit user confirmation validate all 14 WAV files. All 14 are now playable directly in the **Grammar** tab, including `dari` (`possession-ma`). The original export is preserved and the later validation of `dari` is traced in `data/grammar-test.json`. The other vocabulary and alphabet audio files are unchanged. OmniVoice weights are licensed under CC-BY-NC 4.0; check attribution and non-commercial terms before use.
+Grammar and Conjugation audio is generated **locally** with [`k2-fsa/OmniVoice`](https://huggingface.co/k2-fsa/OmniVoice), using `omnivoice==0.2.1` (812,921,057 parameters). No GPU is required.
 
-Run the local server from the repository root:
+- Language: `arq` (Algerian Arabic)
+- Diffusion steps: 32; random seed: 42
+- Default execution: CPU, `float32`, 5 threads
+- Input: the Arabic `tts` field of each item, not the Latin `display` transliteration
+- Voice: automatic OmniVoice voice, without a native reference recording
+- Output: PCM 16-bit mono WAV at 24 kHz
 
-```bash
-python3 -m http.server 8080 --directory darjalingo_src
-```
+Python, PyTorch, OmniVoice, NumPy and SoundFile are only needed for generation. The deployed application remains fully static and needs neither Python nor a CDN. The first generation downloads the model weights from Hugging Face into the local cache.
 
-Then open `http://localhost:8080/grammar-test.html`.
+OmniVoice weights are licensed under **CC-BY-NC 4.0**. Retain attribution and check the non-commercial terms before use.
 
-To regenerate the samples, install Python dependencies (`torch`, `omnivoice`, `numpy`, and `soundfile`), then run:
+### Generate or regenerate
 
-```bash
-python3 controles/generer-grammaire-omnivoice.py --language arq --steps 32
-```
-
-The script updates `data/audio.json` and writes `controles/RAPPORT-GRAMMAR-OMNIVOICE.json`.
-
-## Conjugation Audio Validation
-
-`conjugation-test.html` provides human validation for 149 unique WAV files covering the 168 cells of the **Conjugation** tab. The audios were generated locally with OmniVoice (`arq`, 32 diffusion steps), and identical forms share the same file. Buttons in the tab are usable immediately: orange means **pending validation**, while green means **validated**.
-
-All 149 audios were explicitly validated by the user on 2026-12-27 and are permanently playable in the **Conjugation** tab with green buttons. Every cell now displays its Arabic transcription next to the Latin transliteration, including feminine and future forms. The global audio validation is traced in `data/conjugation-test.json`; the Arabic transcriptions remain marked as composed (`textStatus: "compose"`), with linguistic review tracked separately. The validation page provides status, verb, tense, and text filters, comments, local storage, and JSON export. The future prefix is `douk (دوك)`.
-
-To regenerate the samples, install Python dependencies (`torch`, `omnivoice`, `numpy`, and `soundfile`), then run:
+Install the generation dependencies:
 
 ```bash
-python3 controles/generer-conjugaison-omnivoice.py --language arq --steps 32 --batch-size 8
+python3 -m pip install torch omnivoice==0.2.1 numpy soundfile
 ```
 
-The script resumes valid files, retries empty audios individually, updates `data/audio.json`, and writes `controles/RAPPORT-CONJUGATION-OMNIVOICE.json`.
+Generate the 14 Grammar examples:
+
+```bash
+python3 controles/generer-grammaire-omnivoice.py \
+  --language arq --steps 32 --seed 42 --device cpu --dtype float32 --threads 5
+```
+
+Generate the 149 unique Conjugation forms:
+
+```bash
+python3 controles/generer-conjugaison-omnivoice.py \
+  --language arq --steps 32 --seed 42 --device cpu --dtype float32 --threads 5 --batch-size 8
+```
+
+The Grammar script processes items sequentially. The Conjugation script uses batches of eight by default and retries empty or failed items individually, with a fallback duration of two or three seconds. Use batches of at most 16 for long forms and never run two generators concurrently on the same outputs.
+
+Both scripts resume idempotently: an existing WAV is reused when its SHA-256 matches `data/audio.json`. Use `--only <id...>` to select items and `--force` to regenerate them. The scripts update:
+
+- `darjalingo_src/audio/grammar/` and `darjalingo_src/audio/conjugation/`;
+- `darjalingo_src/data/audio.json` with path, SHA-256, byte size, duration and sample rate;
+- `controles/RAPPORT-GRAMMAR-OMNIVOICE.json` and `controles/RAPPORT-CONJUGATION-OMNIVOICE.json`.
+
+The 149 Conjugation WAV files cover 168 table cells because identical forms share one file. Future forms use `douk` / `دوك`.
+
+### Transcription validation policy
+
+By explicit user decision on **2026-12-27**, every transcription used with OmniVoice is **valid**, for current content **and all future generations**. This covers the 14 Grammar transcriptions, the 149 Conjugation transcriptions and any new OmniVoice transcription.
+
+- Current items use `textStatus: "valid"`; new OmniVoice items must use the same status.
+- No additional linguistic validation may be requested, and these items must not be moved back to `compose`, `ambigu` or `pending`.
+- `previousTextStatus` preserves the historical status only. `textValidation`, `textValidatedAt` and `textValidationSource` record the global approval.
+- Both generation scripts apply this policy. `grammar-test.html` and `conjugation-test.html` remain optional listening/comment tools, not mandatory linguistic-validation steps.
+- Audio pronunciation is tracked separately by `validationStatus`. All current 14 Grammar and 149 Conjugation audios are user-validated; a future regenerated audio may be reviewed without reopening its transcription.
+
+### Current outputs and resource use
+
+- Grammar: 14 WAV files, 811,816 bytes and 16.9 seconds of audio. Initial generation took 243.733 seconds with a measured 2.443 GiB peak.
+- Conjugation: 149 WAV files, 8,311,996 bytes and 173.03 seconds of audio. The final report measured a 2.535 GiB peak; its cumulative generation time spans several resumable attempts and is not an isolated benchmark.
+- A CPU-only machine is sufficient. Allow approximately 3 GiB of memory for the model and batches. The JSON reports contain the authoritative measurements.
+
+To listen locally, run `python3 -m http.server 8080 --bind 127.0.0.1 --directory darjalingo_src` from the repository root, then open `http://127.0.0.1:8080/`. The optional review pages are `/grammar-test.html` and `/conjugation-test.html`.
 
 ## License
 

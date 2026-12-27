@@ -19,13 +19,13 @@
     <header class="hero">
       <p class="eyebrow">Grammaire · OmniVoice · arq</p>
       <h1>Validation audio des exemples</h1>
-      <p>Écoutez les 14 exemples de l’onglet Grammaire, puis indiquez séparément les problèmes de prononciation et les problèmes de texte.</p>
+      <p>Écoutez les 14 exemples de l’onglet Grammaire. Les transcriptions OmniVoice sont validées ; cette page facultative permet de réécouter les audios et de laisser des commentaires.</p>
     </header>
 
     <section class="panel" aria-labelledby="generation-title">
       <h2 id="generation-title">Contexte de génération</h2>
       <dl id="generation-meta" class="metadata"></dl>
-      <p class="warning"><strong>Validation humaine requise.</strong> La voix est automatique, sans enregistrement natif de référence. Le texte arabe est l’entrée TTS ; la translittération affichée provient de l’onglet Grammaire.</p>
+      <p class="warning"><strong>Transcriptions OmniVoice validées, actuelles et futures.</strong> Aucune validation linguistique n’est requise. La voix est automatique, sans enregistrement natif de référence ; le texte arabe est l’entrée TTS et la translittération affichée provient de l’onglet Grammaire.</p>
       <p class="license">Modèle : <a href="https://huggingface.co/k2-fsa/OmniVoice" rel="noopener noreferrer">OmniVoice par k2-fsa</a>, poids sous <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener noreferrer">CC-BY-NC 4.0</a>. Vérifiez les conditions avant toute utilisation commerciale.</p>
     </section>
 
@@ -37,7 +37,6 @@
           <option value="valid">Validés</option>
           <option value="audio">Audio à régénérer</option>
           <option value="text">Texte à corriger</option>
-          <option value="ambigu">Textes ambigus</option>
         </select>
       </label>
       <div class="toolbar-actions">

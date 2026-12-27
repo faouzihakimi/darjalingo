@@ -39,6 +39,23 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def apply_text_validation_policy(manifest):
+    text_validation = manifest.setdefault("textValidation", {
+        "status": "valid",
+        "updatedAt": "2026-12-27T12:41:08.610Z",
+        "source": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
+        "scope": "Toutes les transcriptions utilisées avec OmniVoice, actuelles et futures.",
+        "validationRequired": False
+    })
+    for item in manifest["items"]:
+        previous = item.get("textStatus")
+        if previous and previous != "valid":
+            item.setdefault("previousTextStatus", previous)
+        item["textStatus"] = "valid"
+        item.setdefault("textValidatedAt", text_validation["updatedAt"])
+        item.setdefault("textValidationSource", text_validation["source"])
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description="Génère les formes de conjugaison avec OmniVoice.")
     parser.add_argument("--model", default="k2-fsa/OmniVoice")
@@ -61,6 +78,7 @@ def main():
     manifest = read_json(MANIFEST_PATH)
     audio_manifest = read_json(AUDIO_MANIFEST_PATH)
     conjugation_audio = audio_manifest.setdefault("conjugation", {})
+    apply_text_validation_policy(manifest)
     items = manifest["items"]
     selected = None
     if args.only is not None:
@@ -87,6 +105,7 @@ def main():
                 "id": item["id"],
                 "status": "skipped",
                 "validationStatus": item["validationStatus"],
+                "textStatus": item["textStatus"],
                 "file": relative.as_posix(),
                 "sha256": previous_audio["sha256"],
                 "bytes": path.stat().st_size,
@@ -100,6 +119,7 @@ def main():
                 "id": item["id"],
                 "status": "pending",
                 "validationStatus": item["validationStatus"],
+                "textStatus": item["textStatus"],
                 "file": relative.as_posix(),
                 "generationSeconds": previous.get("generationSeconds", 0)
             })
@@ -127,6 +147,7 @@ def main():
             "id": item["id"],
             "status": "generated",
             "validationStatus": item["validationStatus"],
+            "textStatus": item["textStatus"],
             "file": relative.as_posix(),
             "sha256": digest,
             "bytes": path.stat().st_size,
@@ -139,6 +160,7 @@ def main():
             "id": item["id"],
             "status": "error",
             "validationStatus": item["validationStatus"],
+            "textStatus": item["textStatus"],
             "file": relative.as_posix(),
             "generationSeconds": round(attempt_seconds[item["id"]], 3),
             "error": message
@@ -172,9 +194,10 @@ def main():
                 "maxRssGiB": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 / 1024, 3),
                 "batchSize": args.batch_size
             },
+            "textValidation": manifest["textValidation"],
             "limits": [
-                "Validation humaine de la prononciation encore requise.",
-                "Transcriptions arabes composées à valider.",
+                "Les statuts de prononciation sont suivis dans validationStatus ; un nouvel audio peut être réécouté séparément.",
+                "Transcriptions OmniVoice validées pour les contenus actuels et futurs ; aucune validation linguistique requise.",
                 "Voix automatique sans enregistrement natif de référence."
             ],
             "items": results

@@ -19,5 +19,6 @@ Les poids OmniVoice sont sous licence CC-BY-NC 4.0 : vérifier l'attribution et 
 
 Page de test de la conjugaison : conjugation-test.html, également liée depuis l’onglet Conjugaison.
 Elle présente 149 audios uniques couvrant les 168 cellules de conjugaison. Les 149 audios sont validés par demande explicite de l’utilisateur le 2026-12-27 et leurs boutons sont verts dans l’onglet.
-Chaque cellule affiche désormais la translittération et la transcription arabe, y compris au féminin et au futur. Les transcriptions restent marquées « composées » : leur validation linguistique est distincte de celle des audios.
+Chaque cellule affiche la translittération et la transcription arabe, y compris au féminin et au futur. Les transcriptions OmniVoice sont marquées « valid » et ne demandent aucune validation linguistique supplémentaire.
 La page propose des filtres par statut, verbe, temps et recherche, ainsi que l’export JSON. Conserver data/conjugation-test.json et audio/conjugation/ avec la page. Le préfixe du futur est douk (دوك).
+Règle OmniVoice : les 14 transcriptions de Grammaire, les 149 de Conjugaison et toutes les futures transcriptions utilisées avec OmniVoice sont validées par l’utilisateur. Conserver textStatus « valid » ; previousTextStatus est uniquement historique.

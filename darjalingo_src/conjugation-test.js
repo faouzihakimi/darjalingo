@@ -8,6 +8,9 @@
     audio: "Audio à régénérer",
     text: "Texte à corriger"
   };
+  const textStatusLabels = {
+    valid: "Transcription validée"
+  };
   const itemsRoot = document.getElementById("items");
   const progress = document.getElementById("progress");
   const filter = document.getElementById("filter");
@@ -204,7 +207,8 @@
     const header = element("div", "item-header");
     const badges = element("div", "badges");
     const reviewBadge = element("span", "badge status-pending", statusLabels.pending);
-    badges.append(reviewBadge, element("span", "badge compose", "Texte composé"));
+    const textBadgeClass = item.textStatus === "valid" ? "status-valid" : item.textStatus;
+    badges.append(reviewBadge, element("span", `badge ${textBadgeClass}`, textStatusLabels[item.textStatus] || "Transcription OmniVoice"));
     header.append(element("h2", "section-name", `${item.verbLabel} (${item.verb}) · ${item.tenseLabel}`), badges);
 
     const translit = element("div", "translit", item.display);
@@ -213,7 +217,7 @@
     const arabic = element("div", "arabic", item.tts);
     arabic.dir = "rtl";
     arabic.lang = "ar-DZ";
-    const note = element("p", "note compose", item.note);
+    const note = element("p", `note ${item.textStatus}`, item.note);
 
     let audio = null;
     let audioMeta;

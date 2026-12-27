@@ -42,6 +42,23 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def apply_text_validation_policy(manifest):
+    text_validation = manifest.setdefault("textValidation", {
+        "status": "valid",
+        "updatedAt": "2026-12-27T12:41:08.610Z",
+        "source": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
+        "scope": "Toutes les transcriptions utilisées avec OmniVoice, actuelles et futures.",
+        "validationRequired": False
+    })
+    for item in manifest["items"]:
+        previous = item.get("textStatus")
+        if previous and previous != "valid":
+            item.setdefault("previousTextStatus", previous)
+        item["textStatus"] = "valid"
+        item.setdefault("textValidatedAt", text_validation["updatedAt"])
+        item.setdefault("textValidationSource", text_validation["source"])
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description="Génère les exemples de grammaire avec OmniVoice.")
     parser.add_argument("--model", default="k2-fsa/OmniVoice")
@@ -63,6 +80,7 @@ def main():
     manifest = read_json(MANIFEST_PATH)
     audio_manifest = read_json(AUDIO_MANIFEST_PATH)
     grammar_audio = audio_manifest.setdefault("grammar", {})
+    apply_text_validation_policy(manifest)
     items = manifest["items"]
     selected = None
     if args.only is not None:
@@ -184,10 +202,11 @@ def main():
                     "generationSeconds": round(sum(r.get("generationSeconds", 0) for r in results), 3),
                     "maxRssGiB": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 / 1024, 3),
                 },
+                "textValidation": manifest["textValidation"],
                 "limits": [
-                    "Validation humaine de la prononciation encore requise.",
+                    "Les statuts de prononciation sont suivis dans le manifeste ; un nouvel audio peut être réécouté séparément.",
                     "Voix automatique sans enregistrement natif de référence.",
-                    "Les textes composés ou ambigus restent à valider.",
+                    "Transcriptions OmniVoice validées pour les contenus actuels et futurs ; aucune validation linguistique requise.",
                 ],
                 "items": results,
             })
