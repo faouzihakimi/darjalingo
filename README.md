@@ -141,7 +141,7 @@ Grammar and Conjugation audio is generated **locally** with [`k2-fsa/OmniVoice`]
 - Diffusion steps: 32; random seed: 42
 - Default execution: CPU, `float32`, 5 threads
 - Input: the Arabic `tts` field of each item, not the Latin `display` transliteration
-- Voice: the existing 163 WAV files use automatic OmniVoice voice without reference audio; future generations use balanced male/female voice design
+- Voice: 149 non-regenerated WAV files use automatic OmniVoice voice without reference audio; the 14 regenerated Manger present/future WAV files use balanced male/female voice design
 - Output: PCM 16-bit mono WAV at 24 kHz
 
 Python dependencies are managed exclusively with **uv** through the root `pyproject.toml` and `uv.lock`, including CPU PyTorch wheels and the Jupyter development group. They are only needed for generation. The deployed application remains fully static and needs neither Python nor a CDN. The first generation downloads the model weights from Hugging Face into the local cache.
@@ -180,6 +180,8 @@ Both scripts resume idempotently: an existing WAV is reused when its SHA-256 mat
 
 The 149 Conjugation WAV files cover 168 table cells because identical forms share one file. Future forms use `douk` / `دوك`.
 
+On **2026-12-27**, Manger was corrected to the infinitive `nakoul` / `ناكل` and to present/future forms using kaf (`nakoul`, `takoul`, `yakoul`, etc.). Fourteen WAV files were regenerated and the affected lessons were aligned. Existing IDs and filenames are retained for resumability. The past `klit` / `kal`, `develop` MP3 files and `develop` exercises are unchanged. The 14 new WAV files remain pending listening.
+
 ### Interactive notebook
 
 Start the English tutorial from the repository root:
@@ -192,7 +194,7 @@ The notebook locates the repository, configures CPU generation, loads OmniVoice,
 
 ### Voice balance for future generations
 
-By explicit user decision on **2026-12-27**, every new OmniVoice generation or regeneration must alternate evenly between masculine and feminine voices. The existing 163 WAV files are not regenerated and remain in `auto` mode.
+By explicit user decision on **2026-12-27**, every new OmniVoice generation or regeneration must alternate evenly between masculine and feminine voices. The 149 non-regenerated WAV files remain in `auto` mode. The 14 Manger present/future WAV files regenerated that day use `voiceMode: "design"`, with 7 `male` and 7 `female` voices.
 
 - The sequence starts with `male`, then `female`, and repeats. Across all items in `voiceMode: "design"` in **both manifests**, the difference between the two counts must never exceed **1**.
 - `assign_voice_genders` assigns only items actually waiting for generation. It stores `voiceGender` and `voiceMode: "design"` on each item, plus a global snapshot in `voicePolicy.counts`, recalculated from both manifests, so retries, resumes and `--only` selections preserve the balance across Grammar and Conjugation.
@@ -207,12 +209,12 @@ By explicit user decision on **2026-12-27**, every transcription used with OmniV
 - No additional linguistic validation may be requested, and these items must not be moved back to `compose`, `ambigu` or `pending`.
 - `previousTextStatus` preserves the historical status only. `textValidation`, `textValidatedAt` and `textValidationSource` record the global approval.
 - Both generation scripts apply this policy. `grammar-test.html` and `conjugation-test.html` remain optional listening/comment tools, not mandatory linguistic-validation steps.
-- Audio pronunciation is tracked separately by `validationStatus`. All current 14 Grammar and 149 Conjugation audios are user-validated; a future regenerated audio may be reviewed without reopening its transcription.
+- Audio pronunciation is tracked separately by `validationStatus`. The 14 Grammar and 135 Conjugation audios are user-validated; the 14 regenerated Manger present/future WAV files are `pending` and must be reviewed. Their transcriptions remain `textStatus: "valid"`.
 
 ### Current outputs and resource use
 
 - Grammar: 14 WAV files, 811,816 bytes and 16.9 seconds of audio. Initial generation took 243.733 seconds with a measured 2.443 GiB peak.
-- Conjugation: 149 WAV files, 8,311,996 bytes and 173.03 seconds of audio. The final report measured a 2.535 GiB peak; its cumulative generation time spans several resumable attempts and is not an isolated benchmark.
+- Conjugation: 149 WAV files, 8,318,236 bytes and 173.16 seconds of audio. The latest report measured a 2.617 GiB peak. The 14 new Manger WAV files total 797,416 bytes and 16.6 seconds. Cumulative generation time spans several resumable attempts and is not an isolated benchmark.
 - A CPU-only machine is sufficient. Allow approximately 3 GiB of memory for the model and batches. The JSON reports contain the authoritative measurements. On Windows, `maxRssGiB` is `null` because the Unix `resource` module is unavailable; generation still works.
 
 To listen locally, run `python3 -m http.server 8080 --bind 127.0.0.1 --directory darjalingo_src` from the repository root, then open `http://127.0.0.1:8080/`. The optional review pages are `/grammar-test.html` and `/conjugation-test.html`.

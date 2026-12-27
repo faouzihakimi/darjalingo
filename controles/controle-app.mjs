@@ -93,6 +93,25 @@ check('Fiches : formes « tahder » / « nahdersh » / « ahder » présentes',
   laFields.some(t => t.includes('tahder il-ingleezeeya?')) &&
   laFields.some(t => t.includes('nahdersh')) &&
   laFields.some(t => t.includes('ahder bla3qel')));
+const expectedMangerLessons = {
+  'alg-0154': ['nakoul', 'ناكل'],
+  'alg-0155': ['takoul / takouli', 'تاكل / تاكلي'],
+  'alg-0156': ['takoul', 'تاكل'],
+  'alg-0157': ['nakoulou', 'ناكلوا'],
+  'alg-0158': ['takoulou', 'تاكلوا'],
+  'alg-0159': ['yakoulou', 'ياكلوا']
+};
+const lessonsText = JSON.stringify([VOCAB, SENTENCES]);
+check('Leçons manger : présent nakoul/ناكل corrigé, anciennes translittérations absentes et passé préservé',
+  Object.entries(expectedMangerLessons).every(([id, [latin, arabic]]) => {
+    const item = VOCAB.find(v => v.i === id);
+    return item && item.la === latin && item.ar === arabic;
+  }) &&
+  VOCAB.find(v => v.i === 'alg-0102').ex[0].includes('nakoulou') &&
+  VOCAB.find(v => v.i === 'dar-0148').ex[0].includes('nakoulou') &&
+  SENTENCES.some(s => s.d === 'yakoul t3am koullioum.' && s.ar === 'ياكل طعام كسكسو.') &&
+  SENTENCES.some(s => s.d === 'klit t3am koullioum.') &&
+  !/\b(nkoul|tkoul|tkouli|ykoul|nkoulou|tkoulou|ykoulou|neklu)\b/.test(lessonsText));
 
 // Intégrité des fichiers audio (sha256 + taille) — tous les groupes
 let audioOk = 0; const audioBad = [];
@@ -145,11 +164,21 @@ check('Audios être : 16 présents, 8 futurs réutilisés et infinitif retiré',
   removedEtreAudioIds.every(id => !audio.conjugation?.[id] && !existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))),
   '16 audios passé/present présents, 8 futurs réutilisés, conj-rak-inf retiré');
 
-check('Audios OmniVoice déclarés (14 + 149) et validés',
+const mangerCorrectionItems = conjugationTest.items.filter(item => item.verb === 'nakoul' && item.tense !== 'past');
+const otherOmnivoiceItems = [...grammarTest.items, ...conjugationTest.items.filter(item => !mangerCorrectionItems.includes(item))];
+check('Audios OmniVoice déclarés (14 + 149) : 135 validés et 14 manger à réécouter',
   Object.keys(grammarOmnivoice).length === 14 && Object.keys(conjugationOmnivoice).length === 149 &&
-  [...grammarTest.items, ...conjugationTest.items].every(item => item.textStatus === 'valid' && item.validationStatus === 'valid') &&
+  [...grammarTest.items, ...conjugationTest.items].every(item => item.textStatus === 'valid') &&
+  mangerCorrectionItems.length === 14 && mangerCorrectionItems.every(item => item.validationStatus === 'pending') &&
+  otherOmnivoiceItems.every(item => item.validationStatus === 'valid') &&
   [grammarTest, conjugationTest].every(manifest => manifest.voicePolicy?.balanceScope === 'global' && Math.abs(manifest.voicePolicy.counts.male - manifest.voicePolicy.counts.female) <= 1),
   `${Object.keys(grammarOmnivoice).length} grammaire, ${Object.keys(conjugationOmnivoice).length} conjugaison`);
+const designItems = [...grammarTest.items, ...conjugationTest.items].filter(item => item.voiceMode === 'design');
+check('Correction manger : 14 régénérations design avec 7 voix male et 7 female',
+  designItems.length === 14 && designItems.every(item => mangerCorrectionItems.includes(item)) &&
+  designItems.filter(item => item.voiceGender === 'male').length === 7 &&
+  designItems.filter(item => item.voiceGender === 'female').length === 7 &&
+  conjugationTest.voicePolicy.counts.male === 7 && conjugationTest.voicePolicy.counts.female === 7);
 const declaredAudioFiles = new Set(audioEntries.map(entry => entry.file));
 const actualAudioFiles = [];
 function walkAudio(directory, relative = '') {
@@ -254,7 +283,7 @@ try {
   const seenForms = new Set();
   const arabicForms = new Map();
   const futureForms = [];
-  let allValid = true;
+  const statusByForm = new Map();
   for (let verbIndex = 0; verbIndex < 7; verbIndex += 1) {
     selectVerb(verbIndex); await tick();
     for (const tense of ['Passé', 'Présent', 'Futur']) {
@@ -262,18 +291,38 @@ try {
       const buttons = [...root.querySelectorAll('[data-conjugation-audio]')];
       buttons.forEach(button => {
         seenForms.add(button.dataset.conjugationAudio);
-        allValid = allValid && button.dataset.validationStatus === 'valid';
+        statusByForm.set(button.dataset.conjugationAudio, button.dataset.validationStatus);
         if (tense === 'Futur') futureForms.push(button.dataset.conjugationAudio);
       });
       root.querySelectorAll('[data-conjugation-arabic]').forEach(span => arabicForms.set(span.dataset.conjugationArabic, span.textContent));
     }
   }
-  check('Conjugaison OmniVoice : 149 formes uniques sur les 21 contextes, toutes validées',
-    seenForms.size === 149 && allValid && conjugationTest.items.every(item => seenForms.has(item.display)), `${seenForms.size} formes`);
+  check('Conjugaison OmniVoice : 149 formes uniques sur les 21 contextes, statuts conformes',
+    seenForms.size === 149 && conjugationTest.items.every(item => seenForms.has(item.display) && statusByForm.get(item.display) === item.validationStatus), `${seenForms.size} formes`);
   check('Conjugaison OmniVoice : 149 transcriptions arabes correspondant aux manifestes',
     arabicForms.size === 149 && conjugationTest.items.every(item => arabicForms.get(item.display) === item.tts), `${arabicForms.size} transcriptions`);
   check('Conjugaison OmniVoice : tous les futurs des 7 verbes utilisent douk',
     futureForms.length > 0 && futureForms.every(form => form.startsWith('douk ')), `${futureForms.length} boutons de futur`);
+  selectVerb(1); await tick();
+  clickButton('Présent'); await tick();
+  t = text();
+  let mangerButtons = [...root.querySelectorAll('[data-conjugation-audio]')];
+  check('Manger OmniVoice : infinitif nakoul/ناكل et présent takoul/yakoul, boutons à réécouter',
+    t.includes('nakoul') && t.includes('ناكل') && t.includes('takoul') && t.includes('yakoul') && !t.includes('nkoul') &&
+    mangerButtons.length === 11 && mangerButtons.every(button => button.dataset.validationStatus === 'pending'));
+  root.querySelector('[data-conjugation-audio="nakoul"]').click(); await tick();
+  check('Manger OmniVoice : nakoul lit le WAV régénéré au bon identifiant stable',
+    played.includes('./' + conjugationOmnivoice['kal-present-nkoul'].file), played.at(-1) || 'aucune lecture');
+  clickButton('Futur'); await tick();
+  t = text();
+  mangerButtons = [...root.querySelectorAll('[data-conjugation-audio]')];
+  check('Manger OmniVoice : futur douk nakoul/دوك ناكل, boutons à réécouter',
+    t.includes('douk nakoul') && t.includes('دوك ناكل') && mangerButtons.every(button => button.dataset.validationStatus === 'pending'));
+  clickButton('Passé'); await tick();
+  t = text();
+  mangerButtons = [...root.querySelectorAll('[data-conjugation-audio]')];
+  check('Manger OmniVoice : passé klit/kal inchangé et toujours validé',
+    t.includes('klit') && t.includes('kal') && mangerButtons.every(button => button.dataset.validationStatus === 'valid'));
   clickButton('Exercices version develop'); await tick();
   exercise = root.querySelector('[data-topic-exercises="conjugation"]');
   check('Exercices develop Conjugaison : quiz ouvert avec 3 choix',
