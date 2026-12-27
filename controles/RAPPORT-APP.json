@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-27T15:55:35.790Z",
+  "date": "2026-12-27T17:00:19.794Z",
   "node": "v22.24.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 45,
-  "reussis": 45,
+  "total": 52,
+  "reussis": 52,
   "echoues": 0,
   "resultats": [
     {
@@ -62,6 +62,11 @@
       "detail": ""
     },
     {
+      "name": "Leçons manger : présent nakoul/ناكل corrigé, anciennes translittérations absentes et passé préservé",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "Audio grammaire/conjugaison déclarés (14 + 172)",
       "ok": true,
       "detail": "14 grammaire, 172 conjugaison"
@@ -87,9 +92,19 @@
       "detail": "16 audios passé/present présents, 8 futurs réutilisés, conj-rak-inf retiré"
     },
     {
-      "name": "Audios OmniVoice déclarés (14 + 189) : 163 validés et 40 à écouter",
+      "name": "Audios OmniVoice déclarés (14 + 189) : 149 validés et 54 à écouter",
       "ok": true,
       "detail": "14 grammaire, 189 conjugaison"
+    },
+    {
+      "name": "Voix OmniVoice : 54 régénérations design avec 27 voix male et 27 female",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Correction manger : 14 régénérations design avec 7 voix male et 7 female",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "Ajout dire et venir : 40 voix design alternées, 20 male et 20 female",
@@ -205,6 +220,26 @@
       "name": "Venir OmniVoice : douk nji lit le nouveau WAV déclaré",
       "ok": true,
       "detail": "./audio/conjugation/nji-future-douk-nji.wav"
+    },
+    {
+      "name": "Manger OmniVoice : infinitif nakoul/ناكل et présent takoul/yakoul, boutons à réécouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Manger OmniVoice : nakoul lit le WAV régénéré au bon identifiant stable",
+      "ok": true,
+      "detail": "./audio/conjugation/kal-present-nkoul.wav"
+    },
+    {
+      "name": "Manger OmniVoice : futur douk nakoul/دوك ناكل, boutons à réécouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Manger OmniVoice : passé klit/kal inchangé et toujours validé",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "Exercices develop Conjugaison : quiz ouvert avec 3 choix",

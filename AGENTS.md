@@ -131,7 +131,7 @@ Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons te
 
 - Les audios Grammaire et Conjugaison sont générés **localement** avec `k2-fsa/OmniVoice`, bibliothèque `omnivoice==0.2.1` — modèle d’environ 813 M de paramètres (812 921 057).
 - La langue est `arq` (arabe algérien), avec 32 étapes de diffusion, la graine 42, le CPU en `float32` et cinq threads par défaut. Aucun GPU n’est requis.
-- Le texte envoyé au modèle est le champ arabe `tts` de chaque item, jamais la translittération latine `display`. Les 163 WAV existants utilisent la voix automatique, sans enregistrement de référence ; les 40 nouveaux WAV dire/venir utilisent le mode « voice design » avec alternance masculine/féminine.
+- Le texte envoyé au modèle est le champ arabe `tts` de chaque item, jamais la translittération latine `display`. Les 149 WAV non régénérés utilisent la voix automatique, sans enregistrement de référence ; les 54 WAV régénérés ou nouveaux (14 manger et 40 dire/venir) utilisent le mode « voice design » avec alternance masculine/féminine.
 - Le résultat est un WAV PCM 16 bits, mono, 24 kHz. L’application déployée reste statique : Python et OmniVoice ne sont nécessaires qu’à la génération, pas à l’écoute.
 - Dépendances Python gérées exclusivement par **uv** dans `pyproject.toml` et `uv.lock` : `torch`/`torchaudio` 2.8.0 en wheels CPU, `omnivoice==0.2.1`, `numpy`, `soundfile`, et le groupe `dev` pour Jupyter. Au premier lancement, les poids sont téléchargés depuis Hugging Face et mis en cache localement.
 - Les poids OmniVoice sont sous **CC-BY-NC 4.0** : conserver l’attribution et vérifier les conditions non commerciales avant toute utilisation.
@@ -153,6 +153,7 @@ uv run python tts_generation/generer-conjugaison-omnivoice.py \
 - Pour les formes longues, utiliser des lots de 16 maximum. Ne pas lancer deux générateurs simultanément sur les mêmes fichiers.
 - Les WAV sont écrits dans `darjalingo_src/audio/grammar/` et `darjalingo_src/audio/conjugation/`. Les scripts mettent à jour `data/audio.json` avec le chemin, le SHA-256, la taille, la durée et la fréquence, puis écrivent les rapports dans `controles/`. Sous Windows, `maxRssGiB` vaut `null` car le module Unix `resource` est absent, sans empêcher la génération.
 - Conjugaison compte 189 formes uniques pour 216 cellules : les formes identiques partagent le même WAV. Les verbes dire (`n9oul`) et venir (`nji`) ajoutent 40 formes uniques pour 48 cellules. Le futur utilise le préfixe arabe `دوك`, correspondant à `douk`.
+- Correction manger du 2026-12-27 : infinitif `nakoul` / `ناكل`, présent et futur avec kaf (`nakoul`, `takoul`, `yakoul`, etc.), 14 WAV régénérés et leçons alignées. Les identifiants et noms de fichiers sont conservés pour la reprise. Le passé `klit` / `kal`, les MP3 et les exercices `develop` restent inchangés.
 
 ### Notebook interactif
 
@@ -164,7 +165,7 @@ Le notebook anglais `tts_generation/omnivoice_getting_started.ipynb` explique l�
 
 ### Alternance des voix — futures générations
 
-- Par décision explicite de l’utilisateur le **2026-12-27**, toute nouvelle génération ou régénération OmniVoice doit alterner de façon équilibrée entre voix masculine et féminine. Les 163 WAV existants ne sont pas régénérés et conservent leur mode `auto`. Les 40 ajouts dire/venir utilisent `design`, avec 20 voix `male` et 20 voix `female`.
+- Par décision explicite de l’utilisateur le **2026-12-27**, toute nouvelle génération ou régénération OmniVoice doit alterner de façon équilibrée entre voix masculine et féminine. Les 149 WAV non régénérés conservent leur mode `auto`. Les 54 WAV régénérés ou nouveaux utilisent `voiceMode: "design"` : 14 pour manger (7 `male`, 7 `female`) et 40 pour dire/venir (20 `male`, 20 `female`), soit 27 voix `male` et 27 voix `female` au total.
 - La séquence commence par `male`, puis `female`, et se répète. Sur l’ensemble global des items en `voiceMode: "design"` dans les **deux manifestes**, l’écart entre les compteurs ne doit jamais dépasser **1**.
 - `assign_voice_genders` attribue uniquement les items effectivement en attente de génération. Le genre est persisté dans `voiceGender`, avec `voiceMode: "design"`, et un instantané des compteurs globaux dans `voicePolicy.counts`, recalculé à partir des deux manifestes : une reprise ou une sélection `--only` conserve donc l’équilibre entre Grammaire et Conjugaison.
 - La génération transmet `instruct="male"` ou `instruct="female"` — ou la liste correspondante pour un lot Conjugaison. Ce mode « voice design » ne nécessite aucun audio de référence.
@@ -176,12 +177,12 @@ Le notebook anglais `tts_generation/omnivoice_getting_started.ipynb` explique l�
 - Leur champ est `textStatus: "valid"`. Ne pas demander de validation linguistique supplémentaire et ne pas les remettre à `compose`, `ambigu` ou `pending`.
 - `previousTextStatus` conserve uniquement l’historique avant cette décision. Les métadonnées `textValidation`, `textValidatedAt` et `textValidationSource` tracent la règle.
 - Les scripts appliquent cette règle lors de toute génération. Les pages `grammar-test.html` et `conjugation-test.html` restent des outils facultatifs d’écoute et de commentaire, pas une étape de validation linguistique obligatoire.
-- La validation de la **prononciation audio** reste suivie séparément par `validationStatus`. Les 14 audios de Grammaire et les 149 audios de Conjugaison existants sont validés ; les 40 nouveaux audios dire/venir restent `pending` jusqu’à leur écoute, sans rouvrir la validation de leurs textes.
+- La validation de la **prononciation audio** reste suivie séparément par `validationStatus`. Les 14 audios de Grammaire et 135 audios de Conjugaison sont validés ; les 54 autres WAV de Conjugaison (14 manger présent/futur et 40 dire/venir) restent `pending` jusqu’à leur écoute, sans rouvrir la validation de leurs textes. Leur transcription reste `textStatus: "valid"`.
 
 ### Repères d’exécution
 
 - Grammaire : 14 WAV, 16,9 secondes audio, 243,733 secondes de génération initiale, pic mesuré de 2,443 GiB.
-- Conjugaison : 189 WAV, 10 402 716 octets et 216,55 secondes audio. Les 40 ajouts dire/venir totalisent 2 090 720 octets, 43,52 secondes audio et 260,504 secondes de génération ; pic du rapport final de 2,701 GiB. Le temps cumulé du rapport inclut les reprises précédentes et n’est pas un benchmark isolé.
+- Conjugaison : 189 WAV, 10 408 956 octets et 216,68 secondes audio. Les 14 WAV manger totalisent 797 416 octets et 16,6 secondes ; les 40 ajouts dire/venir totalisent 2 090 720 octets, 43,52 secondes audio et 260,504 secondes de génération. Le rapport fusionné cumule 1 981,095 secondes de génération et mesure un pic de 2,701 GiB ; ce temps cumulé inclut les reprises précédentes et n’est pas un benchmark isolé.
 - Un CPU sans GPU convient ; prévoir environ 3 GiB de mémoire pour le modèle et les lots. Les rapports JSON dans `controles/` font foi pour les mesures détaillées.
 
 ## Contrôle qualité
