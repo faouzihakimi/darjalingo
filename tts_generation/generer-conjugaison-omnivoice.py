@@ -125,7 +125,7 @@ def main():
         raise ValueError("steps, threads et batch-size doivent être positifs")
     manifest = read_json(MANIFEST_PATH)
     audio_manifest = read_json(AUDIO_MANIFEST_PATH)
-    conjugation_audio = audio_manifest.setdefault("conjugation", {})
+    conjugation_audio = audio_manifest.setdefault("conjugationOmnivoice", {})
     apply_text_validation_policy(manifest)
     items = manifest["items"]
     other_items = read_json(OTHER_MANIFEST_PATH).get("items", []) if OTHER_MANIFEST_PATH.is_file() else []
@@ -236,7 +236,7 @@ def main():
             "generatedAt": datetime.now(timezone.utc).isoformat()
         })
         write_json(MANIFEST_PATH, manifest)
-        write_json(AUDIO_MANIFEST_PATH, audio_manifest, compact=True)
+        write_json(AUDIO_MANIFEST_PATH, audio_manifest)
         order = {item["id"]: index for index, item in enumerate(items)}
         results.sort(key=lambda result: order[result["id"]])
         write_json(REPORT_PATH, {

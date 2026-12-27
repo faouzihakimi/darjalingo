@@ -4,7 +4,7 @@
 
 **darjalingo** est une application Web statique d'apprentissage de l'arabe algérien (darija) pour francophones. Elle fonctionne entièrement côté client, sans backend, sans CDN et sans build requis au déploiement.
 
-- **Contenu** : 666 fiches de vocabulaire, 116 phrases, 28 lettres, 111 leçons, 694 audios natifs et 163 WAV OmniVoice
+- **Contenu** : 664 fiches de vocabulaire, 116 phrases, 28 lettres, 111 leçons et 545 fichiers audio : 382 fichiers `develop` (28 alphabet + 168 vocab + 14 grammaire MP3 + 172 conjugaison MP3) et 163 WAV OmniVoice (14 grammaire + 149 conjugaison)
 - **Onglets** : Leçons, Révisions, Alphabet, Grammaire, Conjugaison
 - **Déploiement** : dépôt du dossier `darjalingo_src/` complet sur Netlify Drop (chemins relatifs)
 
@@ -12,11 +12,13 @@
 
 - **Frontend** : Preact + preact/hooks, servis localement depuis `darjalingo_src/vendor/` (aucun CDN)
 - **Point d'entrée** : `darjalingo_src/index.html` charge `vendor/preact.min.js`, `vendor/hooks.umd.js`, `app.js`, puis `bootstrap.js`
-- **Bootstrapping** : `bootstrap.js` charge les 7 fichiers JSON dans `data/`, valide leur structure, puis appelle `window.startDarija` avec les données et les manifestes audio Grammaire/Conjugaison
-- **Application** : `app.js` expose `window.startDarija` — toute l'interface et la logique y résident (composants Preact, SRS, conjugaison, routage par onglets)
+- **Bootstrapping** : `bootstrap.js` charge les 7 fichiers JSON dans `data/`, valide leur structure, puis appelle `window.startDarija` avec les données, les MP3 `develop` (`GRAMMAR_AUDIO`/`CONJ_AUDIO`) et les WAV OmniVoice (`GRAMMAR_OMNIVOICE_AUDIO`/`CONJUGATION_OMNIVOICE_AUDIO`)
+- **Application** : `app.js` expose `window.startDarija` — interface et logique métier (composants Preact, SRS, conjugaison, routage par onglets)
+- **Onglets Grammaire/Conjugaison** : les textes, transcriptions arabes et WAV OmniVoice sont prioritaires dans l’interface principale
+- **Exercices develop** : le bouton « Exercices version develop » conserve les quiz à choix multiples, la correction immédiate, le score final et le recommencement. Ils utilisent les constantes séparées `DEVELOP_GRAMMAR`/`DEVELOP_VERBS`, sans modifier la progression SRS
 - **Styles** : `styles.css` (minifié, une seule ligne)
 - **Données** : fichiers JSON dans `darjalingo_src/data/`
-- **Progression** : `localStorage` avec la clé `darija-v3` (avec repli en mémoire si le stockage échoue)
+- **Progression** : `localStorage` avec la clé `darija-v3` (avec repli en mémoire si le stockage échoue). Les leçons classiques et le test de chapitre sont validés avec au plus 2 erreurs ; le test de chapitre demande 8 bonnes réponses sur 10
 
 ## Structure des fichiers
 
@@ -29,7 +31,7 @@ darjalingo/
 │   ├── styles.css           # Styles (minifiés)
 │   ├── manifest.webmanifest # PWA manifest
 │   ├── data/
-│   │   ├── vocab.json       # 666 fiches (i, fr, ar, la, th, ex, ls)
+│   │   ├── vocab.json       # 664 fiches (i, fr, ar, la, th, ex, ls)
 │   │   ├── sentences.json   # 116 phrases
 │   │   ├── alphabet.json    # 28 lettres
 │   │   ├── unit-order.json  # Ordre des 12 unités thématiques
@@ -40,34 +42,36 @@ darjalingo/
 │   │   ├── preact.min.js
 │   │   └── hooks.umd.js
 │   ├── audio/
-│   │   ├── vocab/           # 666 mp3
-│   │   ├── alphabet/        # 28 opus
-│   │   ├── grammar/         # 14 WAV OmniVoice
-│   │   └── conjugation/     # 149 WAV OmniVoice
+│   │   ├── vocab/           # 168 mp3 develop
+│   │   ├── alphabet/        # 28 opus (enregistrements d’origine)
+│   │   ├── grammar/         # 14 mp3 develop + 14 WAV OmniVoice
+│   │   └── conjugation/     # 172 mp3 develop + 149 WAV OmniVoice
 │   └── assets/              # Icônes PWA, splash screens, logo
-├── controles/               # Rapports de contrôle qualité (hors déploiement)
+├── controles/               # Contrôles actifs et rapports (hors déploiement)
+│   ├── controle-app.mjs     # Contrôles Node + jsdom
+│   ├── RAPPORT-APP.json     # Rapport généré par controle-app.mjs
+│   ├── RAPPORT-SRS.json     # Rapport du système de répétition espacée
+│   ├── RAPPORT-CONJUGAISON-REFS.md # Audit des références de conjugaison develop
 │   ├── RAPPORT-GRAMMAR-OMNIVOICE.json
 │   ├── RAPPORT-CONJUGATION-OMNIVOICE.json
-│   ├── RAPPORT-TTS.json     # Contrôle texte/audio (314 OK, 380 à écouter)
-│   ├── RAPPORT-SRS.json     # Rapport système de répétition espacée
-│   ├── RAPPORT-VALIDATION.json
-│   ├── build-report.json
-│   ├── LOGO-PREPARATION.json
-│   └── refine-generated-results.json
-├── tts_generation/           # Génération OmniVoice locale, scripts et notebook
+│   ├── validation-grammar-conjugation.html   # Validation manuelle des MP3 develop
+│   ├── validation-grammar-conjugation-data.json
+│   └── validation-grammaire-omnivoice-arq.json # Export OmniVoice initial
+├── tts_generation/          # Génération OmniVoice locale, scripts et notebook
 │   ├── generer-grammaire-omnivoice.py
 │   ├── generer-conjugaison-omnivoice.py
 │   ├── omnivoice_getting_started.ipynb
-│   └── README.md             # Démarrage local avec uv
-├── pyproject.toml            # Dépendances Python et index PyTorch CPU
-├── uv.lock                   # Versions des dépendances verrouillées par uv
-├── vibe_context             # Contexte de reprise de développement
+│   └── README.md            # Démarrage local avec uv
+├── pyproject.toml           # Dépendances Python et index PyTorch CPU
+├── uv.lock                  # Versions des dépendances verrouillées par uv
+├── refs/                    # Sources Anki, PDF et site (hors déploiement)
 └── LICENSE
 ```
 
 ## Données — schémas
 
 ### `vocab.json` (array d'objets)
+
 | Champ | Type   | Description                                    |
 |-------|--------|------------------------------------------------|
 | `i`   | string | Identifiant unique (ex: `alg-0008`, `dar-0038`, `b1-106`) |
@@ -78,17 +82,47 @@ darjalingo/
 | `ls`  | number | Index de leçon (0–665, 6 cartes par leçon)     |
 | `ex`  | array  | Exemples `[darija, français]` (optionnel)      |
 
+### Convention arabizi (champ `la`)
+
+Chaque fiche associe son texte arabe (`ar`) à une translittération arabizi (`la`). Convention du projet, cohérente en interne et différente des références Anki qui utilisent des diacritiques ṣ/ṭ/ḥ :
+
+| Arabe | `la` | | Arabe | `la` |
+|-------|------|---|-------|------|
+| ع | `3` | | ص | `s` |
+| ح | `7` | | ط | `t` |
+| خ | `5` | | ض | `d` |
+| ق | `9` | | ظ | `z` |
+| ش | `ch` | | voyelle longue | doublée : `aa`, `ee`, `oo`, `ii` |
+
+Règles de format :
+
+- **Pas de notation à point** (`.i`, `.at`) : les variantes de prononciation sont des fiches distinctes (id suffixe `b`, ex. `alg-0009` « wach rak » / `alg-0009b` « wach raki », champ `fr` marqué « (variante 1) » / « (variante 2) »).
+- Le pipe `|` sépare singulier|pluriel ou synonymes ; le slash `/` sépare les variantes masculin/féminin. Conventions tolérées mais à éviter pour toute nouvelle fiche.
+- Le champ `ar` reste 100 % arabe : pas de `(m)/(f)`, `/` ou latin dans ce champ.
+- Une forme canonical par mot : en cas de doute, aligner sur la fiche `alg-`.
+
 ### `audio.json`
+
 ```json
 {
-  "vocab":    { "<id>": { "file": "audio/vocab/<id>.mp3", "sha256": "...", "bytes": 0 } },
-  "alphabet": [ { "file": "audio/alphabet/letter-XX.opus", "sha256": "...", "bytes": 0 } ],
-  "grammar":    { "<id>": { "file": "audio/grammar/<id>.wav", "sha256": "...", "bytes": 0 } },
-  "conjugation": { "<id>": { "file": "audio/conjugation/<id>.wav", "sha256": "...", "bytes": 0 } }
+  "vocab":              { "<id>": { "file": "audio/vocab/<id>.mp3", "sha256": "...", "bytes": 0 } },
+  "alphabet":           [ { "file": "audio/alphabet/letter-XX.opus", "sha256": "...", "bytes": 0 } ],
+  "grammar":            { "gram-<g>-<e>": { "file": "audio/grammar/gram-<g>-<e>.mp3", "sha256": "...", "bytes": 0 } },
+  "conjugation":        { "conj-<inf>-<temps>-<i>": { "file": "audio/conjugation/conj-<inf>-<temps>-<i>.mp3", "sha256": "...", "bytes": 0 } },
+  "grammarOmnivoice":   { "<id>": { "file": "audio/grammar/<id>.wav", "sha256": "...", "bytes": 0 } },
+  "conjugationOmnivoice": { "<id>": { "file": "audio/conjugation/<id>.wav", "sha256": "...", "bytes": 0 } }
 }
 ```
 
+- `alphabet` : 28 opus d'origine, joués dans l'onglet Alphabet.
+- `vocab` : 168 entrées. Réutilisation directe autorisée par le locuteur ; **clonage de voix interdit**. Priorité de source : audio Premiers_200 > guides `refs/` > transcription. L'API TTS n'accepte **aucun** paramètre de débit (`rate`/`speed`/`instruction` refusés) : le rate se règle en post-traitement `ffmpeg atempo` depuis les bruts conservés (`/tmp/darija-refs/tts_raw/`). Les fiches sans entrée `vocab` n'ont pas de bouton 🔊 ; `playCard()` bascule sur `speak()`.
+- `grammar` et `conjugation` : 14 et 172 MP3 `develop`, conservés dans le dépôt et dans le manifeste sans être remplacés par OmniVoice. Ils restent écoutables via `controles/validation-grammar-conjugation.html`. Après le retour d'écoute, 54 fichiers ont été retouchés avec 48 synthèses Voxtral Mini TTS 3.1 (voix Maryam `voice_479`) et 6 copies de doublons. `conj-hder-future-4` conserve sa version précédente après un refus guardrail Mistral (code 1920). Le silence initial de `conj-ra7-present-0` a été réduit avec FFmpeg. `gram-3-0` utilise l'extrait Anki `Premiers_200/137`.
+- `grammarOmnivoice` et `conjugationOmnivoice` : 14 et 149 WAV joués par les boutons des onglets principaux (`GRAMMAR_OMNIVOICE_AUDIO`/`CONJUGATION_OMNIVOICE_AUDIO`). Les scripts OmniVoice modifient uniquement ces deux clés et ne touchent pas aux MP3 `develop`.
+- Dans la famille MP3 `develop`, les infinitifs `hder`, `kal`, `khedem` et `dir` sont régénérés. Les MP3 de `ra7`, `rak` et `3and` sans infinitif sont conservés selon le manifeste `develop`. Pour « être », chaque futur MP3 réutilise le `present` du même index ; `conj-rak-inf` est retiré. Les anciens futurs `ra7` et les anciennes entrées `kane` restent exclus. Ces choix ne modifient pas les textes et WAV OmniVoice affichés dans l'onglet principal.
+- Page de vérification manuelle : `controles/validation-grammar-conjugation.html`.
+
 ### `localStorage` — clé `darija-v3`
+
 Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons terminées, leçons débloquées, statistiques de pratique quotidienne. Version de contenu dans `contentV` (actuellement `2`).
 
 ## Génération audio OmniVoice
@@ -115,7 +149,7 @@ uv run python tts_generation/generer-conjugaison-omnivoice.py \
 ```
 
 - Le script Grammaire génère les items séquentiellement. Celui de Conjugaison utilise des lots de huit par défaut, avec nouvelle tentative individuelle pour les audios vides ou en échec et une durée de repli de 2 ou 3 secondes.
-- La reprise est idempotente : un fichier existant est réutilisé si son SHA-256 correspond à `data/audio.json`. `--only <id...>` limite la sélection et `--force` force sa régénération.
+- La reprise est idempotente : un fichier existant est réutilisé si son SHA-256 correspond à `data/audio.json`. `--only <id...>` limite la sélection et `--force` force sa régénération. Les entrées sont lues et écrites dans `grammarOmnivoice`/`conjugationOmnivoice`, jamais dans les groupes MP3 `develop`.
 - Pour les formes longues, utiliser des lots de 16 maximum. Ne pas lancer deux générateurs simultanément sur les mêmes fichiers.
 - Les WAV sont écrits dans `darjalingo_src/audio/grammar/` et `darjalingo_src/audio/conjugation/`. Les scripts mettent à jour `data/audio.json` avec le chemin, le SHA-256, la taille, la durée et la fréquence, puis écrivent les rapports dans `controles/`. Sous Windows, `maxRssGiB` vaut `null` car le module Unix `resource` est absent, sans empêcher la génération.
 - Conjugaison compte 149 formes uniques pour 168 cellules : les formes identiques partagent le même WAV. Le futur utilise le préfixe arabe `دوك`, correspondant à `douk`.
@@ -152,23 +186,42 @@ Le notebook anglais `tts_generation/omnivoice_getting_started.ipynb` explique l�
 
 ## Contrôle qualité
 
-Les rapports dans `controles/` documentent les vérifications automatiques :
+Les fichiers actifs dans `controles/` documentent les vérifications :
 
-- **TTS historique** : 314 correspondances textuelles validées et 380 cas à écouter sur les 694 audios natifs, hors politique des transcriptions OmniVoice (un cas signalé n'est pas nécessairement une erreur)
-- **SRS** : validation de l'algorithme de répétition espacée (intervalles `IV = [0,1,2,4,7,15,30,60]` jours)
-- Les contrôles passent sous Node avec SSR Preact et DOM simulé — **ce ne sont pas des tests sur navigateur ou appareil réel**
+- **Application et audios** : `node controles/controle-app.mjs` — contrôles de syntaxe, JSON, intégrité des 382 fichiers `develop` et des 163 WAV OmniVoice, rendu des onglets OmniVoice et exercices `develop`.
+- **SRS** : `RAPPORT-SRS.json` — validation de l’algorithme de répétition espacée (intervalles `IV = [0,1,2,4,7,15,30,60]` jours).
+- **Conjugaison develop** : `RAPPORT-CONJUGAISON-REFS.md` — audit des références et choix de transcription.
+- **Validation manuelle develop** : `controles/validation-grammar-conjugation.html` pour les MP3 conservés.
+- **Écoute OmniVoice** : `darjalingo_src/grammar-test.html` et `darjalingo_src/conjugation-test.html` pour les WAV et leurs commentaires facultatifs.
+
+Les contrôles passent sous Node avec SSR Preact et DOM simulé — **ce ne sont pas des tests sur navigateur ou appareil réel**.
 
 ## Commandes
 
 ### Visualiser localement
+
 Un serveur HTTP est requis (le double-clic sur `index.html` ne fonctionne pas à cause du fetch des JSON) :
 
 ```bash
-python3 -m http.server 8080 --directory darjalingo_src
-# puis ouvrir http://localhost:8080
+python3 -m http.server 8080 --bind 127.0.0.1 --directory darjalingo_src
+# puis ouvrir http://127.0.0.1:8080
+```
+
+Pour la page de validation Grammaire/Conjugaison, depuis la racine du dépôt :
+
+```bash
+python3 -m http.server 8081 --bind 127.0.0.1
+# puis ouvrir http://127.0.0.1:8081/controles/validation-grammar-conjugation.html
+```
+
+### Contrôles qualité
+
+```bash
+node controles/controle-app.mjs
 ```
 
 ### Déployer
+
 Déposer le dossier `darjalingo_src/` complet sur [Netlify Drop](https://app.netlify.com/drop). Ne pas déposer `index.html` seul — conserver `data/`, `vendor/`, `audio/`, `assets/` et `manifest.webmanifest` à côté.
 
 ## Contraintes
@@ -184,9 +237,13 @@ Déposer le dossier `darjalingo_src/` complet sur [Netlify Drop](https://app.net
 - **Toute transcription utilisée avec OmniVoice est valide**, actuelle ou future : conserver `textStatus: "valid"` et ne pas réclamer de validation linguistique.
 - **Toute future génération OmniVoice alterne `male` et `female` de façon équilibrée**, avec un écart maximal de 1 et persistance du genre pour les reprises.
 - **Gérer les dépendances Python avec uv** (`pyproject.toml` et `uv.lock`), sans réintroduire `pip` ou des fichiers `requirements.txt` concurrent.
+- **Toute nouvelle branche `vibe/` part de `origin/develop`**, après fetch, et non de `main`.
+- **Toute pull request issue de ces branches cible `develop`**, jamais `main`.
+- **Lors d’une fusion avec `develop`, conserver les deux familles audio** : MP3 dans `grammar`/`conjugation`, WAV dans `grammarOmnivoice`/`conjugationOmnivoice`, ainsi que les exercices `develop`.
 
 ## Limites connues
 
 - Aucun test réel sur navigateur ou téléphone physique n'a été effectué.
-- Certaines formes hors du périmètre OmniVoice restent simplifiées, avec des variantes régionales. Les transcriptions OmniVoice ne sont plus concernées par une validation linguistique.
-- Les rapports TTS historiques concernent les audios natifs, pas les transcriptions OmniVoice désormais validées.
+- Certaines formes linguistiques restent simplifiées, avec variantes régionales. Les contenus OmniVoice affichés dans les onglets sont distincts des contenus `develop` utilisés par les exercices.
+- Les transcriptions OmniVoice sont validées par décision explicite de l’utilisateur ; les MP3 et exercices `develop` sont conservés séparément.
+- Hors fichiers audio disponibles, la prononciation de repli dépend de la synthèse vocale du navigateur (voix arabe pas toujours disponible).

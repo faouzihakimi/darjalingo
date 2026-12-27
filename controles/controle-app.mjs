@@ -1,0 +1,327 @@
+#!/usr/bin/env node
+/*
+ * Contrôle qualité darjalingo — Node + jsdom.
+ * DOM SIMULÉ (jsdom) : ce ne sont PAS des tests sur navigateur ou appareil réel.
+ *
+ * Usage : node controles/controle-app.mjs
+ * Dépendance : jsdom, résolu depuis $DARIJA_DEPS_DIR (défaut : ~/.local/darjalingo-test-deps).
+ */
+import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const DEPS_DIR = process.env.DARIJA_DEPS_DIR || path.join(process.env.HOME, '.local', 'darjalingo-test-deps');
+const require = createRequire(path.join(DEPS_DIR, 'index.js'));
+const { JSDOM } = require('jsdom');
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..', 'darjalingo_src');
+
+const results = [];
+function check(name, ok, detail = '') {
+  results.push({ name, ok: !!ok, detail });
+  console.log(`${ok ? 'PASS' : 'FAIL'} — ${name}${detail ? ' — ' + detail : ''}`);
+}
+const tick = () => new Promise(r => setTimeout(r, 40));
+
+/* ---------- 1. Syntaxe ---------- */
+for (const f of ['app.js', 'bootstrap.js']) {
+  try {
+    execFileSync(process.execPath, ['--check', path.join(ROOT, f)], { stdio: 'pipe' });
+    check(`Syntaxe ${f} (node --check)`, true);
+  } catch (e) {
+    check(`Syntaxe ${f} (node --check)`, false, String(e.stderr || e.message).slice(0, 300));
+  }
+}
+
+/* ---------- 2. Données JSON ---------- */
+const read = n => JSON.parse(readFileSync(path.join(ROOT, 'data', n + '.json'), 'utf8'));
+let VOCAB, SENTENCES, UNIT_ORDER, ALPHABET, audio, grammarTest, conjugationTest;
+try {
+  VOCAB = read('vocab'); SENTENCES = read('sentences'); UNIT_ORDER = read('unit-order');
+  ALPHABET = read('alphabet'); audio = read('audio');
+  grammarTest = read('grammar-test'); conjugationTest = read('conjugation-test');
+  check('Lecture des 7 fichiers JSON', true);
+} catch (e) {
+  check('Lecture des 7 fichiers JSON', false, e.message);
+  process.exit(1);
+}
+
+// Contrôles miroir de bootstrap.js
+check('Structures de base (tableaux + audio.alphabet, audio.vocab optionnel)',
+  Array.isArray(VOCAB) && Array.isArray(SENTENCES) && Array.isArray(UNIT_ORDER) &&
+  Array.isArray(ALPHABET) && audio && Array.isArray(audio.alphabet) &&
+  (audio.vocab === undefined || typeof audio.vocab === 'object'));
+check('Identifiants de fiches uniques',
+  new Set(VOCAB.map(v => v && v.i)).size === VOCAB.length,
+  `${VOCAB.length} fiches`);
+const vocabAudio = audio.vocab && typeof audio.vocab === 'object' ? audio.vocab : {};
+const grammarOmnivoice = audio.grammarOmnivoice || {};
+const conjugationOmnivoice = audio.conjugationOmnivoice || {};
+const audioEntries = [
+  ...Object.values(vocabAudio), ...audio.alphabet,
+  ...Object.values(audio.grammar || {}), ...Object.values(audio.conjugation || {}),
+  ...Object.values(grammarOmnivoice), ...Object.values(conjugationOmnivoice)
+];
+check('Manifeste audio : motif de fichier valide (miroir bootstrap.js)',
+  audioEntries.every(e => e && typeof e.file === 'string' && /^(audio\/(vocab|alphabet|grammar|conjugation)\/)[A-Za-z0-9._-]+$/.test(e.file)));
+
+// Contrôles supplémentaires (schémas AGENTS.md)
+const themes = new Set(UNIT_ORDER);
+const badTheme = VOCAB.filter(v => !themes.has(v.th));
+check('Thèmes des fiches présents dans unit-order.json', badTheme.length === 0,
+  badTheme.length ? badTheme.slice(0, 5).map(v => v.i + ':' + v.th).join(', ') : `${VOCAB.length} fiches OK`);
+const badLs = VOCAB.filter(v => !Number.isInteger(v.ls) || v.ls < 0 || v.ls > 665);
+check('Index de leçon ls dans [0, 665]', badLs.length === 0,
+  badLs.length ? badLs.slice(0, 5).map(v => v.i).join(', ') : 'OK');
+const vocabIds = new Set(VOCAB.map(v => v.i));
+// Une lettre est valide si son renvoi v pointe vers une fiche existante,
+// ou si elle n'a pas de v et porte les champs de repli prévus par l'app (ex/la/fr) — cf. app.js : « l.v ? VOCAB.find… : l ».
+const badAlphaRef = ALPHABET.filter(a => a.v ? !vocabIds.has(a.v) : !(a.ex && a.la && a.fr));
+check('Renvois alphabet → fiches vocab (ou repli ex/la/fr prévu par l\'app)', badAlphaRef.length === 0,
+  badAlphaRef.length ? badAlphaRef.map(a => a.n).join(', ') : `${ALPHABET.length} lettres OK`);
+
+// Convention « nahder » : voyelle du préfixe, sans trait d'union (verbe parler)
+const laFields = [...VOCAB.map(v => v.la || ''), ...SENTENCES.map(s => s.d || '')];
+check('Fiches : aucune forme « h-der » (trait d\'union) restante',
+  !laFields.some(t => t.includes('h-der')));
+check('Fiches : formes « tahder » / « nahdersh » / « ahder » présentes',
+  laFields.some(t => t.includes('tahder il-ingleezeeya?')) &&
+  laFields.some(t => t.includes('nahdersh')) &&
+  laFields.some(t => t.includes('ahder bla3qel')));
+
+// Intégrité des fichiers audio (sha256 + taille) — tous les groupes
+let audioOk = 0; const audioBad = [];
+const audioGroups = { vocab: vocabAudio, alphabet: audio.alphabet, grammar: audio.grammar || {}, conjugation: audio.conjugation || {}, grammarOmnivoice, conjugationOmnivoice };
+for (const [bucket, entries] of Object.entries(audioGroups)) {
+  for (const [id, e] of Object.entries(entries)) {
+    const p = path.join(ROOT, e.file);
+    const label = bucket === 'alphabet' ? e.file : bucket + '/' + id;
+    if (!existsSync(p)) { audioBad.push(label + ' (fichier absent)'); continue; }
+    const buf = readFileSync(p);
+    const sha = createHash('sha256').update(buf).digest('hex');
+    if (sha !== e.sha256 || buf.length !== e.bytes) audioBad.push(label + ' (sha256/taille)');
+    else audioOk++;
+  }
+}
+check('Audio grammaire/conjugaison déclarés (14 + 172)',
+  Object.keys(audio.grammar || {}).length === 14 && Object.keys(audio.conjugation || {}).length === 172 &&
+  ['conj-ra7-inf', 'conj-rak-inf', 'conj-3and-inf'].every(id => !audio.conjugation?.[id] && !existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) &&
+  ['hder', 'kal', 'khedem', 'dir'].every(verb => audio.conjugation?.[`conj-${verb}-inf`] && existsSync(path.join(ROOT, 'audio/conjugation', `conj-${verb}-inf.mp3`))),
+  `${Object.keys(audio.grammar || {}).length} grammaire, ${Object.keys(audio.conjugation || {}).length} conjugaison`);
+check('Intégrité audio (sha256 + taille des fichiers)', audioBad.length === 0,
+  audioBad.length ? audioBad.slice(0, 5).join(', ') + (audioBad.length > 5 ? ` … +${audioBad.length - 5}` : '')
+    : `${audioOk} fichiers vérifiés (${Object.keys(vocabAudio).length} vocab + ${audio.alphabet.length} alphabet + ${Object.keys(audio.grammar || {}).length + Object.keys(audio.conjugation || {}).length} MP3 develop + ${Object.keys(grammarOmnivoice).length + Object.keys(conjugationOmnivoice).length} WAV OmniVoice)`);
+const requiredFutureAudioIds = ['hder', 'kal', 'khedem', 'ra7', 'dir'].flatMap(verb =>
+  Array.from({ length: 8 }, (_, i) => `conj-${verb}-future-${i}`));
+check('Audios futurs douk déclarés (40)',
+  requiredFutureAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))),
+  `${requiredFutureAudioIds.length} identifiants vérifiés`);
+const reworkedDuplicatePairs = [
+  ['conj-kal-inf', 'conj-kal-past-3'],
+  ['conj-khedem-past-0', 'conj-khedem-past-1'],
+  ['conj-khedem-inf', 'conj-khedem-past-3'],
+  ['conj-dir-past-0', 'conj-dir-past-1'],
+  ['conj-rak-present-3', 'conj-rak-future-3'],
+  ['conj-rak-present-5', 'conj-rak-future-5']
+];
+check('Audios retouchés : 6 doublons réutilisés',
+  reworkedDuplicatePairs.every(([source, copy]) => audio.conjugation?.[source] && audio.conjugation?.[copy] &&
+    audio.conjugation[source].sha256 === audio.conjugation[copy].sha256),
+  `${reworkedDuplicatePairs.length} paires vérifiées`);
+const migratedEtreAudioIds = ['past', 'present'].flatMap(tense =>
+  Array.from({ length: 8 }, (_, i) => `conj-rak-${tense}-${i}`));
+const reusedEtreAudioIds = Array.from({ length: 8 }, (_, i) => `conj-rak-future-${i}`);
+const removedEtreAudioIds = ['conj-kane-inf', ...Array.from({ length: 8 }, (_, i) => `conj-kane-future-${i}`), 'conj-rak-inf'];
+const reusedEtreAudioOk = reusedEtreAudioIds.every((id, i) =>
+  audio.conjugation?.[id]?.sha256 === audio.conjugation?.[`conj-rak-present-${i}`]?.sha256);
+check('Audios être : 16 présents, 8 futurs réutilisés et infinitif retiré',
+  migratedEtreAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) &&
+  reusedEtreAudioIds.every(id => audio.conjugation?.[id] && existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))) && reusedEtreAudioOk &&
+  removedEtreAudioIds.every(id => !audio.conjugation?.[id] && !existsSync(path.join(ROOT, 'audio/conjugation', id + '.mp3'))),
+  '16 audios passé/present présents, 8 futurs réutilisés, conj-rak-inf retiré');
+
+check('Audios OmniVoice déclarés (14 + 149) et validés',
+  Object.keys(grammarOmnivoice).length === 14 && Object.keys(conjugationOmnivoice).length === 149 &&
+  [...grammarTest.items, ...conjugationTest.items].every(item => item.textStatus === 'valid' && item.validationStatus === 'valid') &&
+  [grammarTest, conjugationTest].every(manifest => manifest.voicePolicy?.balanceScope === 'global' && Math.abs(manifest.voicePolicy.counts.male - manifest.voicePolicy.counts.female) <= 1),
+  `${Object.keys(grammarOmnivoice).length} grammaire, ${Object.keys(conjugationOmnivoice).length} conjugaison`);
+const declaredAudioFiles = new Set(audioEntries.map(entry => entry.file));
+const actualAudioFiles = [];
+function walkAudio(directory, relative = '') {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const child = relative ? `${relative}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) walkAudio(path.join(directory, entry.name), child);
+    else actualAudioFiles.push(`audio/${child}`);
+  }
+}
+walkAudio(path.join(ROOT, 'audio'));
+check('Tous les fichiers audio présents sont déclarés, sans collision de chemin',
+  actualAudioFiles.length === declaredAudioFiles.size && actualAudioFiles.every(file => declaredAudioFiles.has(file)) && declaredAudioFiles.size === audioEntries.length,
+  `${actualAudioFiles.length} fichiers présents, ${declaredAudioFiles.size} chemins déclarés`);
+
+/* ---------- 3. Rendu de l'application (jsdom, DOM simulé) ---------- */
+let dom, root;
+const played = [];
+try {
+  dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
+    url: 'http://localhost/', runScripts: 'outside-only', pretendToBeVisual: true
+  });
+  const ctx = dom.getInternalVMContext();
+  dom.window.Audio = class {
+    constructor(src) { this.src = src; this.currentTime = 0; }
+    play() { played.push(this.src); return Promise.resolve(); }
+  };
+  for (const f of ['vendor/preact.min.js', 'vendor/hooks.umd.js', 'app.js']) {
+    vm.runInContext(readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+  }
+  const ALPHABET_AUDIO = audio.alphabet.map(e => './' + e.file);
+  const AUDIO = Object.fromEntries(Object.entries(vocabAudio).map(([id, e]) => [id, './' + e.file]));
+  const GRAMMAR_AUDIO = Object.fromEntries(Object.entries(audio.grammar || {}).map(([id, e]) => [id, './' + e.file]));
+  const CONJ_AUDIO = Object.fromEntries(Object.entries(audio.conjugation || {}).map(([id, e]) => [id, './' + e.file]));
+  const GRAMMAR_OMNIVOICE_AUDIO = Object.fromEntries(grammarTest.items.map(item => [item.display, {
+    src: './' + grammarOmnivoice[item.id].file, tts: item.tts, validated: item.validationStatus === 'valid'
+  }]));
+  const CONJUGATION_OMNIVOICE_AUDIO = Object.fromEntries(conjugationTest.items.map(item => {
+    const entry = conjugationOmnivoice[item.id];
+    return [item.display, { src: entry ? './' + entry.file : null, tts: item.tts, validated: item.validationStatus === 'valid' }];
+  }));
+  dom.window.startDarija({ VOCAB, SENTENCES, UNIT_ORDER, ALPHABET, AUDIO, ALPHABET_AUDIO, GRAMMAR_AUDIO, CONJ_AUDIO, GRAMMAR_OMNIVOICE_AUDIO, CONJUGATION_OMNIVOICE_AUDIO });
+  await tick();
+  root = dom.window.document.getElementById('root');
+  check('Démarrage startDarija + rendu initial (onglet Leçons)', root.textContent.trim().length > 100,
+    `${root.textContent.trim().length} caractères rendus`);
+} catch (e) {
+  check('Démarrage startDarija + rendu initial', false, e.message);
+  finish();
+}
+
+function clickButton(label) {
+  const btn = [...root.querySelectorAll('button')].find(b => b.textContent.trim() === label);
+  if (!btn) throw new Error('Bouton introuvable : ' + label);
+  btn.click();
+}
+function selectVerb(index) {
+  const sel = root.querySelector('#verb-select');
+  if (!sel) throw new Error('Select #verb-select introuvable');
+  sel.value = String(index);
+  sel.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+}
+const text = () => root.textContent;
+
+try {
+  clickButton('Grammaire'); await tick();
+  let t = text();
+  const grammarButtons = [...root.querySelectorAll('[data-grammar-audio]')];
+  check('Grammaire OmniVoice : 14 boutons et transcriptions arabes rendus',
+    grammarButtons.length === 14 && new Set(grammarButtons.map(button => button.dataset.grammarAudio)).size === 14 && grammarTest.items.every(item => t.includes(item.tts)),
+    `${grammarButtons.length} boutons`);
+  check('Grammaire OmniVoice : page de test liée', !!root.querySelector('a[href="./grammar-test.html"]'));
+  grammarButtons[0].click(); await tick();
+  check('Grammaire OmniVoice : le bouton lit le WAV déclaré',
+    played.includes('./' + grammarOmnivoice[grammarTest.items[0].id].file), played.at(-1) || 'aucune lecture');
+  clickButton('Exercices version develop'); await tick();
+  let exercise = root.querySelector('[data-topic-exercises="grammar"]');
+  check('Exercices develop Grammaire : quiz ouvert avec 3 choix',
+    exercise && root.querySelectorAll('[data-exercise-option]').length === 3 && exercise.getAttribute('data-exercise-step') === '1');
+  async function advanceExercise() {
+    root.querySelector('[data-exercise-option]').click(); await tick();
+    clickButton('Continuer'); await tick();
+  }
+  for (let index = 0; index < 4; index += 1) await advanceExercise();
+  check('Exercices develop Grammaire : contenu develop distinct préservé',
+    root.querySelector('[data-exercise-step]')?.getAttribute('data-exercise-step') === '5' && text().includes('عندي واحد توموبيل جديد'));
+  root.querySelector('button[aria-label="Fermer les exercices"]').click(); await tick();
+
+  clickButton('Conjugaison'); await tick();
+  t = text();
+  check('Conjugaison OmniVoice : présent nhder/thder/yahder et formes féminines',
+    t.includes('nhder') && t.includes('thder') && t.includes('yhder') && t.includes('Formes au féminin') && !t.includes('nahder'));
+  check('Conjugaison OmniVoice : 11 boutons validés et 11 transcriptions dans le contexte initial',
+    root.querySelectorAll('[data-conjugation-audio][data-validation-status="valid"]').length === 11 &&
+    [...root.querySelectorAll('[data-conjugation-arabic]')].every(span => span.textContent.trim().length > 0));
+  root.querySelector('[data-conjugation-audio]').click(); await tick();
+  check('Conjugaison OmniVoice : le bouton lit le WAV déclaré',
+    played.includes('./' + conjugationOmnivoice['hder-present-nhder'].file), played.at(-1) || 'aucune lecture');
+  clickButton('Futur'); await tick();
+  t = text();
+  check('Conjugaison OmniVoice : futur douk et variantes arabes documentées',
+    t.includes('douk nhder') && t.includes('râyeh (رايح)') && t.includes('ghadi (غادي)') && t.includes('ra7 (رح)'));
+  const seenForms = new Set();
+  const arabicForms = new Map();
+  const futureForms = [];
+  let allValid = true;
+  for (let verbIndex = 0; verbIndex < 7; verbIndex += 1) {
+    selectVerb(verbIndex); await tick();
+    for (const tense of ['Passé', 'Présent', 'Futur']) {
+      clickButton(tense); await tick();
+      const buttons = [...root.querySelectorAll('[data-conjugation-audio]')];
+      buttons.forEach(button => {
+        seenForms.add(button.dataset.conjugationAudio);
+        allValid = allValid && button.dataset.validationStatus === 'valid';
+        if (tense === 'Futur') futureForms.push(button.dataset.conjugationAudio);
+      });
+      root.querySelectorAll('[data-conjugation-arabic]').forEach(span => arabicForms.set(span.dataset.conjugationArabic, span.textContent));
+    }
+  }
+  check('Conjugaison OmniVoice : 149 formes uniques sur les 21 contextes, toutes validées',
+    seenForms.size === 149 && allValid && conjugationTest.items.every(item => seenForms.has(item.display)), `${seenForms.size} formes`);
+  check('Conjugaison OmniVoice : 149 transcriptions arabes correspondant aux manifestes',
+    arabicForms.size === 149 && conjugationTest.items.every(item => arabicForms.get(item.display) === item.tts), `${arabicForms.size} transcriptions`);
+  check('Conjugaison OmniVoice : tous les futurs des 7 verbes utilisent douk',
+    futureForms.length > 0 && futureForms.every(form => form.startsWith('douk ')), `${futureForms.length} boutons de futur`);
+  clickButton('Exercices version develop'); await tick();
+  exercise = root.querySelector('[data-topic-exercises="conjugation"]');
+  check('Exercices develop Conjugaison : quiz ouvert avec 3 choix',
+    exercise && root.querySelectorAll('[data-exercise-option]').length === 3 && exercise.getAttribute('data-exercise-step') === '1');
+  for (let index = 0; index < 15; index += 1) await advanceExercise();
+  t = text();
+  check('Exercices develop Conjugaison : être utilise rak / راك, distinct du contenu OmniVoice',
+    root.querySelector('[data-exercise-step]')?.getAttribute('data-exercise-step') === '16' && t.includes('« être »') && t.includes('rak / راك'));
+  root.querySelector('button[aria-label="Fermer les exercices"]').click(); await tick();
+
+  /* --- Onglet Alphabet (préservation : repli ex/la/fr pour la lettre ظ) --- */
+  clickButton('Alphabet'); await tick();
+  t = text();
+  const letters = root.querySelectorAll('[data-letter]');
+  check('Alphabet : 28 lettres rendues', letters.length === 28, `${letters.length} lettres`);
+  check('Alphabet : lettre ظ (dha) et son exemple ظلم rendus (repli sans champ v)',
+    t.includes('ظ') && t.includes('ظلم'));
+
+  /* --- Navigateur d'unités : boutons audio conditionnels (pilote audios Anki) --- */
+  clickButton('Leçons'); await tick();
+  // Le 1er bouton « 👁 » ouvre la liste de la 1re unité (UNIT_ORDER[0] = Salutations & politesse)
+  const unitBtn = [...root.querySelectorAll('button')].find(b => b.textContent.trim() === '👁');
+  if (!unitBtn) throw new Error('Bouton « 👁 » de la 1re unité introuvable');
+  unitBtn.click(); await tick();
+  const audioBtns = [...root.querySelectorAll('button[title="Écouter"]')];
+  const expectedWithAudio = VOCAB.filter(v => v.th === UNIT_ORDER[0] && vocabAudio[v.i]).length;
+  check('UnitBrowser : boutons 🔊 uniquement sur les fiches avec audio',
+    expectedWithAudio > 0 && audioBtns.length === expectedWithAudio,
+    `${audioBtns.length} boutons pour ${expectedWithAudio} fiches avec audio dans l\'unité`);
+} catch (e) {
+  check('Parcours des onglets Grammaire/Conjugaison', false, e.message);
+}
+
+finish();
+
+function finish() {
+  const failed = results.filter(r => !r.ok);
+  const report = {
+    date: new Date().toISOString(),
+    node: process.version,
+    environnement: 'Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel',
+    total: results.length,
+    reussis: results.length - failed.length,
+    echoues: failed.length,
+    resultats: results
+  };
+  const out = path.join(HERE, 'RAPPORT-APP.json');
+  writeFileSync(out, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  console.log(`\n${report.reussis}/${report.total} contrôles réussis, ${failed.length} échec(s). Rapport : ${out}`);
+  process.exit(failed.length ? 1 : 0);
+}

@@ -215,7 +215,7 @@
     manifest.items.forEach(item => {
       if (!item.id || ids.has(item.id) || !item.display || !item.tts || !item.section) throw new Error("Exemple invalide");
       ids.add(item.id);
-      const entry = audioManifest.grammar && audioManifest.grammar[item.id];
+      const entry = audioManifest.grammarOmnivoice && audioManifest.grammarOmnivoice[item.id];
       if (!entry || !/^audio\/grammar\/[A-Za-z0-9._-]+\.wav$/.test(entry.file || "")) throw new Error(`Audio absent pour ${item.id}`);
       if (!/^[a-f0-9]{64}$/.test(entry.sha256 || "") || !Number.isInteger(entry.bytes) || entry.bytes < 1 || !Number.isFinite(entry.durationSeconds)) throw new Error(`Métadonnées audio invalides pour ${item.id}`);
     });
@@ -240,7 +240,7 @@
           status: review.status,
           comment: review.comment,
           updatedAt: review.updatedAt,
-          audio: audioManifest.grammar[item.id]
+          audio: audioManifest.grammarOmnivoice[item.id]
         };
       })
     };
@@ -299,7 +299,7 @@
       validateData();
       applyManifestValidation();
       renderGeneration();
-      records = manifest.items.map(item => createRecord(item, audioManifest.grammar[item.id]));
+      records = manifest.items.map(item => createRecord(item, audioManifest.grammarOmnivoice[item.id]));
       itemsRoot.replaceChildren(...records.map(record => record.article));
       itemsRoot.setAttribute("aria-busy", "false");
       filter.disabled = false;

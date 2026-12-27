@@ -287,7 +287,7 @@
       }
       ids.add(item.id);
       displays.add(item.display);
-      const entry = audioManifest.conjugation && audioManifest.conjugation[item.id];
+      const entry = audioManifest.conjugationOmnivoice && audioManifest.conjugationOmnivoice[item.id];
       if (entry && (!/^audio\/conjugation\/[A-Za-z0-9._-]+\.wav$/.test(entry.file || "") || !/^[a-f0-9]{64}$/.test(entry.sha256 || "") || !Number.isInteger(entry.bytes) || entry.bytes < 1 || !Number.isFinite(entry.durationSeconds))) {
         throw new Error(`Métadonnées audio invalides pour ${item.id}`);
       }
@@ -321,7 +321,7 @@
           status: review.status,
           comment: review.comment,
           updatedAt: review.updatedAt,
-          audio: (audioManifest.conjugation || {})[item.id] || null
+          audio: (audioManifest.conjugationOmnivoice || {})[item.id] || null
         };
       })
     };
@@ -371,7 +371,7 @@
       applyManifestValidation();
       renderGeneration();
       populateFilters();
-      const entries = audioManifest.conjugation || {};
+      const entries = audioManifest.conjugationOmnivoice || {};
       records = manifest.items.map(item => createRecord(item, entries[item.id]));
       itemsRoot.replaceChildren(...records.map(record => record.article));
       itemsRoot.setAttribute("aria-busy", "false");

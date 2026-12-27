@@ -51,7 +51,7 @@ uv run python tts_generation/generer-conjugaison-omnivoice.py \
 
 Existing WAV files are reused when their SHA-256 matches `darjalingo_src/data/audio.json`. Use `--only <id...>` to select items and `--force` to regenerate them. Do not run both scripts concurrently.
 
-The scripts update the project audio manifests and write reports to `controles/`. New generations and regenerations alternate `male` and `female` globally across Grammar and Conjugation, with a maximum difference of one. Existing audio remains unchanged unless explicitly regenerated.
+The scripts update the project audio manifests and write reports to `controles/`. OmniVoice entries are read and written under `grammarOmnivoice` and `conjugationOmnivoice` in `darjalingo_src/data/audio.json`; the separate `develop` MP3 groups `grammar` and `conjugation` are left unchanged. New generations and regenerations alternate `male` and `female` globally across Grammar and Conjugation, with a maximum difference of one. Existing audio remains unchanged unless explicitly regenerated.
 
 ## Files
 
