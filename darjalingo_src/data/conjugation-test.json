@@ -17,7 +17,13 @@
     "sampleRate": 24000,
     "reference": "Voix automatique OmniVoice, sans enregistrement de référence",
     "generatedAt": "2026-12-27T12:23:03.228530+00:00",
-    "note": "Échantillons à valider humainement. Les transcriptions arabes sont composées et ne sont pas encore approuvées."
+    "note": "Audios validés globalement par l’utilisateur le 2026-12-27. Les transcriptions arabes sont composées et affichées dans l’onglet ; leur validation linguistique reste distincte."
+  },
+  "validation": {
+    "summary": "149/149 validés · 0 audio à régénérer · 0 texte(s) à corriger · 0 à écouter",
+    "source": "Demande explicite de l’utilisateur (validation globale des 149 audios)",
+    "updatedAt": "2026-12-27T12:31:37.625Z",
+    "scope": "Validation des audios uniquement ; les transcriptions arabes restent composées et leur validation linguistique est distincte."
   },
   "items": [
     {
@@ -34,8 +40,10 @@
         "tu (m.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-past-hdarti",
@@ -50,8 +58,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-past-hder",
@@ -66,8 +76,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-past-hedrat",
@@ -82,8 +94,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-past-hderna",
@@ -98,8 +112,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-past-hdertu",
@@ -114,8 +130,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-past-hedru",
@@ -130,8 +148,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-present-nhder",
@@ -146,8 +166,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-present-thder",
@@ -163,8 +185,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-present-thderi",
@@ -179,8 +203,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-present-yhder",
@@ -195,8 +221,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-present-nhderu",
@@ -211,8 +239,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-present-thderu",
@@ -227,8 +257,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-present-yhderu",
@@ -243,8 +275,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-future-douk-nhder",
@@ -259,8 +293,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-future-douk-thder",
@@ -276,8 +312,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-future-douk-thderi",
@@ -292,8 +330,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-future-douk-yhder",
@@ -308,8 +348,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-future-douk-nhderu",
@@ -324,8 +366,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-future-douk-thderu",
@@ -340,8 +384,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "hder-future-douk-yhderu",
@@ -356,8 +402,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-past-klit",
@@ -373,8 +421,10 @@
         "tu (m.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-past-kliti",
@@ -389,8 +439,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-past-kal",
@@ -405,8 +457,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-past-kalat",
@@ -421,8 +475,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-past-klina",
@@ -437,8 +493,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-past-klitu",
@@ -453,8 +511,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-past-kalu",
@@ -469,8 +529,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-present-nkoul",
@@ -485,8 +547,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-present-tkoul",
@@ -502,8 +566,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-present-tkouli",
@@ -518,8 +584,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-present-ykoul",
@@ -534,8 +602,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-present-nkoulou",
@@ -550,8 +620,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-present-tkoulou",
@@ -566,8 +638,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-present-ykoulou",
@@ -582,8 +656,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-future-douk-nkoul",
@@ -598,8 +674,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-future-douk-tkoul",
@@ -615,8 +693,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-future-douk-tkouli",
@@ -631,8 +711,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-future-douk-ykoul",
@@ -647,8 +729,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-future-douk-nkoulou",
@@ -663,8 +747,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-future-douk-tkoulou",
@@ -679,8 +765,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kal-future-douk-ykoulou",
@@ -695,8 +783,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-past-khedmet",
@@ -712,8 +802,10 @@
         "tu (m.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-past-khedmeti",
@@ -728,8 +820,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-past-khedem",
@@ -744,8 +838,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-past-khedmat",
@@ -760,8 +856,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-past-khedemna",
@@ -776,8 +874,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-past-khedemtu",
@@ -792,8 +892,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-past-khedmu",
@@ -808,8 +910,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-present-nakhdem",
@@ -824,8 +928,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-present-takhdem",
@@ -841,8 +947,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-present-takhdemi",
@@ -857,8 +965,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-present-ykhdem",
@@ -873,8 +983,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-present-nakhdemu",
@@ -889,8 +1001,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-present-takhdemu",
@@ -905,8 +1019,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-present-ykhdemu",
@@ -921,8 +1037,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-future-douk-nakhdem",
@@ -937,8 +1055,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-future-douk-takhdem",
@@ -954,8 +1074,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-future-douk-takhdemi",
@@ -970,8 +1092,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-future-douk-ykhdem",
@@ -986,8 +1110,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-future-douk-nakhdemu",
@@ -1002,8 +1128,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-future-douk-takhdemu",
@@ -1018,8 +1146,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "khedem-future-douk-ykhdemu",
@@ -1034,8 +1164,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-past-ra7t",
@@ -1051,8 +1183,10 @@
         "tu (m.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-past-ra7ti",
@@ -1067,8 +1201,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-past-ra7",
@@ -1083,8 +1219,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-past-ra7at",
@@ -1099,8 +1237,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-past-ra7na",
@@ -1115,8 +1255,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-past-ra7tu",
@@ -1131,8 +1273,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-past-ra7u",
@@ -1147,8 +1291,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-present-nro7",
@@ -1163,8 +1309,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-present-tro7",
@@ -1180,8 +1328,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-present-tro7i",
@@ -1196,8 +1346,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-present-yro7",
@@ -1212,8 +1364,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-present-nro7u",
@@ -1228,8 +1382,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-present-tro7u",
@@ -1244,8 +1400,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-present-yro7u",
@@ -1260,8 +1418,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-future-douk-nro7",
@@ -1276,8 +1436,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-future-douk-tro7",
@@ -1293,8 +1455,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-future-douk-tro7i",
@@ -1309,8 +1473,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-future-douk-yro7",
@@ -1325,8 +1491,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-future-douk-nro7u",
@@ -1341,8 +1509,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-future-douk-tro7u",
@@ -1357,8 +1527,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "ra7-future-douk-yro7u",
@@ -1373,8 +1545,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-past-dert",
@@ -1390,8 +1564,10 @@
         "tu (m.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-past-derti",
@@ -1406,8 +1582,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-past-dar",
@@ -1422,8 +1600,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-past-daret",
@@ -1438,8 +1618,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-past-derna",
@@ -1454,8 +1636,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-past-dertu",
@@ -1470,8 +1654,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-past-daru",
@@ -1486,8 +1672,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-present-ndir",
@@ -1502,8 +1690,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-present-tdir",
@@ -1519,8 +1709,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-present-tdiri",
@@ -1535,8 +1727,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-present-ydir",
@@ -1551,8 +1745,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-present-ndirou",
@@ -1567,8 +1763,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-present-tdirou",
@@ -1583,8 +1781,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-present-ydirou",
@@ -1599,8 +1799,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-future-douk-ndir",
@@ -1615,8 +1817,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-future-douk-tdir",
@@ -1632,8 +1836,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-future-douk-tdiri",
@@ -1648,8 +1854,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-future-douk-ydir",
@@ -1664,8 +1872,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-future-douk-ndirou",
@@ -1680,8 +1890,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-future-douk-tdirou",
@@ -1696,8 +1908,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "dir-future-douk-ydirou",
@@ -1712,8 +1926,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-past-kount",
@@ -1729,8 +1945,10 @@
         "tu (m.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-past-kounti",
@@ -1745,8 +1963,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-past-kane",
@@ -1761,8 +1981,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-past-kanet",
@@ -1777,8 +1999,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-past-kounna",
@@ -1793,8 +2017,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-past-kountou",
@@ -1809,8 +2035,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-past-kanou",
@@ -1825,8 +2053,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-present-rani",
@@ -1841,8 +2071,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-present-rak",
@@ -1857,8 +2089,10 @@
         "tu (m.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-present-raki",
@@ -1873,8 +2107,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-present-rah",
@@ -1889,8 +2125,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-present-rahi",
@@ -1905,8 +2143,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-present-rana",
@@ -1921,8 +2161,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-present-rakoum",
@@ -1937,8 +2179,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-present-rahoum",
@@ -1953,8 +2197,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-future-douk-nkoun",
@@ -1969,8 +2215,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-future-douk-tkoun",
@@ -1986,8 +2234,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-future-douk-tkouni",
@@ -2002,8 +2252,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-future-douk-ykoun",
@@ -2018,8 +2270,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-future-douk-nkounou",
@@ -2034,8 +2288,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-future-douk-tkounou",
@@ -2050,8 +2306,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "kane-future-douk-ykounou",
@@ -2066,8 +2324,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-past-kane-3andi",
@@ -2082,8 +2342,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-past-kane-3andek",
@@ -2099,8 +2361,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-past-kane-3andou",
@@ -2115,8 +2379,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-past-kane-3andha",
@@ -2131,8 +2397,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-past-kane-3andna",
@@ -2147,8 +2415,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-past-kane-3andkoum",
@@ -2163,8 +2433,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-past-kane-3andhoum",
@@ -2179,8 +2451,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-present-3andi",
@@ -2195,8 +2469,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-present-3andek",
@@ -2212,8 +2488,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-present-3andou",
@@ -2228,8 +2506,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-present-3andha",
@@ -2244,8 +2524,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-present-3andna",
@@ -2260,8 +2542,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-present-3andkoum",
@@ -2276,8 +2560,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-present-3andhoum",
@@ -2292,8 +2578,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-future-douk-nkoun-3andi",
@@ -2308,8 +2596,10 @@
         "je"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-future-douk-tkoun-3andek",
@@ -2324,8 +2614,10 @@
         "tu (m.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-future-douk-tkouni-3andek",
@@ -2340,8 +2632,10 @@
         "tu (f.)"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-future-douk-ykoun-3andou",
@@ -2356,8 +2650,10 @@
         "il"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-future-douk-tkoun-3andha",
@@ -2372,8 +2668,10 @@
         "elle"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-future-douk-nkounou-3andna",
@@ -2388,8 +2686,10 @@
         "nous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-future-douk-tkounou-3andkoum",
@@ -2404,8 +2704,10 @@
         "vous"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     },
     {
       "id": "3and-future-douk-ykounou-3andhoum",
@@ -2420,8 +2722,10 @@
         "ils / elles"
       ],
       "textStatus": "compose",
-      "validationStatus": "pending",
-      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise."
+      "validationStatus": "valid",
+      "note": "Transcription arabe composée pour la génération ; validation par un locuteur requise.",
+      "validatedAt": "2026-12-27T12:31:37.625Z",
+      "validationSource": "Demande explicite de l’utilisateur (validation globale des 149 audios)"
     }
   ]
 }

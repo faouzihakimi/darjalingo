@@ -114,7 +114,7 @@ The script updates `data/audio.json` and writes `controles/RAPPORT-GRAMMAR-OMNIV
 
 `conjugation-test.html` provides human validation for 149 unique WAV files covering the 168 cells of the **Conjugation** tab. The audios were generated locally with OmniVoice (`arq`, 32 diffusion steps), and identical forms share the same file. Buttons in the tab are usable immediately: orange means **pending validation**, while green means **validated**.
 
-All 149 Arabic transcriptions are currently marked as composed and pending human review. The validation page provides status, verb, tense, and text filters, comments, local storage, and JSON export. The future prefix is `douk (دوك)`.
+All 149 audios were explicitly validated by the user on 2026-12-27 and are permanently playable in the **Conjugation** tab with green buttons. Every cell now displays its Arabic transcription next to the Latin transliteration, including feminine and future forms. The global audio validation is traced in `data/conjugation-test.json`; the Arabic transcriptions remain marked as composed (`textStatus: "compose"`), with linguistic review tracked separately. The validation page provides status, verb, tense, and text filters, comments, local storage, and JSON export. The future prefix is `douk (دوك)`.
 
 To regenerate the samples, install Python dependencies (`torch`, `omnivoice`, `numpy`, and `soundfile`), then run:
 

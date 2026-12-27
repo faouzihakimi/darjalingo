@@ -71,7 +71,20 @@
 
   function applyManifestValidation() {
     manifest.items.forEach(item => {
-      if (reviews[item.id] || !Object.prototype.hasOwnProperty.call(statusLabels, item.validationStatus)) return;
+      const existing = reviews[item.id];
+      const validatedAt = Date.parse(item.validatedAt || "");
+      const reviewedAt = Date.parse(existing ? existing.updatedAt || "" : "");
+      const manifestIsNewer = item.validationStatus === "valid" && Number.isFinite(validatedAt) &&
+        (!existing || !Number.isFinite(reviewedAt) || reviewedAt <= validatedAt);
+      if (manifestIsNewer) {
+        reviews[item.id] = {
+          status: "valid",
+          comment: existing ? existing.comment : "",
+          updatedAt: item.validatedAt
+        };
+        return;
+      }
+      if (existing || !Object.prototype.hasOwnProperty.call(statusLabels, item.validationStatus)) return;
       reviews[item.id] = {
         status: item.validationStatus,
         comment: "",
