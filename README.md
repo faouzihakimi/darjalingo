@@ -67,6 +67,13 @@ darjalingo/
 │   ├── audio/               # 694 native files + 163 OmniVoice WAV files
 │   └── assets/              # PWA icons and splash screens
 ├── controles/               # Quality control reports
+├── tts_generation/          # Local OmniVoice scripts and Jupyter notebook
+│   ├── generer-grammaire-omnivoice.py
+│   ├── generer-conjugaison-omnivoice.py
+│   ├── omnivoice_getting_started.ipynb
+│   └── README.md            # Local quickstart
+├── pyproject.toml           # Python dependencies and CPU package index
+├── uv.lock                  # Locked Python dependency versions
 ├── AGENTS.md                # Instructions for AI agents
 └── LICENSE
 ```
@@ -78,6 +85,7 @@ darjalingo/
 - **Storage**: `localStorage` (user progress)
 - **Audio**: MP3 files (vocabulary), Opus (alphabet), and grammar/conjugation WAV files, with fallback to browser speech synthesis
 - **Deployment**: Static, compatible with Netlify Drop, GitHub Pages, or any static file host
+- **Local generation**: [uv](https://docs.astral.sh/uv/) with `pyproject.toml` and `uv.lock`; scripts and notebook in `tts_generation/`
 
 ## Quality Control
 
@@ -102,7 +110,7 @@ Grammar and Conjugation audio is generated **locally** with [`k2-fsa/OmniVoice`]
 - Voice: the existing 163 WAV files use automatic OmniVoice voice without reference audio; future generations use balanced male/female voice design
 - Output: PCM 16-bit mono WAV at 24 kHz
 
-Python, PyTorch, OmniVoice, NumPy and SoundFile are only needed for generation. The deployed application remains fully static and needs neither Python nor a CDN. The first generation downloads the model weights from Hugging Face into the local cache.
+Python dependencies are managed exclusively with **uv** through the root `pyproject.toml` and `uv.lock`, including CPU PyTorch wheels and the Jupyter development group. They are only needed for generation. The deployed application remains fully static and needs neither Python nor a CDN. The first generation downloads the model weights from Hugging Face into the local cache.
 
 OmniVoice weights are licensed under **CC-BY-NC 4.0**. Retain attribution and check the non-commercial terms before use.
 
@@ -111,20 +119,20 @@ OmniVoice weights are licensed under **CC-BY-NC 4.0**. Retain attribution and ch
 Install the generation dependencies:
 
 ```bash
-python3 -m pip install torch omnivoice==0.2.1 numpy soundfile
+uv sync --group dev
 ```
 
 Generate the 14 Grammar examples:
 
 ```bash
-python3 controles/generer-grammaire-omnivoice.py \
+uv run python tts_generation/generer-grammaire-omnivoice.py \
   --language arq --steps 32 --seed 42 --device cpu --dtype float32 --threads 5
 ```
 
 Generate the 149 unique Conjugation forms:
 
 ```bash
-python3 controles/generer-conjugaison-omnivoice.py \
+uv run python tts_generation/generer-conjugaison-omnivoice.py \
   --language arq --steps 32 --seed 42 --device cpu --dtype float32 --threads 5 --batch-size 8
 ```
 
@@ -137,6 +145,16 @@ Both scripts resume idempotently: an existing WAV is reused when its SHA-256 mat
 - `controles/RAPPORT-GRAMMAR-OMNIVOICE.json` and `controles/RAPPORT-CONJUGATION-OMNIVOICE.json`.
 
 The 149 Conjugation WAV files cover 168 table cells because identical forms share one file. Future forms use `douk` / `دوك`.
+
+### Interactive notebook
+
+Start the English tutorial from the repository root:
+
+```bash
+uv run --group dev jupyter notebook tts_generation/omnivoice_getting_started.ipynb
+```
+
+The notebook locates the repository, configures CPU generation, loads OmniVoice, generates three Arabic examples with alternating `male`/`female` instructions, saves mono 24 kHz WAV files and plays them in Jupyter. Output defaults to `tts_generation/output/` and can be changed with `OMNIVOICE_OUTPUT_DIR`. See [`tts_generation/README.md`](tts_generation/README.md) for the complete local quickstart.
 
 ### Voice balance for future generations
 
@@ -161,7 +179,7 @@ By explicit user decision on **2026-12-27**, every transcription used with OmniV
 
 - Grammar: 14 WAV files, 811,816 bytes and 16.9 seconds of audio. Initial generation took 243.733 seconds with a measured 2.443 GiB peak.
 - Conjugation: 149 WAV files, 8,311,996 bytes and 173.03 seconds of audio. The final report measured a 2.535 GiB peak; its cumulative generation time spans several resumable attempts and is not an isolated benchmark.
-- A CPU-only machine is sufficient. Allow approximately 3 GiB of memory for the model and batches. The JSON reports contain the authoritative measurements.
+- A CPU-only machine is sufficient. Allow approximately 3 GiB of memory for the model and batches. The JSON reports contain the authoritative measurements. On Windows, `maxRssGiB` is `null` because the Unix `resource` module is unavailable; generation still works.
 
 To listen locally, run `python3 -m http.server 8080 --bind 127.0.0.1 --directory darjalingo_src` from the repository root, then open `http://127.0.0.1:8080/`. The optional review pages are `/grammar-test.html` and `/conjugation-test.html`.
 

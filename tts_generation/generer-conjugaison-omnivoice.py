@@ -5,10 +5,15 @@ import hashlib
 import importlib.metadata
 import json
 import random
-import resource
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+
+try:
+    import resource
+except ImportError:
+    resource = None
 
 import numpy as np
 import soundfile as sf
@@ -38,6 +43,16 @@ def sha256(path):
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+
+def max_rss_gib():
+    if resource is None:
+        return None
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    if sys.platform == "darwin":
+        rss /= 1024
+    return round(rss / 1024 / 1024, 3)
 
 
 def apply_text_validation_policy(manifest):
@@ -234,7 +249,7 @@ def main():
                 "errors": sum(r["status"] == "error" for r in results),
                 "audioSeconds": round(sum(r.get("durationSeconds", 0) for r in results), 3),
                 "generationSeconds": round(sum(r.get("generationSeconds", 0) for r in results), 3),
-                "maxRssGiB": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 / 1024, 3),
+                "maxRssGiB": max_rss_gib(),
                 "batchSize": args.batch_size
             },
             "textValidation": manifest["textValidation"],

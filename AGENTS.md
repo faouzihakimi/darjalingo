@@ -46,8 +46,6 @@ darjalingo/
 │   │   └── conjugation/     # 149 WAV OmniVoice
 │   └── assets/              # Icônes PWA, splash screens, logo
 ├── controles/               # Rapports de contrôle qualité (hors déploiement)
-│   ├── generer-grammaire-omnivoice.py
-│   ├── generer-conjugaison-omnivoice.py
 │   ├── RAPPORT-GRAMMAR-OMNIVOICE.json
 │   ├── RAPPORT-CONJUGATION-OMNIVOICE.json
 │   ├── RAPPORT-TTS.json     # Contrôle texte/audio (314 OK, 380 à écouter)
@@ -56,6 +54,13 @@ darjalingo/
 │   ├── build-report.json
 │   ├── LOGO-PREPARATION.json
 │   └── refine-generated-results.json
+├── tts_generation/           # Génération OmniVoice locale, scripts et notebook
+│   ├── generer-grammaire-omnivoice.py
+│   ├── generer-conjugaison-omnivoice.py
+│   ├── omnivoice_getting_started.ipynb
+│   └── README.md             # Démarrage local avec uv
+├── pyproject.toml            # Dépendances Python et index PyTorch CPU
+├── uv.lock                   # Versions des dépendances verrouillées par uv
 ├── vibe_context             # Contexte de reprise de développement
 └── LICENSE
 ```
@@ -94,26 +99,34 @@ Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons te
 - La langue est `arq` (arabe algérien), avec 32 étapes de diffusion, la graine 42, le CPU en `float32` et cinq threads par défaut. Aucun GPU n’est requis.
 - Le texte envoyé au modèle est le champ arabe `tts` de chaque item, jamais la translittération latine `display`. Les 163 WAV actuels utilisent la voix automatique, sans enregistrement de référence ; les futures générations utilisent le mode « voice design » avec alternance masculine/féminine.
 - Le résultat est un WAV PCM 16 bits, mono, 24 kHz. L’application déployée reste statique : Python et OmniVoice ne sont nécessaires qu’à la génération, pas à l’écoute.
-- Dépendances de génération : `torch`, `omnivoice==0.2.1`, `numpy` et `soundfile`. Au premier lancement, les poids sont téléchargés depuis Hugging Face et mis en cache localement.
+- Dépendances Python gérées exclusivement par **uv** dans `pyproject.toml` et `uv.lock` : `torch`/`torchaudio` 2.8.0 en wheels CPU, `omnivoice==0.2.1`, `numpy`, `soundfile`, et le groupe `dev` pour Jupyter. Au premier lancement, les poids sont téléchargés depuis Hugging Face et mis en cache localement.
 - Les poids OmniVoice sont sous **CC-BY-NC 4.0** : conserver l’attribution et vérifier les conditions non commerciales avant toute utilisation.
 
 ### Commandes
 
 ```bash
-python3 -m pip install torch omnivoice==0.2.1 numpy soundfile
+uv sync --group dev
 
-python3 controles/generer-grammaire-omnivoice.py \
+uv run python tts_generation/generer-grammaire-omnivoice.py \
   --language arq --steps 32 --seed 42 --device cpu --dtype float32 --threads 5
 
-python3 controles/generer-conjugaison-omnivoice.py \
+uv run python tts_generation/generer-conjugaison-omnivoice.py \
   --language arq --steps 32 --seed 42 --device cpu --dtype float32 --threads 5 --batch-size 8
 ```
 
 - Le script Grammaire génère les items séquentiellement. Celui de Conjugaison utilise des lots de huit par défaut, avec nouvelle tentative individuelle pour les audios vides ou en échec et une durée de repli de 2 ou 3 secondes.
 - La reprise est idempotente : un fichier existant est réutilisé si son SHA-256 correspond à `data/audio.json`. `--only <id...>` limite la sélection et `--force` force sa régénération.
 - Pour les formes longues, utiliser des lots de 16 maximum. Ne pas lancer deux générateurs simultanément sur les mêmes fichiers.
-- Les WAV sont écrits dans `darjalingo_src/audio/grammar/` et `darjalingo_src/audio/conjugation/`. Les scripts mettent à jour `data/audio.json` avec le chemin, le SHA-256, la taille, la durée et la fréquence, puis écrivent les rapports dans `controles/`.
+- Les WAV sont écrits dans `darjalingo_src/audio/grammar/` et `darjalingo_src/audio/conjugation/`. Les scripts mettent à jour `data/audio.json` avec le chemin, le SHA-256, la taille, la durée et la fréquence, puis écrivent les rapports dans `controles/`. Sous Windows, `maxRssGiB` vaut `null` car le module Unix `resource` est absent, sans empêcher la génération.
 - Conjugaison compte 149 formes uniques pour 168 cellules : les formes identiques partagent le même WAV. Le futur utilise le préfixe arabe `دوك`, correspondant à `douk`.
+
+### Notebook interactif
+
+```bash
+uv run --group dev jupyter notebook tts_generation/omnivoice_getting_started.ipynb
+```
+
+Le notebook anglais `tts_generation/omnivoice_getting_started.ipynb` explique l’installation uv, la localisation du dépôt, le chargement du modèle, les paramètres CPU, trois exemples arabes avec alternance `male`/`female`, la sauvegarde et l’écoute WAV. Sa sortie par défaut est `tts_generation/output/`, modifiable avec `OMNIVOICE_OUTPUT_DIR`. Le guide `tts_generation/README.md` donne le démarrage rapide local.
 
 ### Alternance des voix — futures générations
 
@@ -170,6 +183,7 @@ Déposer le dossier `darjalingo_src/` complet sur [Netlify Drop](https://app.net
 - Tout nouveau fichier audio doit être déclaré dans `data/audio.json` avec son sha256 et sa taille.
 - **Toute transcription utilisée avec OmniVoice est valide**, actuelle ou future : conserver `textStatus: "valid"` et ne pas réclamer de validation linguistique.
 - **Toute future génération OmniVoice alterne `male` et `female` de façon équilibrée**, avec un écart maximal de 1 et persistance du genre pour les reprises.
+- **Gérer les dépendances Python avec uv** (`pyproject.toml` et `uv.lock`), sans réintroduire `pip` ou des fichiers `requirements.txt` concurrent.
 
 ## Limites connues
 
