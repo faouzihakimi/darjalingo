@@ -1,5 +1,5 @@
 window.startDarija=function(data){
-const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET}=data;
+const{VOCAB,SENTENCES,AUDIO,ALPHABET_AUDIO,UNIT_ORDER,ALPHABET,GRAMMAR_AUDIO={},CONJUGATION_AUDIO={}}=data;
 function createElement(type,props,...children){
 if(props&&typeof type==="string"){
 props=Object.assign({},props);
@@ -190,6 +190,40 @@ const playback=el.play();
 if(playback&&playback.catch)playback.catch(fallback);
 return true;
 }catch(e){return fallback();}
+}
+function playGrammar(text,onError){
+const sample=GRAMMAR_AUDIO[text];
+if(!sample||!sample.validated||!sample.src)return false;
+const key="grammar:"+text;
+try{
+const el=audioCache[key]||(audioCache[key]=new Audio(audioUrl(sample.src)));
+el.currentTime=0;
+const playback=el.play();
+if(playback&&playback.catch)playback.catch(()=>{
+if(!speak(sample.tts)&&onError)onError();
+});
+return true;
+}catch(e){}
+const ok=speak(sample.tts);
+if(!ok&&onError)onError();
+return ok;
+}
+function playConjugation(text,onError){
+const sample=CONJUGATION_AUDIO[text];
+if(!sample||!sample.src)return false;
+const key="conjugation:"+text;
+try{
+const el=audioCache[key]||(audioCache[key]=new Audio(audioUrl(sample.src)));
+el.currentTime=0;
+const playback=el.play();
+if(playback&&playback.catch)playback.catch(()=>{
+if(!speak(sample.tts)&&onError)onError();
+});
+return true;
+}catch(e){}
+const ok=speak(sample.tts);
+if(!ok&&onError)onError();
+return ok;
 }
 function speak(text){
 try{
@@ -561,13 +595,28 @@ return(
 React.createElement("main",{"className":"max-w-xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Révisions"),React.createElement("p",{"className":"text-sm text-stone-500"},"Basé sur un système de révisions espacées : les fiches difficiles reviennent plus souvent, les fiches bien maîtrisées plus rarement.")),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5 text-center"},React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(due)),React.createElement("div",{"className":"text-xs text-stone-500"},"à revoir")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(strong)),React.createElement("div",{"className":"text-xs text-stone-500"},"acquises")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(practice.streak)),React.createElement("div",{"className":"text-xs text-stone-500"},"jours de suite"))),React.createElement("button",{"disabled":(!due),"onClick":(()=>go({type:"lesson",lesson:-1,mode:"review"})),"className":("w-full rounded-2xl border-2 border-b-4 p-4 text-lg font-extrabold "+(due?"bg-[#ddf4ff] border-[#84d8ff] text-[#1499d6]":"bg-stone-100 border-stone-200 text-stone-400"))},(due?"Commencer la révision":"Aucune fiche due aujourd’hui")),React.createElement("section",{"className":"mt-6 rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"font-extrabold mb-2"},"Comment ça marche ?"),React.createElement("p",{"className":"text-sm text-stone-600"},"Chaque réponse ajuste le prochain rappel. Les fiches difficiles reviennent plus souvent, les fiches acquises plus tard.")))
 );
 }
+function GrammarExample({darija,french}){
+const sample=GRAMMAR_AUDIO[darija];
+const available=sample&&sample.validated&&sample.src;
+return(
+React.createElement("div",{"className":"rounded-xl bg-stone-50 p-3 flex items-center justify-between gap-3"},React.createElement("div",null,React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"className":"text-sm text-stone-500"},(french))),available?React.createElement("button",{"type":"button","onClick":(()=>playGrammar(darija)),"className":"rounded-xl border-2 border-stone-200 bg-white p-3 text-xl","aria-label":("Écouter "+darija),"data-grammar-audio":(darija),"style":({minWidth:"44px",minHeight:"44px"})},"🔊"):sample?React.createElement("span",{"className":"text-xs text-stone-400","data-grammar-pending":(darija)},"En validation"):null)
+);
+}
 function Grammar(){
 return(
 React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Grammaire de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Repères essentiels en arabe algérien translittéré.")),React.createElement("div",{"className":"grid gap-4"},(GRAMMAR.map(g=>(
 React.createElement("section",{"key":(g.t),"className":"rounded-2xl border-2 border-stone-200 p-4"},React.createElement("h2",{"className":"text-lg font-extrabold mb-2"},(g.t)),React.createElement("p",{"className":"text-sm text-stone-600 mb-3"},(g.d)),React.createElement("div",{"className":"grid gap-2"},(g.e.map(([darija,french])=>(
-React.createElement("div",{"key":(darija),"className":"rounded-xl bg-stone-50 p-3"},React.createElement("div",{"className":"font-extrabold"},(darija)),React.createElement("div",{"className":"text-sm text-stone-500"},(french)))
+React.createElement(GrammarExample,{"key":(darija),"darija":(darija),"french":(french)})
 )))))
-)))),React.createElement("p",{"className":"mt-5 text-xs text-stone-400"},"Repères simplifiés. Les formes varient selon les régions ; les entrées marquées « à valider » dans les leçons restent à confirmer par un locuteur algérien."))
+)))),React.createElement("a",{"href":"./grammar-test.html","className":"mt-5 block rounded-2xl border-2 border-[#84d8ff] bg-[#ddf4ff] p-3 text-center text-sm font-extrabold text-[#1499d6]"},"Bilan et nouvelle écoute OmniVoice"),React.createElement("p",{"className":"mt-5 text-xs text-stone-400"},"Repères simplifiés. Les formes varient selon les régions ; les entrées marquées « à valider » dans les leçons restent à confirmer par un locuteur algérien."))
+);
+}
+function ConjugationForm({pronoun,form,feminine}){
+const sample=CONJUGATION_AUDIO[form];
+const available=sample&&sample.src;
+const validated=sample&&sample.validated;
+return(
+React.createElement("div",{"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"shrink-0 text-sm text-stone-500"},(pronoun)),React.createElement("div",{"className":"flex min-w-0 items-center justify-end gap-2"},React.createElement("div",{"className":"min-w-0 text-end"},React.createElement("span",{"className":"block text-lg font-extrabold","data-feminine-form":feminine?pronoun:undefined},(form)),React.createElement("span",{"dir":"rtl","lang":"ar-DZ","className":"mt-1 block text-xl text-stone-600","data-conjugation-arabic":(form)},sample?sample.tts:"")),available?React.createElement("button",{"type":"button","onClick":(()=>playConjugation(form)),"className":"shrink-0 rounded-xl border-2 bg-white p-2 text-lg","aria-label":("Écouter "+form+(validated?"":" (audio à valider)")),"title":validated?"Audio validé":"Audio à valider","data-conjugation-audio":(form),"data-validation-status":validated?"valid":"pending","style":({minWidth:"44px",minHeight:"44px",borderColor:validated?"#a5ed6a":"#ffc7a8"})},"🔊"):sample?React.createElement("span",{"className":"text-xs text-stone-400","data-conjugation-pending":(form)},"Audio en cours"):null))
 );
 }
 function Conjugation(){
@@ -575,14 +624,14 @@ const [verbIndex,setVerbIndex]=useState(0);
 const [tense,setTense]=useState("present");
 const verb=VERBS[verbIndex];
 const baseForms=verb[tense]||verb.present;
-const forms=tense==="future"?baseForms.map(x=>"ra7 "+x):baseForms;
+const forms=tense==="future"?baseForms.map(x=>"douk "+x):baseForms;
 return(
-React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Conjugaison de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Passé, présent et futur : cinq verbes d’action, être et avoir.")),React.createElement("section",{"className":"mb-5 rounded-2xl bg-stone-50 p-4"},React.createElement("p",{"className":"text-sm text-stone-600"},"Présent et futur partagent l’inaccompli pour les verbes d’action. Dans cet onglet, le futur est écrit en entier avec ra7 devant le verbe : ra7 nkoul, ra7 tkoul. Ghadi peut remplacer ra7 dans l’Ouest, et ghedwa précise « demain »."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Faire utilise dir à l’inaccompli et dar à l’accompli. Tdir peut aussi être prononcé ddir selon les régions."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Imparfait : kane conjugué + verbe à l’inaccompli. Être utilise kane au passé et koun au futur. Avoir place kane au passé, ou koun conjugué au futur, devant 3and conjugué."),React.createElement("p",{"className":"mt-3 text-xs text-stone-400"},"Formes simplifiées en translittération. Variantes régionales possibles ; validation par un locuteur algérien recommandée.")),React.createElement("label",{"className":"block mb-4 text-sm font-extrabold","htmlFor":"verb-select"},"Verbe"),React.createElement("select",{"id":"verb-select","value":(verbIndex),"onChange":(e=>setVerbIndex(Number(e.target.value))),"className":"w-full mb-4 rounded-2xl border-2 border-stone-300 bg-white p-3 outline-none focus:border-[#1cb0f6]"},(VERBS.map((v,i)=>React.createElement("option",{"key":(v.inf),"value":(i)},(v.label)," · ",(v.inf))))),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5","role":"group","aria-label":"Temps"},(TENSES.map(([id,label])=>(
+React.createElement("main",{"className":"max-w-2xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"py-5"},React.createElement("h1",{"className":"text-2xl font-extrabold"},"Conjugaison de base"),React.createElement("p",{"className":"text-sm text-stone-500"},"Passé, présent et futur : cinq verbes d’action, être et avoir.")),React.createElement("a",{"href":"./conjugation-test.html","className":"mb-5 block rounded-2xl border-2 border-[#84d8ff] bg-[#ddf4ff] p-3 text-center text-sm font-extrabold text-[#1499d6]"},"Page de test et bilan audio OmniVoice"),React.createElement("section",{"className":"mb-5 rounded-2xl bg-stone-50 p-4"},React.createElement("p",{"className":"text-sm text-stone-600"},"Présent et futur partagent l’inaccompli pour les verbes d’action. Dans cet onglet, le futur est écrit avec douk (دوك) devant le verbe : douk nkoul (دوك نقول), douk tkoul (دوك تقول). Les variantes râyeh (رايح), ghadi (غادي) et ra7 (رح) existent également ; ghadi est notamment utilisée dans l’Ouest. Ghedwa (غدوة) précise « demain »."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Faire utilise dir à l’inaccompli et dar à l’accompli. Tdir peut aussi être prononcé ddir selon les régions."),React.createElement("p",{"className":"mt-2 text-sm text-stone-600"},"Imparfait : kane conjugué + verbe à l’inaccompli. Être utilise kane au passé et koun au futur. Avoir place kane au passé, ou koun conjugué au futur, devant 3and conjugué."),React.createElement("p",{"className":"mt-3 text-xs text-stone-400"},"Formes simplifiées en translittération et en arabe. Variantes régionales possibles ; transcriptions OmniVoice validées par l’utilisateur, sans validation linguistique supplémentaire."),React.createElement("p",{"className":"mt-2 text-xs text-stone-500"},"Audio OmniVoice : bouton vert = validé, bouton orange = à valider. Les 149 audios actuels sont validés.")),React.createElement("label",{"className":"block mb-4 text-sm font-extrabold","htmlFor":"verb-select"},"Verbe"),React.createElement("select",{"id":"verb-select","value":(verbIndex),"onChange":(e=>setVerbIndex(Number(e.target.value))),"className":"w-full mb-4 rounded-2xl border-2 border-stone-300 bg-white p-3 outline-none focus:border-[#1cb0f6]"},(VERBS.map((v,i)=>React.createElement("option",{"key":(v.inf),"value":(i)},(v.label)," · ",(v.inf))))),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-5","role":"group","aria-label":"Temps"},(TENSES.map(([id,label])=>(
 React.createElement("button",{"key":(id),"type":"button","onClick":(()=>setTense(id)),"aria-pressed":(tense===id),"className":("rounded-xl border-2 p-3 font-extrabold "+(tense===id?"bg-[#ddf4ff] border-[#1cb0f6] text-[#1499d6]":"border-stone-200 text-stone-500"))},(label))
 )))),React.createElement("section",{"className":"rounded-2xl border-2 border-stone-200 overflow-hidden"},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("span",{"dir":"rtl","lang":"ar","className":"text-2xl font-extrabold ml-2"},(verb.ar)),React.createElement("span",{"className":"font-extrabold"},(verb.inf)),React.createElement("span",{"className":"text-sm text-stone-500"}," · ",(verb.label))),React.createElement("div",null,(PRONOUNS.map((pronoun,i)=>(
-React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("span",{"className":"text-lg font-extrabold text-end"},(forms[i])))
+React.createElement(ConjugationForm,{"key":(pronoun),"pronoun":(pronoun),"form":(forms[i])})
 ))))),React.createElement("section",{"className":"mt-5 rounded-2xl border-2 border-stone-200 overflow-hidden","data-feminine-forms":true},React.createElement("div",{"className":"bg-stone-50 p-4 border-b-2 border-stone-200"},React.createElement("h2",{"className":"text-lg font-extrabold"},"Formes au féminin")),React.createElement("div",null,([[2,"tu (f.)"],[4,"elle"],[7,"elles"]].map(([index,pronoun])=>(
-React.createElement("div",{"key":(pronoun),"className":"flex items-center justify-between gap-4 px-4 py-3 border-b border-stone-100 last:border-b-0"},React.createElement("span",{"className":"text-sm text-stone-500"},(pronoun)),React.createElement("span",{"className":"text-lg font-extrabold text-end","data-feminine-form":(pronoun)},(forms[index])))
+React.createElement(ConjugationForm,{"key":(pronoun),"pronoun":(pronoun),"form":(forms[index]),"feminine":true})
 )))),React.createElement("p",{"className":"bg-stone-50 px-4 py-3 text-xs text-stone-500"},"Je, nous et vous utilisent la même forme verbale qu’au masculin. La forme de « elles » est identique à celle de « ils ».")))
 );
 }
