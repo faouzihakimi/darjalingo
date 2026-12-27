@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-27T14:55:22.187Z",
+  "date": "2026-12-27T15:13:54.696Z",
   "node": "v22.24.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 36,
-  "reussis": 36,
+  "total": 42,
+  "reussis": 42,
   "echoues": 0,
   "resultats": [
     {
@@ -62,6 +62,11 @@
       "detail": ""
     },
     {
+      "name": "Leçons manger : présent nakoul/ناكل corrigé, anciennes translittérations absentes et passé préservé",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "Audio grammaire/conjugaison déclarés (14 + 172)",
       "ok": true,
       "detail": "14 grammaire, 172 conjugaison"
@@ -87,9 +92,14 @@
       "detail": "16 audios passé/present présents, 8 futurs réutilisés, conj-rak-inf retiré"
     },
     {
-      "name": "Audios OmniVoice déclarés (14 + 149) et validés",
+      "name": "Audios OmniVoice déclarés (14 + 149) : 135 validés et 14 manger à réécouter",
       "ok": true,
       "detail": "14 grammaire, 149 conjugaison"
+    },
+    {
+      "name": "Correction manger : 14 régénérations design avec 7 voix male et 7 female",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "Tous les fichiers audio présents sont déclarés, sans collision de chemin",
@@ -147,7 +157,7 @@
       "detail": ""
     },
     {
-      "name": "Conjugaison OmniVoice : 149 formes uniques sur les 21 contextes, toutes validées",
+      "name": "Conjugaison OmniVoice : 149 formes uniques sur les 21 contextes, statuts conformes",
       "ok": true,
       "detail": "149 formes"
     },
@@ -160,6 +170,26 @@
       "name": "Conjugaison OmniVoice : tous les futurs des 7 verbes utilisent douk",
       "ok": true,
       "detail": "77 boutons de futur"
+    },
+    {
+      "name": "Manger OmniVoice : infinitif nakoul/ناكل et présent takoul/yakoul, boutons à réécouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Manger OmniVoice : nakoul lit le WAV régénéré au bon identifiant stable",
+      "ok": true,
+      "detail": "./audio/conjugation/kal-present-nkoul.wav"
+    },
+    {
+      "name": "Manger OmniVoice : futur douk nakoul/دوك ناكل, boutons à réécouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Manger OmniVoice : passé klit/kal inchangé et toujours validé",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "Exercices develop Conjugaison : quiz ouvert avec 3 choix",

@@ -2216,100 +2216,100 @@
     },
     "kal-present-nkoul": {
       "file": "audio/conjugation/kal-present-nkoul.wav",
-      "sha256": "96bd1200fe0418a904c0d87cb6301355000419ae7c5c9dce99b45594f395857e",
-      "bytes": 45164,
-      "durationSeconds": 0.94,
+      "sha256": "27e3ad759dbe449f25d5d1a8d5a67bbb36b27aa08b8783065d9307f1dd817343",
+      "bytes": 40844,
+      "durationSeconds": 0.85,
       "sampleRate": 24000
     },
     "kal-present-tkoul": {
       "file": "audio/conjugation/kal-present-tkoul.wav",
-      "sha256": "0439652508b753edcad1b5c23069ed75c6cedfd05c5ca74930fe698d958df9cb",
-      "bytes": 46124,
-      "durationSeconds": 0.96,
+      "sha256": "58216487e6a9d8350bdc9e1b0d6e8f9c779cba417fea35ec1f1d5541b488b556",
+      "bytes": 58124,
+      "durationSeconds": 1.21,
       "sampleRate": 24000
     },
     "kal-present-tkouli": {
       "file": "audio/conjugation/kal-present-tkouli.wav",
-      "sha256": "38dd2039c4b1e446182928bf7c12f7bfe96888c3bac73375c9d37fc5ec12f993",
-      "bytes": 52844,
-      "durationSeconds": 1.1,
+      "sha256": "b638a2e83a6ee1721895bacefa8368ae235255a2e497b03e29fb21b8c3fb587b",
+      "bytes": 46124,
+      "durationSeconds": 0.96,
       "sampleRate": 24000
     },
     "kal-present-ykoul": {
       "file": "audio/conjugation/kal-present-ykoul.wav",
-      "sha256": "28ee32a5ccfc932dfff9a92925d9ef0341433e07fe27057934e8c5da19767c23",
-      "bytes": 44684,
-      "durationSeconds": 0.93,
+      "sha256": "3277a40d1054101b6a0d4a33e1bd0e4088b74f716eef7253974235c4d72ec94c",
+      "bytes": 55244,
+      "durationSeconds": 1.15,
       "sampleRate": 24000
     },
     "kal-present-nkoulou": {
       "file": "audio/conjugation/kal-present-nkoulou.wav",
-      "sha256": "f60cf32d7cbc6250356c9fdd7c0c79a8e82184d8854edfa06f50db9e013fc3fa",
-      "bytes": 56684,
-      "durationSeconds": 1.18,
+      "sha256": "57091663687182cc418ba8ed905f8f7dfc482c819950195866099f8e1583221e",
+      "bytes": 45644,
+      "durationSeconds": 0.95,
       "sampleRate": 24000
     },
     "kal-present-tkoulou": {
       "file": "audio/conjugation/kal-present-tkoulou.wav",
-      "sha256": "6a8b93bb18b63e5253eb871aa57fdba0959188f1474955215a9007371992f857",
-      "bytes": 62444,
-      "durationSeconds": 1.3,
+      "sha256": "e5d9a753b219c4be07bcbb5bb75824493f33c26c8f34557999f6f770d3eae8fa",
+      "bytes": 45164,
+      "durationSeconds": 0.94,
       "sampleRate": 24000
     },
     "kal-present-ykoulou": {
       "file": "audio/conjugation/kal-present-ykoulou.wav",
-      "sha256": "540d5a1d8e87ab1e6918c2bd3292485c87ca67b15328a7d540cb121c2a4337ea",
-      "bytes": 57644,
-      "durationSeconds": 1.2,
+      "sha256": "055dba7187c3021830b7c7e39d0cbff3c3aa85f3509fd532d0e58da52ca81bab",
+      "bytes": 64844,
+      "durationSeconds": 1.35,
       "sampleRate": 24000
     },
     "kal-future-douk-nkoul": {
       "file": "audio/conjugation/kal-future-douk-nkoul.wav",
-      "sha256": "dc43c3fa707fd63202fb0874f9ebc54e7a8961e80c6b92ae5c2cab1404f6bb0f",
-      "bytes": 59084,
-      "durationSeconds": 1.23,
+      "sha256": "03498e67851d282fb72dd7928476272afc9852c17db92658815fffd7663cf53c",
+      "bytes": 73964,
+      "durationSeconds": 1.54,
       "sampleRate": 24000
     },
     "kal-future-douk-tkoul": {
       "file": "audio/conjugation/kal-future-douk-tkoul.wav",
-      "sha256": "b4281af57be5e6470ebcbaf0ba253e2049d0cb0f1b2b87402fd99d6b0984ad4a",
-      "bytes": 69644,
-      "durationSeconds": 1.45,
+      "sha256": "cbcef0f53288022e3682be9abef6ba9b17a901b3fc3b571b2bacc86a60d004fc",
+      "bytes": 58124,
+      "durationSeconds": 1.21,
       "sampleRate": 24000
     },
     "kal-future-douk-tkouli": {
       "file": "audio/conjugation/kal-future-douk-tkouli.wav",
-      "sha256": "cc7767d1012f83c8fa5a379937b857be639fad0bc75ffe455545416e2a226a59",
-      "bytes": 57164,
-      "durationSeconds": 1.19,
+      "sha256": "e02e49547648894c46c9238f140bef80aa8817d634c6f72ca4bd4d222393f6c8",
+      "bytes": 51404,
+      "durationSeconds": 1.07,
       "sampleRate": 24000
     },
     "kal-future-douk-ykoul": {
       "file": "audio/conjugation/kal-future-douk-ykoul.wav",
-      "sha256": "bfdbb943545f299008f21c9e8fc4d4161f3bebceaf6e68550ae93d8be3670734",
-      "bytes": 66284,
-      "durationSeconds": 1.38,
+      "sha256": "9e4a630502cfe8d824587c65825c2b991966f7265576804efbbd9888a82ddc41",
+      "bytes": 60044,
+      "durationSeconds": 1.25,
       "sampleRate": 24000
     },
     "kal-future-douk-nkoulou": {
       "file": "audio/conjugation/kal-future-douk-nkoulou.wav",
-      "sha256": "f25348fad729a1a25761f8be4629ced9f7ac4d25ff6a826b528d29a5bb10e545",
-      "bytes": 49484,
-      "durationSeconds": 1.03,
+      "sha256": "6f3953388a73c5fa29468c8127c649f6d843c92e83c3bf77cb97c8240381b4e7",
+      "bytes": 59564,
+      "durationSeconds": 1.24,
       "sampleRate": 24000
     },
     "kal-future-douk-tkoulou": {
       "file": "audio/conjugation/kal-future-douk-tkoulou.wav",
-      "sha256": "208186c9cb16f664179f9a8cd782cba0e272e4d30c38e3b5b1fa8f11070d90ab",
-      "bytes": 61484,
-      "durationSeconds": 1.28,
+      "sha256": "ea627bbfbeacc3a5ea5f62e6ff1abcd9f4027d3831ff7e39fd5c1d35bc48b904",
+      "bytes": 53804,
+      "durationSeconds": 1.12,
       "sampleRate": 24000
     },
     "kal-future-douk-ykoulou": {
       "file": "audio/conjugation/kal-future-douk-ykoulou.wav",
-      "sha256": "e3fe8dde0b97f7de66bfbe6756c3aa47da77ab02925c109cce0d3c97fee2b497",
-      "bytes": 62444,
-      "durationSeconds": 1.3,
+      "sha256": "bb7c13f3a43ab817534b531cab0036896287248706177b066d91b0e5d20fd04d",
+      "bytes": 84524,
+      "durationSeconds": 1.76,
       "sampleRate": 24000
     },
     "khedem-past-khedmet": {
