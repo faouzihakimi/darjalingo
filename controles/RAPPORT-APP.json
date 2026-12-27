@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-27T17:00:19.794Z",
+  "date": "2026-12-27T17:01:42.440Z",
   "node": "v22.24.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 52,
-  "reussis": 52,
+  "total": 54,
+  "reussis": 54,
   "echoues": 0,
   "resultats": [
     {
@@ -29,7 +29,7 @@
     {
       "name": "Identifiants de fiches uniques",
       "ok": true,
-      "detail": "664 fiches"
+      "detail": "665 fiches"
     },
     {
       "name": "Manifeste audio : motif de fichier valide (miroir bootstrap.js)",
@@ -39,7 +39,7 @@
     {
       "name": "Thèmes des fiches présents dans unit-order.json",
       "ok": true,
-      "detail": "664 fiches OK"
+      "detail": "665 fiches OK"
     },
     {
       "name": "Index de leçon ls dans [0, 665]",
@@ -58,6 +58,11 @@
     },
     {
       "name": "Fiches : formes « tahder » / « nahdersh » / « ahder » présentes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Leçon Verbes & actions : arwa7/أرواح « viens » ajouté sans renuméroter les fiches",
       "ok": true,
       "detail": ""
     },
@@ -265,6 +270,11 @@
       "name": "UnitBrowser : boutons 🔊 uniquement sur les fiches avec audio",
       "ok": true,
       "detail": "43 boutons pour 43 fiches avec audio dans l'unité"
+    },
+    {
+      "name": "UnitBrowser Verbes & actions : arwa7, son sens et son exemple sont rendus",
+      "ok": true,
+      "detail": ""
     }
   ]
 }

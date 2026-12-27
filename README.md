@@ -6,7 +6,7 @@ Static web app for learning Algerian Arabic (darija) for French speakers.
 
 ## Features
 
-- **664 vocabulary cards** organized into 12 thematic units and 111 lessons
+- **665 vocabulary cards** organized into 12 thematic units and 111 lessons
 - **116 useful phrases** with translations and transliterations
 - **28 letters** of the Arabic alphabet with audio
 - **585 audio files**: 382 `develop` files (vocabulary, alphabet, grammar and conjugation MP3/Opus) plus 203 OmniVoice WAV files (14 grammar examples and 189 unique conjugation forms)
@@ -25,7 +25,7 @@ Static web app for learning Algerian Arabic (darija) for French speakers.
 | **Reviews** | Spaced repetition of due cards, with difficulty rating |
 | **Alphabet** | The 28 Arabic letters with audio pronunciation |
 | **Grammar** | 14 OmniVoice examples with Arabic transcriptions and WAV playback; `develop` exercises remain available separately |
-| **Conjugation** | OmniVoice tables for 9 verbs × 3 tenses, Arabic transcriptions and 189 WAV files covering 216 cells; 40 new « dire »/« venir » audios await listening; `develop` exercises remain available separately |
+| **Conjugation** | OmniVoice tables for 9 verbs × 3 tenses, Arabic transcriptions and 189 WAV files covering 216 cells; 54 regenerated or new audios await listening; `develop` exercises remain available separately |
 
 ## Usage
 

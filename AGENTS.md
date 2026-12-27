@@ -4,7 +4,7 @@
 
 **darjalingo** est une application Web statique d'apprentissage de l'arabe algérien (darija) pour francophones. Elle fonctionne entièrement côté client, sans backend, sans CDN et sans build requis au déploiement.
 
-- **Contenu** : 664 fiches de vocabulaire, 116 phrases, 28 lettres, 111 leçons et 585 fichiers audio : 382 fichiers `develop` (28 alphabet + 168 vocab + 14 grammaire MP3 + 172 conjugaison MP3) et 203 WAV OmniVoice (14 grammaire + 189 conjugaison)
+- **Contenu** : 665 fiches de vocabulaire, 116 phrases, 28 lettres, 111 leçons et 585 fichiers audio : 382 fichiers `develop` (28 alphabet + 168 vocab + 14 grammaire MP3 + 172 conjugaison MP3) et 203 WAV OmniVoice (14 grammaire + 189 conjugaison)
 - **Onglets** : Leçons, Révisions, Alphabet, Grammaire, Conjugaison
 - **Déploiement** : dépôt du dossier `darjalingo_src/` complet sur Netlify Drop (chemins relatifs)
 
@@ -31,7 +31,7 @@ darjalingo/
 │   ├── styles.css           # Styles (minifiés)
 │   ├── manifest.webmanifest # PWA manifest
 │   ├── data/
-│   │   ├── vocab.json       # 664 fiches (i, fr, ar, la, th, ex, ls)
+│   │   ├── vocab.json       # 665 fiches (i, fr, ar, la, th, ex, ls)
 │   │   ├── sentences.json   # 116 phrases
 │   │   ├── alphabet.json    # 28 lettres
 │   │   ├── unit-order.json  # Ordre des 12 unités thématiques

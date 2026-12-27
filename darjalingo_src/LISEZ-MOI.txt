@@ -4,7 +4,7 @@ Décompresser l'archive, puis déposer le dossier darjalingo_src complet sur Net
 Ne pas déposer index.html seul. Conserver data, vendor, audio, assets et manifest.webmanifest avec index.html.
 Aucun build, aucun compte API et aucun CDN ne sont requis.
 
-Contenu : 664 fiches, 116 phrases, 28 lettres et 585 fichiers audio : 382 fichiers develop (168 vocab + 28 alphabet + 14 grammaire MP3 + 172 conjugaison MP3) et 203 WAV OmniVoice (14 grammaire + 189 conjugaison).
+Contenu : 665 fiches, 116 phrases, 28 lettres et 585 fichiers audio : 382 fichiers develop (168 vocab + 28 alphabet + 14 grammaire MP3 + 172 conjugaison MP3) et 203 WAV OmniVoice (14 grammaire + 189 conjugaison).
 La progression utilise la clé locale darija-v3 et reste dans le navigateur.
 
 Onglets Grammaire et Conjugaison : les textes, transcriptions arabes et WAV OmniVoice sont prioritaires. Les 14 exemples de Grammaire et 135 WAV de Conjugaison sont validés ; les 54 autres WAV de Conjugaison (14 manger et 40 dire/venir) sont à écouter. La Conjugaison compte désormais 189 WAV uniques couvrant 216 cellules. Le futur OmniVoice utilise douk (دوك), avec les variantes râyeh (رايح), ghadi (غادي) et ra7 (رح) documentées.
