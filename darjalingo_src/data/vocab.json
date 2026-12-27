@@ -829,6 +829,18 @@
     "ls": 96
   },
   {
+    "fr": "viens (impératif)",
+    "ar": "أرواح",
+    "la": "arwa7",
+    "th": "Verbes & actions",
+    "i": "b1-131",
+    "ex": [
+      "arwa7 wella nro7.",
+      "Viens, sinon je pars."
+    ],
+    "ls": 97
+  },
+  {
     "i": "alg-0152",
     "fr": "je suis allé",
     "ar": "رحت",

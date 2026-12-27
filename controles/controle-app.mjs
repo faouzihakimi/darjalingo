@@ -93,6 +93,14 @@ check('Fiches : formes « tahder » / « nahdersh » / « ahder » présentes',
   laFields.some(t => t.includes('tahder il-ingleezeeya?')) &&
   laFields.some(t => t.includes('nahdersh')) &&
   laFields.some(t => t.includes('ahder bla3qel')));
+const arwa7Card = VOCAB.find(v => v.i === 'b1-131');
+check('Leçon Verbes & actions : arwa7/أرواح « viens » ajouté sans renuméroter les fiches',
+  VOCAB.length === 665 && arwa7Card?.fr === 'viens (impératif)' && arwa7Card?.ar === 'أرواح' &&
+  arwa7Card?.la === 'arwa7' && arwa7Card?.th === 'Verbes & actions' && arwa7Card?.ls === 97 &&
+  arwa7Card?.ex?.[0] === 'arwa7 wella nro7.' && arwa7Card?.ex?.[1] === 'Viens, sinon je pars.' &&
+  VOCAB.find(v => v.i === 'alg-0159')?.ls === 96 && VOCAB.find(v => v.i === 'alg-0152')?.ls === 98 &&
+  VOCAB.filter(v => v.ls === 97).length === 1 && VOCAB.filter(v => Math.floor(v.ls / 6) === 16).length === 7 &&
+  VOCAB.filter(v => v.th === 'Verbes & actions' && Math.floor(v.ls / 6) === 16).length === 7);
 
 // Intégrité des fichiers audio (sha256 + taille) — tous les groupes
 let audioOk = 0; const audioBad = [];
@@ -303,6 +311,14 @@ try {
   check('UnitBrowser : boutons 🔊 uniquement sur les fiches avec audio',
     expectedWithAudio > 0 && audioBtns.length === expectedWithAudio,
     `${audioBtns.length} boutons pour ${expectedWithAudio} fiches avec audio dans l\'unité`);
+  root.querySelector('button[aria-label="Retour"]').click(); await tick();
+  const verbUnitBtn = [...root.querySelectorAll('button')].filter(b => b.textContent.trim() === '👁')[2];
+  if (!verbUnitBtn) throw new Error('Bouton « 👁 » de l\'unité Verbes & actions introuvable');
+  verbUnitBtn.click(); await tick();
+  t = text();
+  check('UnitBrowser Verbes & actions : arwa7, son sens et son exemple sont rendus',
+    t.includes('arwa7') && t.includes('أرواح') && t.includes('viens (impératif)') &&
+    t.includes('arwa7 wella nro7.') && t.includes('Viens, sinon je pars.'));
 } catch (e) {
   check('Parcours des onglets Grammaire/Conjugaison', false, e.message);
 }
