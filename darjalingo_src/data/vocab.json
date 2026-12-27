@@ -759,11 +759,11 @@
   {
     "i": "alg-0154",
     "fr": "je mange",
-    "ar": "نقول",
-    "la": "nkoul",
+    "ar": "ناكل",
+    "la": "nakoul",
     "th": "Verbes & actions",
     "ex": [
-      "nkoul t3am koullioum.",
+      "nakoul t3am koullioum.",
       "Je mange du couscous."
     ],
     "ls": 91
@@ -771,11 +771,11 @@
   {
     "i": "alg-0155",
     "fr": "tu manges",
-    "ar": "تقول / تقولي",
-    "la": "tkoul / tkouli",
+    "ar": "تاكل / تاكلي",
+    "la": "takoul / takouli",
     "th": "Verbes & actions",
     "ex": [
-      "tkoul t3am koullioum.",
+      "takoul t3am koullioum.",
       "Tu manges du couscous."
     ],
     "ls": 92
@@ -783,11 +783,11 @@
   {
     "i": "alg-0156",
     "fr": "elle mange",
-    "ar": "تقول",
-    "la": "tkoul",
+    "ar": "تاكل",
+    "la": "takoul",
     "th": "Verbes & actions",
     "ex": [
-      "tkoul t3am koullioum.",
+      "takoul t3am koullioum.",
       "Elle mange du couscous."
     ],
     "ls": 93
@@ -795,11 +795,11 @@
   {
     "i": "alg-0157",
     "fr": "nous mangeons",
-    "ar": "نقولو",
-    "la": "nkoulou",
+    "ar": "ناكلوا",
+    "la": "nakoulou",
     "th": "Verbes & actions",
     "ex": [
-      "nkoulou t3am koullioum.",
+      "nakoulou t3am koullioum.",
       "Nous mangeons du couscous."
     ],
     "ls": 94
@@ -807,11 +807,11 @@
   {
     "i": "alg-0158",
     "fr": "vous mangez",
-    "ar": "تقولو",
-    "la": "tkoulou",
+    "ar": "تاكلوا",
+    "la": "takoulou",
     "th": "Verbes & actions",
     "ex": [
-      "tkoulou t3am koullioum.",
+      "takoulou t3am koullioum.",
       "Vous mangez du couscous."
     ],
     "ls": 95
@@ -819,11 +819,11 @@
   {
     "i": "alg-0159",
     "fr": "ils, elles mangent",
-    "ar": "يقولو",
-    "la": "ykoulou",
+    "ar": "ياكلوا",
+    "la": "yakoulou",
     "th": "Verbes & actions",
     "ex": [
-      "ykoulou t3am koullioum.",
+      "yakoulou t3am koullioum.",
       "Ils mangent du couscous."
     ],
     "ls": 96
@@ -1135,7 +1135,7 @@
     "la": "el-yum",
     "th": "Nombres & temps",
     "ex": [
-      "el-yum neklu 3and 5alti.",
+      "el-yum nakoulou 3and 5alti.",
       "Aujourd'hui on mange chez ma tante."
     ],
     "ls": 131
@@ -1818,7 +1818,7 @@
     "la": "rani dji3an. (m)",
     "th": "Nourriture & boisson",
     "ex": [
-      "rani dji3an, wach neklu?",
+      "rani dji3an, wach nakoulou?",
       "J'ai faim, qu'est-ce qu'on mange ?"
     ],
     "ls": 207

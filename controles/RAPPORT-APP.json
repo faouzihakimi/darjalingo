@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-27T16:47:27.740Z",
+  "date": "2026-12-27T17:01:42.440Z",
   "node": "v22.24.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 38,
-  "reussis": 38,
+  "total": 54,
+  "reussis": 54,
   "echoues": 0,
   "resultats": [
     {
@@ -67,6 +67,11 @@
       "detail": ""
     },
     {
+      "name": "Leçons manger : présent nakoul/ناكل corrigé, anciennes translittérations absentes et passé préservé",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "Audio grammaire/conjugaison déclarés (14 + 172)",
       "ok": true,
       "detail": "14 grammaire, 172 conjugaison"
@@ -74,7 +79,7 @@
     {
       "name": "Intégrité audio (sha256 + taille des fichiers)",
       "ok": true,
-      "detail": "545 fichiers vérifiés (168 vocab + 28 alphabet + 186 MP3 develop + 163 WAV OmniVoice)"
+      "detail": "585 fichiers vérifiés (168 vocab + 28 alphabet + 186 MP3 develop + 203 WAV OmniVoice)"
     },
     {
       "name": "Audios futurs douk déclarés (40)",
@@ -92,14 +97,29 @@
       "detail": "16 audios passé/present présents, 8 futurs réutilisés, conj-rak-inf retiré"
     },
     {
-      "name": "Audios OmniVoice déclarés (14 + 149) et validés",
+      "name": "Audios OmniVoice déclarés (14 + 189) : 149 validés et 54 à écouter",
       "ok": true,
-      "detail": "14 grammaire, 149 conjugaison"
+      "detail": "14 grammaire, 189 conjugaison"
+    },
+    {
+      "name": "Voix OmniVoice : 54 régénérations design avec 27 voix male et 27 female",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Correction manger : 14 régénérations design avec 7 voix male et 7 female",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Ajout dire et venir : 40 voix design alternées, 20 male et 20 female",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "Tous les fichiers audio présents sont déclarés, sans collision de chemin",
       "ok": true,
-      "detail": "545 fichiers présents, 545 chemins déclarés"
+      "detail": "585 fichiers présents, 585 chemins déclarés"
     },
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
@@ -152,19 +172,79 @@
       "detail": ""
     },
     {
-      "name": "Conjugaison OmniVoice : 149 formes uniques sur les 21 contextes, toutes validées",
+      "name": "Conjugaison OmniVoice : 189 formes uniques sur les 27 contextes, statuts conformes",
       "ok": true,
-      "detail": "149 formes"
+      "detail": "189 formes"
     },
     {
-      "name": "Conjugaison OmniVoice : 149 transcriptions arabes correspondant aux manifestes",
+      "name": "Conjugaison OmniVoice : 189 transcriptions arabes correspondant aux manifestes",
       "ok": true,
-      "detail": "149 transcriptions"
+      "detail": "189 transcriptions"
     },
     {
-      "name": "Conjugaison OmniVoice : tous les futurs des 7 verbes utilisent douk",
+      "name": "Conjugaison OmniVoice : tous les futurs des 9 verbes utilisent douk",
       "ok": true,
-      "detail": "77 boutons de futur"
+      "detail": "99 boutons de futur"
+    },
+    {
+      "name": "Dire OmniVoice : Passé, tableau validé et audios à écouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Dire OmniVoice : Présent, tableau validé et audios à écouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Dire OmniVoice : Futur, tableau validé et audios à écouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Venir OmniVoice : Passé, tableau validé et audios à écouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Venir OmniVoice : Présent, tableau validé et audios à écouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Venir OmniVoice : Futur, tableau validé et audios à écouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Dire OmniVoice : n9oul lit le nouveau WAV déclaré",
+      "ok": true,
+      "detail": "./audio/conjugation/n9oul-present-n9oul.wav"
+    },
+    {
+      "name": "Venir OmniVoice : douk nji lit le nouveau WAV déclaré",
+      "ok": true,
+      "detail": "./audio/conjugation/nji-future-douk-nji.wav"
+    },
+    {
+      "name": "Manger OmniVoice : infinitif nakoul/ناكل et présent takoul/yakoul, boutons à réécouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Manger OmniVoice : nakoul lit le WAV régénéré au bon identifiant stable",
+      "ok": true,
+      "detail": "./audio/conjugation/kal-present-nkoul.wav"
+    },
+    {
+      "name": "Manger OmniVoice : futur douk nakoul/دوك ناكل, boutons à réécouter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Manger OmniVoice : passé klit/kal inchangé et toujours validé",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "Exercices develop Conjugaison : quiz ouvert avec 3 choix",

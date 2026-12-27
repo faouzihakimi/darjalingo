@@ -19,7 +19,7 @@
     "status": "valid",
     "updatedAt": "2026-12-27T12:41:08.610Z",
     "source": "Demande explicite de l’utilisateur le 2026-12-27 : les transcriptions OmniVoice actuelles et futures sont validées.",
-    "scope": "Applique aux 14 transcriptions de Grammaire, aux 149 de Conjugaison et à toutes les futures transcriptions utilisées avec OmniVoice.",
+    "scope": "Applique aux 14 transcriptions de Grammaire, aux 189 de Conjugaison et à toutes les futures transcriptions utilisées avec OmniVoice.",
     "validationRequired": false,
     "previousStatusCounts": {
       "existant": 5,
