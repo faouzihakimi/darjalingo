@@ -223,6 +223,8 @@ check('Tous les fichiers audio présents sont déclarés, sans collision de chem
 /* ---------- 3. Rendu de l'application (jsdom, DOM simulé) ---------- */
 let dom, root;
 const played = [];
+const sentNotifications = [];
+let windowFocused = false;
 try {
   dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
     url: 'http://localhost/', runScripts: 'outside-only', pretendToBeVisual: true
@@ -232,6 +234,18 @@ try {
     constructor(src) { this.src = src; this.currentTime = 0; }
     play() { played.push(this.src); return Promise.resolve(); }
   };
+  dom.window.Notification = class {
+    static permission = 'default';
+    static async requestPermission() { this.permission = 'granted'; return this.permission; }
+    constructor(title, options) {
+      this.title = title;
+      this.options = options;
+      this.closed = false;
+      sentNotifications.push(this);
+    }
+    close() { this.closed = true; }
+  };
+  dom.window.focus = () => { windowFocused = true; };
   for (const f of ['vendor/preact.min.js', 'vendor/hooks.umd.js', 'app.js']) {
     vm.runInContext(readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
   }
@@ -426,8 +440,155 @@ try {
     t.includes('arwa7 wella nro7.') && t.includes('Viens, sinon je pars.'));
   check('UnitBrowser Verbes & actions : variante féminine arwa7i rendue',
     t.includes('arwa7i') && t.includes('أرواحي') && t.includes('viens (impératif, féminin) (variante 2)'));
+  root.querySelector('button[aria-label="Retour"]').click(); await tick();
+  const streakDayKey = (offset = 0) => {
+    const date = new Date();
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() + offset);
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  };
+  const saveProgress = progress => {
+    dom.window.localStorage.setItem('darija-v3', JSON.stringify({ contentV: 2, ...progress }));
+    dom.window.dispatchEvent(new dom.window.Event('storage'));
+  };
+  const streakIcon = () => root.querySelector('[data-streak-icon]');
+  const streakDialog = () => root.querySelector('[data-streak-reminder]');
+  const normalizedColor = element => element.style.color.replace(/\s/g, '');
+  check('Série inactive : flamme neutre et aucun rappel sans historique',
+    streakIcon()?.dataset.streakState === 'inactive' && !streakDialog());
+
+  saveProgress({
+    done: { 0: 1 }, unlocked: 1,
+    practice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1 },
+    lessonPractice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1 }
+  });
+  await tick();
+  let icon = streakIcon();
+  let dialog = streakDialog();
+  check('Série en cours sans leçon du jour : flamme SVG rouge et pop-up automatique',
+    icon?.tagName === 'BUTTON' && icon.dataset.streakState === 'reminder' &&
+    ['rgb(255,75,75)', '#ff4b4b'].includes(normalizedColor(icon)) &&
+    icon.querySelector('svg')?.getAttribute('fill') === 'currentColor' && dialog?.getAttribute('aria-modal') === 'true',
+    icon ? `couleur ${normalizedColor(icon)}` : 'icône absente');
+  check('Pop-up de série : encouragement et accès à la prochaine leçon',
+    dialog?.textContent.includes('Ta série de 2 jours est en danger !') &&
+    dialog?.textContent.includes('Ta leçon du jour n’a pas encore été validée.') &&
+    [...dialog.querySelectorAll('button')].some(button => button.textContent.trim() === 'Faire ma leçon 2'));
+
+  saveProgress({
+    done: { 0: 1 }, unlocked: 1,
+    practice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1, [streakDayKey(0)]: 1 },
+    lessonPractice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1, [streakDayKey(0)]: 1 }
+  });
+  await tick();
+  icon = streakIcon();
+  check('Leçon du jour validée : pop-up retiré et flamme orange',
+    !streakDialog() && icon?.dataset.streakState === 'active' &&
+    ['rgb(255,150,0)', '#ff9600'].includes(normalizedColor(icon)));
+
+  saveProgress({
+    done: { 0: 1 }, unlocked: 1,
+    practice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1, [streakDayKey(0)]: 1 },
+    lessonPractice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1, [streakDayKey(0)]: 0 }
+  });
+  await tick();
+  check('Révision seule : elle ne remplace pas la leçon du jour dans le rappel',
+    !!streakDialog() && streakIcon()?.dataset.streakState === 'reminder');
+
+  clickButton('Plus tard'); await tick();
+  check('Pop-up refermable : il reste fermé pour la journée, sans masquer l’alerte',
+    !streakDialog() && streakIcon()?.dataset.streakState === 'reminder');
+  streakIcon().click(); await tick();
+  check('Flamme rouge : elle rouvre le rappel après une fermeture',
+    !!streakDialog());
+  dom.window.document.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await tick();
+  check('Pop-up de série : fermeture avec la touche Échap', !streakDialog());
+
+  streakIcon().click(); await tick();
+  clickButton('Faire ma leçon 2'); await tick();
+  check('Bouton d’incitation : ouverture directe de la leçon 2 sans pop-up',
+    !streakDialog() && !!root.querySelector('button[aria-label="Fermer la leçon"]'));
+  root.querySelector('button[aria-label="Fermer la leçon"]').click(); await tick();
+  saveProgress({}); await tick();
+  check('Retour à zéro : alerte et pop-up disparaissent', streakIcon()?.dataset.streakState === 'inactive' && !streakDialog());
+
+  check('Notification quotidienne : activation explicite proposée sans envoi préalable',
+    !!root.querySelector('[data-enable-notifications]') && sentNotifications.length === 0);
+  saveProgress({
+    done: { 0: 1 }, unlocked: 1,
+    practice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1 },
+    lessonPractice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1 }
+  });
+  await tick();
+  if (streakDialog()) clickButton('Plus tard');
+  const RealDate = dom.window.Date;
+  const fixedNow = new RealDate();
+  fixedNow.setHours(8, 30, 0, 0);
+  dom.window.Date = class extends RealDate {
+    constructor(...args) { super(...(args.length ? args : [fixedNow.getTime()])); }
+    static now() { return fixedNow.getTime(); }
+  };
+  const originalSetTimeout = dom.window.setTimeout.bind(dom.window);
+  let dailyTimer = null;
+  dom.window.setTimeout = (callback, delay, ...args) => {
+    if (delay > 60 * 60 * 1000) {
+      dailyTimer = { callback, delay };
+      return 999999;
+    }
+    return originalSetTimeout(callback, delay, ...args);
+  };
+  root.querySelector('[data-enable-notifications]').click();
+  await tick(); await tick();
+  dom.window.setTimeout = originalSetTimeout;
+  const firstNotification = sentNotifications[0];
+  check('Notification à 8 h : permission, contenu et ouverture de la leçon 2',
+    sentNotifications.length === 1 && !!root.querySelector('[data-notification-status="granted"]') &&
+    firstNotification?.title === 'Ta série de 2 jours est en danger !' &&
+    firstNotification?.options.body.includes('Ta leçon 2 t’attend.') &&
+    firstNotification?.options.icon === './assets/icon-192.png' &&
+    firstNotification?.options.tag === 'darjalingo-lecon-quotidienne');
+  const expectedNextNotification = new RealDate(fixedNow);
+  expectedNextNotification.setHours(8, 0, 0, 0);
+  expectedNextNotification.setDate(expectedNextNotification.getDate() + 1);
+  check('Notification quotidienne : minuteur programmé pour le prochain 8 h',
+    !!dailyTimer && Math.abs(dailyTimer.delay - (expectedNextNotification.getTime() - fixedNow.getTime())) < 1000,
+    dailyTimer ? `délai ${dailyTimer.delay} ms` : 'minuteur absent');
+
+  dom.window.dispatchEvent(new dom.window.Event('focus')); await tick();
+  check('Notification quotidienne : un seul envoi par jour malgré les reprises au focus',
+    sentNotifications.length === 1 && dom.window.localStorage.getItem('darija-daily-notification-day') === streakDayKey(0));
+  saveProgress({
+    done: { 0: 1 }, unlocked: 1,
+    practice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1, [streakDayKey(0)]: 1 },
+    lessonPractice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1, [streakDayKey(0)]: 1 }
+  });
+  await tick();
+  dom.window.dispatchEvent(new dom.window.Event('focus')); await tick();
+  check('Notification quotidienne : aucun envoi si la leçon du jour est validée', sentNotifications.length === 1);
+
+  fixedNow.setDate(fixedNow.getDate() + 1);
+  fixedNow.setHours(7, 30, 0, 0);
+  saveProgress({
+    done: { 0: 1 }, unlocked: 1,
+    practice: { [streakDayKey(-1)]: 1, [streakDayKey(0)]: 1 },
+    lessonPractice: { [streakDayKey(-1)]: 1, [streakDayKey(0)]: 1 }
+  });
+  await tick();
+  dom.window.dispatchEvent(new dom.window.Event('focus')); await tick();
+  check('Notification quotidienne : aucun envoi avant 8 h le lendemain', sentNotifications.length === 1);
+  fixedNow.setHours(8, 0, 0, 0);
+  dailyTimer.callback(); await tick();
+  check('Notification quotidienne : envoi à 8 h le lendemain avec une nouvelle date de déduplication',
+    sentNotifications.length === 2 && dom.window.localStorage.getItem('darija-daily-notification-day') === streakDayKey(1));
+
+  sentNotifications[1].onclick(); await tick();
+  check('Clic sur la notification : focus sur l’app, fermeture et ouverture directe de la leçon',
+    windowFocused && sentNotifications[1].closed && !streakDialog() &&
+    !!root.querySelector('button[aria-label="Fermer la leçon"]'));
+  dom.window.Date = RealDate;
 } catch (e) {
-  check('Parcours des onglets Grammaire/Conjugaison', false, e.message);
+  check('Parcours des onglets et rappel de série', false, e.message);
 }
 
 finish();

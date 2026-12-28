@@ -13,6 +13,8 @@ const{useMemo,useState,useEffect}=preactHooks;
 
 const CHUNK=6;
 const CONTENT_VERSION=2;
+const DAILY_NOTIFICATION_DAY_KEY="darija-daily-notification-day";
+const DAILY_NOTIFICATION_HOUR=8;
 const ICONS=["👋","💬","🏃","🔢","☕","👨‍👩‍👧‍👦","❓","🏠","🩺","🧭","🎨","B1"];
 const IV=[0,1,2,4,7,15,30,60];
 const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;};
@@ -22,6 +24,7 @@ return [...new Set(VOCAB.filter(v=>v.th===unit).map(v=>Math.floor(v.ls/CHUNK)))]
 }
 let memoryS=null;
 let storageFailed=false;
+let lastNotificationDay=null;
 function migrateProgress(raw){
 const source=raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{};
 if(source.contentV===CONTENT_VERSION)return source;
@@ -91,11 +94,13 @@ const date=new Date(y,m-1,d,12);
 date.setDate(date.getDate()+delta);
 return practiceDayKey(date);
 }
-function recordPractice(s,mode){
+function recordPractice(s,mode,lessonPassed){
 if(mode!=="lesson"&&mode!=="review")return;
 const key=practiceDayKey();
 const count=(s.practice&&s.practice[key])||0;
+const lessonCount=(s.lessonPractice&&s.lessonPractice[key])||0;
 s.practice={...(s.practice||{}),[key]:count+1};
+s.lessonPractice={...(s.lessonPractice||{}),[key]:lessonCount+(mode==="lesson"&&lessonPassed?1:0)};
 }
 function practiceStats(p){
 p=p||{};
@@ -108,6 +113,22 @@ if(!p[cursor])return{total,streak:0};
 let streak=0;
 while(p[cursor]){streak+=1;cursor=shiftPracticeDay(cursor,-1);}
 return{total,streak};
+}
+function dailyLessonDone(s){
+const key=practiceDayKey();
+if(s.lessonPractice&&Object.prototype.hasOwnProperty.call(s.lessonPractice,key))return s.lessonPractice[key]>0;
+return!!(s.practice&&s.practice[key]>0);
+}
+function streakAttentionNeeded(s){
+return practiceStats(s.practice).streak>0&&!dailyLessonDone(s);
+}
+function dailyNotificationSent(key){
+if(lastNotificationDay===key)return true;
+try{return localStorage.getItem(DAILY_NOTIFICATION_DAY_KEY)===key;}catch(e){return false;}
+}
+function markDailyNotificationSent(key){
+lastNotificationDay=key;
+try{localStorage.setItem(DAILY_NOTIFICATION_DAY_KEY,key);}catch(e){}
 }
 function pathInfo(s){
 const done=s.done||{};
@@ -326,6 +347,45 @@ return shuffle(exs);
 function ProgressBar({v}){
 return React.createElement("div",{"className":"h-4 rounded-full bg-stone-200 overflow-hidden"},React.createElement("div",{"className":"h-full rounded-full bg-[#58CC02] transition-all duration-500","style":({width:`${Math.round(v * 100)}%`})}));
 }
+function FlameIcon({size=20}){
+return React.createElement("svg",{width:size,height:size,viewBox:"0 0 24 24",fill:"currentColor","aria-hidden":"true",focusable:"false"},React.createElement("path",{d:"M12 23c4.97 0 9-3.58 9-8 0-2.52-1.34-4.87-3.44-6.86-.45-.43-1.19-.16-1.26.43-.2 1.66-.92 3.18-2.04 4.25.26-4.08-1.74-7.77-5.64-10.15-.5-.3-1.17.06-1.17.64.02 1.68-.46 3.25-1.37 4.67C4.82 9.98 3 12.23 3 15c0 4.42 4.03 8 9 8Z"}));
+}
+function StreakIcon({days,attention,onClick}){
+const state=attention?"reminder":days>0?"active":"inactive";
+const label=attention?`Série de ${days} jour${days===1?"":"s"} : faire la leçon du jour`:`Série de ${days} jour${days===1?"":"s"}`;
+const props={
+"data-streak-icon":"true","data-streak-state":state,"aria-label":label,"title":label,
+className:"rounded-xl px-3 py-1.5 font-extrabold",
+style:{display:"inline-flex",alignItems:"center",gap:"0.25rem",color:attention?"#ff4b4b":days>0?"#ff9600":"#a8a29e",backgroundColor:attention?"#ffdfe0":days>0?"#fff4e5":"#f5f5f4"}
+};
+if(attention){props.type="button";props.onClick=onClick;}
+return React.createElement(attention?"button":"span",props,React.createElement(FlameIcon,null),React.createElement("span",null,(days)," j"));
+}
+function StreakReminder({days,lessonNumber,onClose,onStart}){
+useEffect(()=>{
+function closeOnEscape(event){if(event.key==="Escape")onClose();}
+document.addEventListener("keydown",closeOnEscape);
+return()=>document.removeEventListener("keydown",closeOnEscape);
+},[onClose]);
+return(
+React.createElement("div",{"onClick":(event=>{if(event.target===event.currentTarget)onClose();}),"style":{position:"fixed",inset:0,zIndex:50,display:"flex",alignItems:"center",justifyContent:"center",padding:"1rem",backgroundColor:"rgba(28,25,23,0.55)"}},React.createElement("section",{role:"dialog","aria-modal":"true","aria-labelledby":"streak-reminder-title","aria-describedby":"streak-reminder-description","data-streak-reminder":"true","style":{position:"relative",width:"100%",maxWidth:"24rem",maxHeight:"calc(100vh - 2rem)",overflowY:"auto",padding:"1.5rem",borderRadius:"1.5rem",backgroundColor:"#fff",textAlign:"center",boxShadow:"0 25px 50px -12px rgba(0,0,0,0.25)"}},React.createElement("button",{type:"button",onClick:onClose,"aria-label":"Fermer le rappel de série","style":{position:"absolute",top:"0.75rem",right:"0.75rem",width:"2.75rem",height:"2.75rem",color:"#a8a29e",fontSize:"1.25rem"}},"✕"),React.createElement("div",{"style":{display:"flex",justifyContent:"center",marginBottom:"0.75rem",color:"#ff4b4b"}},React.createElement(FlameIcon,{size:48})),React.createElement("h2",{id:"streak-reminder-title",className:"text-2xl font-extrabold mb-2"},`Ta série de ${days} jour${days===1?"":"s"} est en danger !`),React.createElement("p",{id:"streak-reminder-description",className:"text-stone-600 mb-6","style":{lineHeight:1.5}},"Ta leçon du jour n’a pas encore été validée. Fais-la maintenant pour continuer ta série."),React.createElement("button",{type:"button",autoFocus:true,onClick:onStart,className:"w-full rounded-2xl bg-[#58CC02] text-white font-extrabold py-4 shadow-[0_6px_0_#46a302] active:translate-y-1 active:shadow-none"},`Faire ma leçon ${lessonNumber}`),React.createElement("button",{type:"button",onClick:onClose,className:"w-full rounded-2xl px-4 py-3 font-bold text-stone-500","style":{marginTop:"0.75rem"}},"Plus tard")))
+);
+}
+function DailyNotificationSetting({permission,onEnable}){
+if(permission==="unsupported")return null;
+const granted=permission==="granted";
+const denied=permission==="denied";
+const failed=permission==="error";
+return(
+React.createElement("section",{"data-daily-notifications":"true",className:"mb-6 rounded-2xl border-2 border-stone-200 p-3 text-center"},(granted?(
+React.createElement("p",{role:"status","data-notification-status":"granted",className:"text-sm font-bold text-[#58a700]"},"🔔 Rappel quotidien activé à 8 h"))
+:denied?(
+React.createElement("p",{role:"status","data-notification-status":"denied",className:"text-sm font-bold text-stone-500"},"Notifications bloquées dans les réglages du navigateur.")
+):(
+React.createElement(React.Fragment,null,(failed&&React.createElement("p",{role:"alert",className:"mb-2 text-sm font-bold text-[#ff4b4b]"},"La notification n’a pas pu être activée.")),React.createElement("button",{type:"button","data-enable-notifications":"true",onClick:onEnable,className:"rounded-xl bg-[#ddf4ff] px-4 py-2 text-sm font-extrabold text-[#1499d6]"},(failed?"Réessayer d’activer le rappel à 8 h":"🔔 Activer le rappel quotidien à 8 h")))
+)),(!denied&&React.createElement("p",{className:"mt-2 text-xs text-stone-500"},"Si ta série est en danger : à 8 h ou à l’ouverture après 8 h, uniquement si l’application est ouverte.")))
+);
+}
 function ShareStreak({lessonNumber,days}){
 const [copied,setCopied]=useState(false);
 const text=`darjalingo · Leçon ${lessonNumber} · Série de ${days} jour${days === 1 ? "" : "s"} 🔥 · https://darjalingo.netlify.app/`;
@@ -425,7 +485,7 @@ const c=cardState(ns,v.i);
 if(c.n===0){c.n=1;c.box=Math.max(c.box,1);c.due=today()+IV[c.box];}
 });
 }
-recordPractice(ns,mode);
+recordPractice(ns,mode,isPassed());
 saveS(ns);setS(ns);
 setDone(true);
 }else setIdx(idx+1);
@@ -527,10 +587,11 @@ React.createElement("section",{"key":(l.c),"data-letter":(l.c),"className":"roun
 }))))
 );
 }
-function Path({go,progress={}}){
+function Path({go,progress={},onStreakReminder,notificationPermission,onEnableNotifications}){
 const s=progress;
 const{nextLesson,lessonsDone,unlockedThrough,completed}=pathInfo(s);
 const practice=practiceStats(s.practice);
+const streakAttention=streakAttentionNeeded(s);
 const cardsStrong=Object.values(s.cards||{}).filter(c=>c.box>=3).length;
 const units=UNIT_ORDER.map(t=>{
 const cards=VOCAB.filter(v=>v.th===t);
@@ -546,7 +607,7 @@ if(k<=unlockedThrough)return"open";
 return"locked";
 }
 return(
-React.createElement("div",{"className":"max-w-xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"flex items-center justify-between py-5"},React.createElement("div",{"className":"flex items-center gap-2"},React.createElement("img",{"src":"./assets/logo.png","alt":"Logo darjalingo","width":"48","height":"48","className":"w-12 h-12 rounded-xl bg-white"}),React.createElement("div",null,React.createElement("h1",{"className":"text-2xl font-extrabold text-[#58CC02]"},"darjalingo"),React.createElement("p",{"className":"text-xs font-semibold text-stone-500"},"Arabe algérien"))),React.createElement("span",{"className":"bg-[#fff4e5] text-[#ff9600] font-extrabold rounded-xl px-3 py-1.5"},"🔥 ",(practice.streak)," j")),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-4 text-center"},React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(lessonsDone),"/",(totalLessons)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},"leçons")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(practice.total)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},"jours de pratique")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(cardsStrong)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},"acquises"))),React.createElement(ShareStreak,{"lessonNumber":(nextLesson+1),"days":(practice.streak)}),(units.map(({t,n,lessons,skipped,unitDone})=>{
+React.createElement("div",{"className":"max-w-xl mx-auto px-4 pb-10"},React.createElement("header",{"className":"flex items-center justify-between py-5"},React.createElement("div",{"className":"flex items-center gap-2"},React.createElement("img",{"src":"./assets/logo.png","alt":"Logo darjalingo","width":"48","height":"48","className":"w-12 h-12 rounded-xl bg-white"}),React.createElement("div",null,React.createElement("h1",{"className":"text-2xl font-extrabold text-[#58CC02]"},"darjalingo"),React.createElement("p",{"className":"text-xs font-semibold text-stone-500"},"Arabe algérien"))),React.createElement(StreakIcon,{"days":(practice.streak),"attention":(streakAttention),"onClick":(onStreakReminder)})),React.createElement("div",{"className":"grid grid-cols-3 gap-2 mb-4 text-center"},React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(lessonsDone),"/",(totalLessons)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},"leçons")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(practice.total)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},"jours de pratique")),React.createElement("div",{"className":"rounded-2xl bg-stone-100 p-3"},React.createElement("div",{"className":"text-xl font-extrabold"},(cardsStrong)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},"acquises"))),React.createElement(DailyNotificationSetting,{"permission":(notificationPermission),"onEnable":(onEnableNotifications)}),React.createElement(ShareStreak,{"lessonNumber":(nextLesson+1),"days":(practice.streak)}),(units.map(({t,n,lessons,skipped,unitDone})=>{
 return(
 React.createElement("div",{"key":(t),"className":"mb-6"},React.createElement("div",{"className":("flex items-center gap-3 mb-3 rounded-2xl p-3 border-2 border-b-4 "+(unitDone?"bg-[#e5f4dd] border-[#a5ed6a]":"bg-[#f7f7f7] border-stone-200"))},React.createElement("div",{"className":"w-12 h-12 rounded-xl bg-white grid place-items-center text-2xl shadow-sm"},(ICONS[UNIT_ORDER.indexOf(t)]||"📘")),React.createElement("div",{"className":"grow"},React.createElement("div",{"className":"font-extrabold text-lg"},(t)),React.createElement("div",{"className":"text-xs text-stone-500 font-semibold"},(n)," fiches · ",(lessons.length)," leçon(s)")),React.createElement("button",{"onClick":(()=>go({type:"list",unit:t})),"className":"rounded-xl px-3 py-2 font-bold text-stone-400 hover:bg-white"},"👁"),(unitDone&&React.createElement("span",{"className":"text-2xl"},"🏆"))),React.createElement("div",{"className":"flex flex-wrap gap-3 px-1"},(lessons.map(k=>{
 const st=skipped?"done":lessonState(k);
@@ -751,6 +812,15 @@ function App(){
 const [tab,setTab]=useState("lessons");
 const [view,setView]=useState({type:"home"});
 const [progress,setProgress]=useState(loadS);
+const [dismissedStreakDay,setDismissedStreakDay]=useState(null);
+const [notificationPermission,setNotificationPermission]=useState(()=>window.Notification?(window.Notification.permission||"default"):"unsupported");
+async function enableDailyNotifications(){
+if(!window.Notification){setNotificationPermission("unsupported");return;}
+try{
+const permission=await window.Notification.requestPermission();
+setNotificationPermission(permission||"denied");
+}catch(e){setNotificationPermission("error");}
+}
 function refreshProgress(){setProgress(loadS());}
 function changeTab(next){
 setTab(next);
@@ -769,15 +839,80 @@ window.removeEventListener("storage",refreshProgress);
 window.removeEventListener("focus",refreshProgress);
 };
 },[]);
+const streakDay=practiceDayKey();
+const streakAttention=streakAttentionNeeded(progress);
+const showStreakReminder=streakAttention&&dismissedStreakDay!==streakDay;
+const streakDays=practiceStats(progress.practice).streak;
+const nextLesson=pathInfo(progress).nextLesson;
+function closeStreakReminder(){setDismissedStreakDay(streakDay);}
+function openStreakReminder(){setDismissedStreakDay(null);}
+function startStreakLesson(){
+setDismissedStreakDay(streakDay);
+setTab("lessons");
+setView({type:"lesson",lesson:nextLesson,mode:"lesson"});
+}
+useEffect(()=>{
+if(notificationPermission!=="granted"||!window.Notification)return;
+let timer=null;
+let disposed=false;
+function openLesson(notification){
+const latest=loadS();
+try{window.focus();}catch(e){}
+refreshProgress();
+setDismissedStreakDay(practiceDayKey());
+setTab("lessons");
+setView({type:"lesson",lesson:pathInfo(latest).nextLesson,mode:"lesson"});
+notification.close();
+}
+function showDailyNotification(){
+if(disposed||window.Notification.permission!=="granted")return;
+const now=new Date();
+if(now.getHours()<DAILY_NOTIFICATION_HOUR)return;
+const latest=loadS();
+if(!streakAttentionNeeded(latest))return;
+const key=practiceDayKey(now);
+if(dailyNotificationSent(key))return;
+const stats=practiceStats(latest.practice);
+const lessonNumber=pathInfo(latest).nextLesson+1;
+let notification;
+try{
+notification=new window.Notification(`Ta série de ${stats.streak} jour${stats.streak===1?"":"s"} est en danger !`,{
+body:`Ta leçon ${lessonNumber} t’attend. Ouvre darjalingo pour la faire et continuer ta série.`,
+icon:"./assets/icon-192.png",
+tag:"darjalingo-lecon-quotidienne"
+});
+}catch(e){return;}
+markDailyNotificationSent(key);
+notification.onclick=()=>openLesson(notification);
+}
+function scheduleNextNotification(){
+if(disposed)return;
+const now=new Date();
+const next=new Date(now);
+next.setHours(DAILY_NOTIFICATION_HOUR,0,0,0);
+if(next.getTime()<=now.getTime())next.setDate(next.getDate()+1);
+timer=setTimeout(()=>{showDailyNotification();scheduleNextNotification();},next.getTime()-now.getTime());
+}
+showDailyNotification();
+scheduleNextNotification();
+window.addEventListener("focus",showDailyNotification);
+document.addEventListener("visibilitychange",showDailyNotification);
+return()=>{
+disposed=true;
+if(timer!==null)clearTimeout(timer);
+window.removeEventListener("focus",showDailyNotification);
+document.removeEventListener("visibilitychange",showDailyNotification);
+};
+},[notificationPermission]);
 let page;
 if(view.type==="lesson")page=React.createElement(Lesson,{"key":(view.lesson+"-"+view.mode+"-"+(view.unit||"")),"lessonIdx":(view.lesson),"mode":(view.mode),"unit":(view.unit),"onExit":(exitToHome)});
 else if(view.type==="list")page=React.createElement(WordList,{"unit":(view.unit),"onExit":(exitToHome)});
-else if(tab==="lessons")page=React.createElement(Path,{"go":(setView),"progress":(progress)});
+else if(tab==="lessons")page=React.createElement(Path,{"go":(setView),"progress":(progress),"onStreakReminder":(openStreakReminder),"notificationPermission":(notificationPermission),"onEnableNotifications":(enableDailyNotifications)});
 else if(tab==="review")page=React.createElement(ReviewHome,{"progress":(progress),"go":(setView)});
 else if(tab==="alphabet")page=React.createElement(Alphabet,{"onExit":(()=>changeTab("lessons"))});
 else if(tab==="grammar")page=React.createElement(TopicTab,{kind:"grammar"},React.createElement(Grammar,null));
 else page=React.createElement(TopicTab,{kind:"conjugation"},React.createElement(Conjugation,null));
-return React.createElement("div",{"className":"min-h-screen bg-white text-stone-900","style":({paddingBottom:"calc(7rem + env(safe-area-inset-bottom))"})},(page),React.createElement(TabBar,{"tab":(tab),"onChange":(changeTab)}));
+return React.createElement("div",{"className":"min-h-screen bg-white text-stone-900","style":({paddingBottom:"calc(7rem + env(safe-area-inset-bottom))"})},(page),React.createElement(TabBar,{"tab":(tab),"onChange":(changeTab)}),(showStreakReminder&&React.createElement(StreakReminder,{"days":(streakDays),"lessonNumber":(nextLesson+1),"onClose":(closeStreakReminder),"onStart":(startStreakLesson)})));
 }
 preact.render(React.createElement(App),document.getElementById('root'));
 };
