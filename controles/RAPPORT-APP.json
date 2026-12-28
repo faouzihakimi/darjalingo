@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-27T17:52:19.771Z",
-  "node": "v22.14.0",
+  "date": "2026-12-28T20:06:57.503Z",
+  "node": "v22.24.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 56,
-  "reussis": 56,
+  "total": 66,
+  "reussis": 66,
   "echoues": 0,
   "resultats": [
     {
@@ -129,7 +129,7 @@
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
       "ok": true,
-      "detail": "1179 caractères rendus"
+      "detail": "1176 caractères rendus"
     },
     {
       "name": "Grammaire OmniVoice : 14 boutons et transcriptions arabes rendus",
@@ -283,6 +283,56 @@
     },
     {
       "name": "UnitBrowser Verbes & actions : variante féminine arwa7i rendue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Série inactive : flamme neutre et aucun rappel sans historique",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Série en cours sans leçon du jour : flamme SVG rouge et pop-up automatique",
+      "ok": true,
+      "detail": "couleur rgb(255,75,75)"
+    },
+    {
+      "name": "Pop-up de série : encouragement et accès à la prochaine leçon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Leçon du jour validée : pop-up retiré et flamme orange",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Révision seule : elle ne remplace pas la leçon du jour dans le rappel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Pop-up refermable : il reste fermé pour la journée, sans masquer l’alerte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Flamme rouge : elle rouvre le rappel après une fermeture",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Pop-up de série : fermeture avec la touche Échap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Bouton d’incitation : ouverture directe de la leçon 2 sans pop-up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Retour à zéro : alerte et pop-up disparaissent",
       "ok": true,
       "detail": ""
     }

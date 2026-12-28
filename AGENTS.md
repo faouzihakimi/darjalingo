@@ -123,7 +123,7 @@ Règles de format :
 
 ### `localStorage` — clé `darija-v3`
 
-Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons terminées, leçons débloquées, statistiques de pratique quotidienne. Version de contenu dans `contentV` (actuellement `2`).
+Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons terminées, leçons débloquées, statistiques de pratique quotidienne (`practice`) et leçons validées par jour (`lessonPractice`). Version de contenu dans `contentV` (actuellement `2`).
 
 ## Génération audio OmniVoice
 

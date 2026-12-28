@@ -426,8 +426,80 @@ try {
     t.includes('arwa7 wella nro7.') && t.includes('Viens, sinon je pars.'));
   check('UnitBrowser Verbes & actions : variante féminine arwa7i rendue',
     t.includes('arwa7i') && t.includes('أرواحي') && t.includes('viens (impératif, féminin) (variante 2)'));
+  root.querySelector('button[aria-label="Retour"]').click(); await tick();
+  const streakDayKey = (offset = 0) => {
+    const date = new Date();
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() + offset);
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  };
+  const saveProgress = progress => {
+    dom.window.localStorage.setItem('darija-v3', JSON.stringify({ contentV: 2, ...progress }));
+    dom.window.dispatchEvent(new dom.window.Event('storage'));
+  };
+  const streakIcon = () => root.querySelector('[data-streak-icon]');
+  const streakDialog = () => root.querySelector('[data-streak-reminder]');
+  const normalizedColor = element => element.style.color.replace(/\s/g, '');
+  check('Série inactive : flamme neutre et aucun rappel sans historique',
+    streakIcon()?.dataset.streakState === 'inactive' && !streakDialog());
+
+  saveProgress({
+    done: { 0: 1 }, unlocked: 1,
+    practice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1 },
+    lessonPractice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1 }
+  });
+  await tick();
+  let icon = streakIcon();
+  let dialog = streakDialog();
+  check('Série en cours sans leçon du jour : flamme SVG rouge et pop-up automatique',
+    icon?.tagName === 'BUTTON' && icon.dataset.streakState === 'reminder' &&
+    ['rgb(255,75,75)', '#ff4b4b'].includes(normalizedColor(icon)) &&
+    icon.querySelector('svg')?.getAttribute('fill') === 'currentColor' && dialog?.getAttribute('aria-modal') === 'true',
+    icon ? `couleur ${normalizedColor(icon)}` : 'icône absente');
+  check('Pop-up de série : encouragement et accès à la prochaine leçon',
+    dialog?.textContent.includes('Ta série de 2 jours est en danger !') &&
+    dialog?.textContent.includes('Ta leçon du jour n’a pas encore été validée.') &&
+    [...dialog.querySelectorAll('button')].some(button => button.textContent.trim() === 'Faire ma leçon 2'));
+
+  saveProgress({
+    done: { 0: 1 }, unlocked: 1,
+    practice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1, [streakDayKey(0)]: 1 },
+    lessonPractice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1, [streakDayKey(0)]: 1 }
+  });
+  await tick();
+  icon = streakIcon();
+  check('Leçon du jour validée : pop-up retiré et flamme orange',
+    !streakDialog() && icon?.dataset.streakState === 'active' &&
+    ['rgb(255,150,0)', '#ff9600'].includes(normalizedColor(icon)));
+
+  saveProgress({
+    done: { 0: 1 }, unlocked: 1,
+    practice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1, [streakDayKey(0)]: 1 },
+    lessonPractice: { [streakDayKey(-2)]: 1, [streakDayKey(-1)]: 1, [streakDayKey(0)]: 0 }
+  });
+  await tick();
+  check('Révision seule : elle ne remplace pas la leçon du jour dans le rappel',
+    !!streakDialog() && streakIcon()?.dataset.streakState === 'reminder');
+
+  clickButton('Plus tard'); await tick();
+  check('Pop-up refermable : il reste fermé pour la journée, sans masquer l’alerte',
+    !streakDialog() && streakIcon()?.dataset.streakState === 'reminder');
+  streakIcon().click(); await tick();
+  check('Flamme rouge : elle rouvre le rappel après une fermeture',
+    !!streakDialog());
+  dom.window.document.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await tick();
+  check('Pop-up de série : fermeture avec la touche Échap', !streakDialog());
+
+  streakIcon().click(); await tick();
+  clickButton('Faire ma leçon 2'); await tick();
+  check('Bouton d’incitation : ouverture directe de la leçon 2 sans pop-up',
+    !streakDialog() && !!root.querySelector('button[aria-label="Fermer la leçon"]'));
+  root.querySelector('button[aria-label="Fermer la leçon"]').click(); await tick();
+  saveProgress({}); await tick();
+  check('Retour à zéro : alerte et pop-up disparaissent', streakIcon()?.dataset.streakState === 'inactive' && !streakDialog());
 } catch (e) {
-  check('Parcours des onglets Grammaire/Conjugaison', false, e.message);
+  check('Parcours des onglets et rappel de série', false, e.message);
 }
 
 finish();
