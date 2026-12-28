@@ -15,6 +15,7 @@ Static web app for learning Algerian Arabic (darija) for French speakers.
 - **Conjugation** of 9 essential verbs at 3 tenses, with feminine forms
 - **Preserved `develop` exercises** with multiple-choice questions, immediate feedback, final score and restart
 - **Progress saved** locally in the browser (key `darija-v3`)
+- **Optional daily reminder**: browser notification at 08:00, or on the first opening afterward, while the app is open and a streak is at risk
 - **PWA**: installable on mobile with splash screen and icons
 
 ## Tabs

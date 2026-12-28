@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-28T20:06:57.503Z",
+  "date": "2026-12-28T21:14:09.961Z",
   "node": "v22.24.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 66,
-  "reussis": 66,
+  "total": 74,
+  "reussis": 74,
   "echoues": 0,
   "resultats": [
     {
@@ -129,7 +129,7 @@
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
       "ok": true,
-      "detail": "1176 caractères rendus"
+      "detail": "1314 caractères rendus"
     },
     {
       "name": "Grammaire OmniVoice : 14 boutons et transcriptions arabes rendus",
@@ -333,6 +333,46 @@
     },
     {
       "name": "Retour à zéro : alerte et pop-up disparaissent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Notification quotidienne : activation explicite proposée sans envoi préalable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Notification à 8 h : permission, contenu et ouverture de la leçon 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Notification quotidienne : minuteur programmé pour le prochain 8 h",
+      "ok": true,
+      "detail": "délai 84600000 ms"
+    },
+    {
+      "name": "Notification quotidienne : un seul envoi par jour malgré les reprises au focus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Notification quotidienne : aucun envoi si la leçon du jour est validée",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Notification quotidienne : aucun envoi avant 8 h le lendemain",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Notification quotidienne : envoi à 8 h le lendemain avec une nouvelle date de déduplication",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Clic sur la notification : focus sur l’app, fermeture et ouverture directe de la leçon",
       "ok": true,
       "detail": ""
     }
