@@ -123,7 +123,7 @@ Règles de format :
 
 ### `localStorage` — clé `darija-v3`
 
-Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons terminées, leçons débloquées, statistiques de pratique quotidienne (`practice`) et leçons validées par jour (`lessonPractice`). Version de contenu dans `contentV` (actuellement `2`).
+Progression utilisateur : cartes SRS (boîte, échéance, compteurs), leçons terminées, leçons débloquées, statistiques de pratique quotidienne (`practice`) et leçons validées par jour (`lessonPractice`). Version de contenu dans `contentV` (actuellement `2`). Le champ et le bouton de partage de série sont désactivés tant que `dailyLessonDone` est faux ; une révision seule ne débloque pas le partage.
 
 Notification quotidienne facultative : le bouton de l’onglet Leçons demande l’autorisation du navigateur. Si la série est en danger, une notification système est envoyée à 8 h ou à la première ouverture après 8 h, uniquement pendant que l’application est ouverte ; aucun backend push ne la délivre lorsque l’application est fermée. La clé `darija-daily-notification-day` déduplique les envois par date locale et un clic sur la notification ouvre la prochaine leçon.
 
