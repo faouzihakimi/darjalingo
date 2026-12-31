@@ -15,7 +15,7 @@ const CHUNK=6;
 const CONTENT_VERSION=2;
 const DAILY_NOTIFICATION_DAY_KEY="darija-daily-notification-day";
 const DAILY_NOTIFICATION_HOUR=8;
-const ICONS=["👋","💬","🏃","🔢","☕","👨‍👩‍👧‍👦","❓","🏠","🩺","🧭","🎨","B1"];
+const ICONS=["👋","💬","🏃","🔢","☕","👨‍👩‍👧‍👦","❓","🏠","🩺","🧭","🎨","💼","🛒","👕","🎮","💻"];
 const IV=[0,1,2,4,7,15,30,60];
 const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;};
 const totalLessons=Math.max(...VOCAB.map(v=>Math.floor(v.ls/CHUNK)))+1;

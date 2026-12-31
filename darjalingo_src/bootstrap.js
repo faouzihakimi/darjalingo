@@ -1,7 +1,7 @@
 (async function() {
   const root = document.getElementById('root');
   async function load(name) {
-    const response = await fetch('./data/' + name + '.json');
+    const response = await fetch('./data/' + name + '.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('Chargement impossible: ' + name + ' (' + response.status + ')');
     return response.json();
   }
