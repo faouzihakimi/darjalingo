@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-30T15:52:49.739Z",
-  "node": "v22.24.0",
+  "date": "2026-12-31T12:30:40.024Z",
+  "node": "v22.14.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
   "total": 77,
   "reussis": 77,
@@ -129,7 +129,7 @@
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
       "ok": true,
-      "detail": "1372 caractères rendus"
+      "detail": "1343 caractères rendus"
     },
     {
       "name": "Grammaire OmniVoice : 14 boutons et transcriptions arabes rendus",

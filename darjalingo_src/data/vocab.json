@@ -2397,7 +2397,7 @@
     "fr": "tu me manques",
     "ar": "توحشتك",
     "la": "twa7echt-ek",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ex": [
       "twa7echtek bezzaf ya lalla.",
       "Tu me manques beaucoup, madame."
@@ -2409,7 +2409,7 @@
     "fr": "ta mère",
     "ar": "يماك",
     "la": "yemmak",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ex": [
       "kidayer yemmak?",
       "Comment va ta mère ?"
@@ -2421,7 +2421,7 @@
     "fr": "ton père",
     "ar": "باباك",
     "la": "babak",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ex": [
       "babak rah yestanna fi d-dar.",
       "Ton père t'attend à la maison."
@@ -2433,7 +2433,7 @@
     "fr": "mon frère",
     "ar": "خويا",
     "la": "5oya",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ex": [
       "5oya rah ye5dem fi dzayer.",
       "Mon frère travaille à Alger."
@@ -2445,7 +2445,7 @@
     "fr": "fille (enfant)",
     "ar": "طفلة",
     "la": "tefla | bnat",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 282
   },
   {
@@ -2453,7 +2453,7 @@
     "fr": "famille",
     "ar": "الفاميلْيا",
     "la": "il-faameelya",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ex": [
       "faameelyti kbira bezzaf.",
       "Ma famille est très grande."
@@ -2465,7 +2465,7 @@
     "fr": "grand-père",
     "ar": "جَدْ",
     "la": "jed",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ex": [
       "jeddi kbir, ma ye5dem-ch.",
       "Mon grand-père est vieux, il ne travaille plus."
@@ -2477,7 +2477,7 @@
     "fr": "homme",
     "ar": "راجَلْ",
     "la": "raajil",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ex": [
       "rajel weldri mezyan.",
       "Cet homme est très gentil."
@@ -2489,7 +2489,7 @@
     "fr": "mère",
     "ar": "اليمات",
     "la": "il-yamaat",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ex": [
       "yemmati teghres tay.",
       "Ma mère prépare le thé."
@@ -2501,7 +2501,7 @@
     "fr": "sœur",
     "ar": "أُخْتْ",
     "la": "u5t",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ex": [
       "u5ti te9ra fi l-medrassa.",
       "Ma sœur étudie à l'école."
@@ -2513,7 +2513,7 @@
     "fr": "femme",
     "ar": "مْرَا",
     "la": "mara",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ex": [
       "shkun had el-mra?",
       "Qui est cette femme ?"
@@ -2525,7 +2525,7 @@
     "fr": "tante (paternelle / maternelle)",
     "ar": "العمَّ / الخالة",
     "la": "il-3ama / il-5aala",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 289
   },
   {
@@ -2533,7 +2533,7 @@
     "fr": "frère",
     "ar": "اَلخو",
     "la": "il-5oo",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 290
   },
   {
@@ -2541,7 +2541,7 @@
     "fr": "enfant",
     "ar": "طفَل",
     "la": "tfel",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 291
   },
   {
@@ -2549,7 +2549,7 @@
     "fr": "enfants",
     "ar": "الدْراري",
     "la": "id-draaree",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 292
   },
   {
@@ -2557,7 +2557,7 @@
     "fr": "cousin (paternel / maternel)",
     "ar": "وليد العَمْ / وليد الخال",
     "la": "wleed il-3am / wleed il-5aal",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 293
   },
   {
@@ -2565,7 +2565,7 @@
     "fr": "fille",
     "ar": "بَنْتْ",
     "la": "bint",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 294
   },
   {
@@ -2573,7 +2573,7 @@
     "fr": "père",
     "ar": "الببات",
     "la": "il-baabaat",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 295
   },
   {
@@ -2581,7 +2581,7 @@
     "fr": "grand-mère",
     "ar": "جَدَّة",
     "la": "jedda",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 296
   },
   {
@@ -2589,7 +2589,7 @@
     "fr": "mari",
     "ar": "الزوجْ",
     "la": "iz-zoj",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 297
   },
   {
@@ -2597,7 +2597,7 @@
     "fr": "fils",
     "ar": "وْليدْ",
     "la": "wleed",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 298
   },
   {
@@ -2605,7 +2605,7 @@
     "fr": "oncle (paternel / maternel)",
     "ar": "عَمْ / خالْ",
     "la": "3am / 5aal",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 299
   },
   {
@@ -2613,7 +2613,7 @@
     "fr": "épouse",
     "ar": "مَرْتْ",
     "la": "mart",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 300
   },
   {
@@ -2621,7 +2621,7 @@
     "fr": "garçon",
     "ar": "طفَل",
     "la": "tfel | wlad",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 301
   },
   {
@@ -2629,7 +2629,7 @@
     "fr": "hommes",
     "ar": "رْجالْ",
     "la": "rjaal",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 302
   },
   {
@@ -2637,7 +2637,7 @@
     "fr": "proches",
     "ar": "لِكولونَّا",
     "la": "leekooloonaa",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 303
   },
   {
@@ -2645,7 +2645,7 @@
     "fr": "femmes",
     "ar": "النْسَا",
     "la": "in-nsaa",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 304
   },
   {
@@ -2653,14 +2653,14 @@
     "fr": "je t'aime",
     "ar": "نحبك",
     "la": "n7ab-ek",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "ls": 305
   },
   {
     "fr": "parents",
     "ar": "الوالدين",
     "la": "l-waleddin",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "i": "b1-059",
     "check": 1,
     "ls": 306
@@ -2669,7 +2669,7 @@
     "fr": "ami",
     "ar": "صاحب",
     "la": "sa7eb",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "i": "b1-060",
     "ls": 307
   },
@@ -2677,7 +2677,7 @@
     "fr": "amie",
     "ar": "صاحبة",
     "la": "sa7ba",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "i": "b1-061",
     "check": 1,
     "ls": 308
@@ -2686,7 +2686,7 @@
     "fr": "voisin",
     "ar": "جار",
     "la": "jar",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "i": "b1-062",
     "check": 1,
     "ls": 309
@@ -2695,7 +2695,7 @@
     "fr": "collègue",
     "ar": "زميل",
     "la": "zmil",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "i": "b1-063",
     "check": 1,
     "ls": 310
@@ -2704,7 +2704,7 @@
     "fr": "personne",
     "ar": "إنسان",
     "la": "insan",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "i": "b1-064",
     "ls": 311
   },
@@ -2712,7 +2712,7 @@
     "fr": "gens",
     "ar": "ناس",
     "la": "nas",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "i": "b1-065",
     "ls": 312
   },
@@ -2720,7 +2720,7 @@
     "fr": "tout le monde",
     "ar": "كولشي",
     "la": "kulshi",
-    "th": "Famille & personnes",
+    "th": "Famille & proches",
     "i": "b1-066",
     "check": 1,
     "ls": 313
