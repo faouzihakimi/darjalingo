@@ -453,6 +453,11 @@ try {
   };
   const streakIcon = () => root.querySelector('[data-streak-icon]');
   const streakDialog = () => root.querySelector('[data-streak-reminder]');
+  const shareStreak = () => root.querySelector('[data-share-streak]');
+  const shareControlsDisabled = () => {
+    const section = shareStreak();
+    return section?.dataset.shareStreak === 'disabled' && section.querySelector('button').disabled && section.querySelector('input').disabled;
+  };
   const normalizedColor = element => element.style.color.replace(/\s/g, '');
   check('Série inactive : flamme neutre et aucun rappel sans historique',
     streakIcon()?.dataset.streakState === 'inactive' && !streakDialog());
@@ -474,6 +479,8 @@ try {
     dialog?.textContent.includes('Ta série de 2 jours est en danger !') &&
     dialog?.textContent.includes('Ta leçon du jour n’a pas encore été validée.') &&
     [...dialog.querySelectorAll('button')].some(button => button.textContent.trim() === 'Faire ma leçon 2'));
+  check('Partage de série : bouton et champ désactivés tant que la leçon du jour est à faire',
+    shareControlsDisabled() && shareStreak().textContent.includes('Termine ta leçon du jour pour activer le partage de série.'));
 
   saveProgress({
     done: { 0: 1 }, unlocked: 1,
@@ -485,6 +492,9 @@ try {
   check('Leçon du jour validée : pop-up retiré et flamme orange',
     !streakDialog() && icon?.dataset.streakState === 'active' &&
     ['rgb(255,150,0)', '#ff9600'].includes(normalizedColor(icon)));
+  check('Partage de série : bouton et champ activés après validation de la leçon du jour',
+    shareStreak()?.dataset.shareStreak === 'enabled' && !shareStreak().querySelector('button').disabled &&
+    !shareStreak().querySelector('input').disabled);
 
   saveProgress({
     done: { 0: 1 }, unlocked: 1,
@@ -494,6 +504,7 @@ try {
   await tick();
   check('Révision seule : elle ne remplace pas la leçon du jour dans le rappel',
     !!streakDialog() && streakIcon()?.dataset.streakState === 'reminder');
+  check('Partage de série : une révision seule ne débloque pas le bouton', shareControlsDisabled());
 
   clickButton('Plus tard'); await tick();
   check('Pop-up refermable : il reste fermé pour la journée, sans masquer l’alerte',
