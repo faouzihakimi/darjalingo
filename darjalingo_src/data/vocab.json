@@ -5891,8 +5891,8 @@
   },
   {
     "fr": "photo",
-    "ar": "تصويره",
-    "la": "tswira",
+    "ar": "فوتو",
+    "la": "foto",
     "th": "Technologie & médias",
     "i": "dar-0369",
     "ls": 686
@@ -5900,7 +5900,7 @@
   {
     "fr": "photo (variante)",
     "ar": "صورة",
-    "la": "sowwara",
+    "la": "foto (variante)",
     "th": "Technologie & médias",
     "i": "dar-0370",
     "ls": 687

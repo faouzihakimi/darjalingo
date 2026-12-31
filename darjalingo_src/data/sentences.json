@@ -874,5 +874,665 @@
     "f": "J'étudie à l'école.",
     "l": 665,
     "ar": "نقرا ف الليكول."
+  },
+  {
+    "d": "el-yum zid chwiya s-sukker.",
+    "f": "Aujourd'hui ajoute un peu de sucre.",
+    "l": 129,
+    "ar": "اليوم زيد شوية السكر."
+  },
+  {
+    "d": "3andi zuj d-tilifounat.",
+    "f": "J'ai deux téléphones.",
+    "l": 132,
+    "ar": "عندي جوج التيليفونات."
+  },
+  {
+    "d": "3andi tlata d-jornanat.",
+    "f": "J'ai trois journaux.",
+    "l": 138,
+    "ar": "عندي تلاتة الجورنالات."
+  },
+  {
+    "d": "il-7ad nchuf film.",
+    "f": "Dimanche je vois un film.",
+    "l": 144,
+    "ar": "الحد نشوف فيلم."
+  },
+  {
+    "d": "it-tineen nro7 l-khedma b-tran.",
+    "f": "Lundi je vais au travail en train.",
+    "l": 150,
+    "ar": "التنين نروح الخدمة بالتران."
+  },
+  {
+    "d": "il-baare7 ra7t l-qahwa.",
+    "f": "Hier je suis allé au café.",
+    "l": 156,
+    "ar": "البارح رحت القهوة."
+  },
+  {
+    "d": "is-sbaa7 nchuf jornan.",
+    "f": "Le matin je lis le journal.",
+    "l": 162,
+    "ar": "الصباح نشوف جورنال."
+  },
+  {
+    "d": "duk nakoul f-restaurant.",
+    "f": "Maintenant je mange au restaurant.",
+    "l": 168,
+    "ar": "دغ ناكل ف restaurant."
+  },
+  {
+    "d": "dima nchuf TV leyl.",
+    "f": "Je regarde la télé le soir.",
+    "l": 174,
+    "ar": "ديما نشوف تيفي الليل."
+  },
+  {
+    "d": "s-smana jaya douk nro7 b-taxi.",
+    "f": "La semaine prochaine j'irai en taxi.",
+    "l": 180,
+    "ar": "السمانة الجاية دغ نروح بالطاكسي."
+  },
+  {
+    "d": "n7abb el-7ot b-zebda.",
+    "f": "J'aime le poisson avec du beurre.",
+    "l": 186,
+    "ar": "نحب الحوت بالزبدة."
+  },
+  {
+    "d": "ishrab atay w el-ma.",
+    "f": "Bois du thé et de l'eau.",
+    "l": 192,
+    "ar": "اشرب اتاي والماء."
+  },
+  {
+    "d": "nakoul 5obz b-sukker.",
+    "f": "Je mange du pain avec du sucre.",
+    "l": 198,
+    "ar": "ناكل خبز بالسكر."
+  },
+  {
+    "d": "rani dji3an, nakoul chorba.",
+    "f": "J'ai faim, je mange de la soupe.",
+    "l": 204,
+    "ar": "راني جوعان، ناكل شربة."
+  },
+  {
+    "d": "3andi farmaaj w faakeeya.",
+    "f": "J'ai du fromage et des fruits.",
+    "l": 210,
+    "ar": "عندي فورماج وفاكية."
+  },
+  {
+    "d": "ish-shurba s5una.",
+    "f": "La soupe est chaude.",
+    "l": 216,
+    "ar": "الشربة سخونة."
+  },
+  {
+    "d": "ma kayen-ch el-ma.",
+    "f": "Il n'y a pas d'eau.",
+    "l": 222,
+    "ar": "ما كاينش الماء."
+  },
+  {
+    "d": "nakoul zrodiyya w batata.",
+    "f": "Je mange des carottes et des pommes de terre.",
+    "l": 228,
+    "ar": "ناكل زRodiyya وبطاطا."
+  },
+  {
+    "d": "jaj b-zit w besla.",
+    "f": "Du poulet avec de l'huile et des oignons.",
+    "l": 234,
+    "ar": "دجاج بالزيت والبصلة."
+  },
+  {
+    "d": "3andi kas atay.",
+    "f": "J'ai un verre de thé.",
+    "l": 240,
+    "ar": "عندي كاس اتاي."
+  },
+  {
+    "d": "n7abb friza w benen.",
+    "f": "J'aime les fraises et les bananes.",
+    "l": 246,
+    "ar": "نحب فريزة وبنان."
+  },
+  {
+    "d": "ish-sharaab 7aar.",
+    "f": "La boisson est épicée.",
+    "l": 252,
+    "ar": "الشراب حار."
+  },
+  {
+    "d": "koul b-fursheeta w mus.",
+    "f": "Mange avec une fourchette et un couteau.",
+    "l": 258,
+    "ar": "كل بالفرشيتة والموس."
+  },
+  {
+    "d": "zid mil7 l-chorba.",
+    "f": "Ajoute du sel à la soupe.",
+    "l": 264,
+    "ar": "زيد الملح للشربة."
+  },
+  {
+    "d": "nakoul ma9arun f-restorant.",
+    "f": "Je mange des pâtes au restaurant.",
+    "l": 270,
+    "ar": "ناكل معكرونة ف restaurant."
+  },
+  {
+    "d": "ghedwa tebba5 w tleb.",
+    "f": "Demain tu cuisines et tu commandes.",
+    "l": 276,
+    "ar": "غدوة تطبخ وتطلب."
+  },
+  {
+    "d": "n7ab-ek yema.",
+    "f": "Je t'aime maman.",
+    "l": 278,
+    "ar": "نحبك يما."
+  },
+  {
+    "d": "3andi u5t w 5oya.",
+    "f": "J'ai une sœur et un frère.",
+    "l": 284,
+    "ar": "عندي أخت وخويا."
+  },
+  {
+    "d": "jeddi kbir.",
+    "f": "Mon grand-père est grand/vieux.",
+    "l": 290,
+    "ar": "جدي كبير."
+  },
+  {
+    "d": "baba f-d-dar.",
+    "f": "Papa à la maison.",
+    "l": 296,
+    "ar": "بابا فالدار."
+  },
+  {
+    "d": "n7ab-ek bizaaf.",
+    "f": "Je t'aime beaucoup.",
+    "l": 302,
+    "ar": "نحبك بزاف."
+  },
+  {
+    "d": "kayen sa7bi hna.",
+    "f": "Mon ami est ici.",
+    "l": 308,
+    "ar": "كاين صاحبي هنا."
+  },
+  {
+    "d": "moummou sghir.",
+    "f": "Le bébé est petit.",
+    "l": 313,
+    "ar": "مومو صغير."
+  },
+  {
+    "d": "ma-nefhem-ch, 3awed 3afak.",
+    "f": "Je ne comprends pas, répète s'il te plaît.",
+    "l": 314,
+    "ar": "ما نفهمش، عاود عافاك."
+  },
+  {
+    "d": "fhemt? — la, ma-fhemt-ch.",
+    "f": "Tu as compris ? — Non, j'ai pas compris.",
+    "l": 320,
+    "ar": "فهمت؟ — لا، ما فهمتش."
+  },
+  {
+    "d": "ween ra7t? — ra7t l-dar.",
+    "f": "Où es-tu allé ? — Je suis allé à la maison.",
+    "l": 326,
+    "ar": "وين رحت؟ — رحت للدار."
+  },
+  {
+    "d": "sh7al 3omrek? — 3andi 3ashrin sna.",
+    "f": "Quel âge as-tu ? — J'ai vingt ans.",
+    "l": 332,
+    "ar": "شحال عمرك؟ — عندي عشرين سنة."
+  },
+  {
+    "d": "shkoon hada? — hada sa7bi.",
+    "f": "Qui est-ce ? — C'est mon ami.",
+    "l": 338,
+    "ar": "شكون هذا؟ — هذا صاحبي."
+  },
+  {
+    "d": "ween kayen sbitar?",
+    "f": "Où est l'hôpital ?",
+    "l": 344,
+    "ar": "وين كاين السبيطار؟"
+  },
+  {
+    "d": "wassmek?",
+    "f": "Comment tu t'appelles ?",
+    "l": 350,
+    "ar": "واش سميتك؟"
+  },
+  {
+    "d": "ana mwayef.",
+    "f": "Je suis d'accord.",
+    "l": 356,
+    "ar": "أنا موافق."
+  },
+  {
+    "d": "nta mwayef wella la?",
+    "f": "Tu es d'accord ou non ?",
+    "l": 362,
+    "ar": "أنت موافق ولأ لا؟"
+  },
+  {
+    "d": "9ul li jwab.",
+    "f": "Dis-moi la réponse.",
+    "l": 368,
+    "ar": "قول لي جواب."
+  },
+  {
+    "d": "ana mouch mwayef.",
+    "f": "Je ne suis pas d'accord.",
+    "l": 374,
+    "ar": "أنا موش موافق."
+  },
+  {
+    "d": "sak f-dari.",
+    "f": "Le sac est dans ma maison.",
+    "l": 378,
+    "ar": "ساك فداري."
+  },
+  {
+    "d": "darna kbira.",
+    "f": "Notre maison est grande.",
+    "l": 384,
+    "ar": "دارنا كبيرة."
+  },
+  {
+    "d": "tabla f-kuzina.",
+    "f": "La table est dans la cuisine.",
+    "l": 390,
+    "ar": "طابلة فالكوزينة."
+  },
+  {
+    "d": "kursi f-bit.",
+    "f": "La chaise est dans la chambre.",
+    "l": 396,
+    "ar": "كورسي فالبيت."
+  },
+  {
+    "d": "mefta7 f-sak.",
+    "f": "La clé est dans le sac.",
+    "l": 402,
+    "ar": "مفتاح فالساك."
+  },
+  {
+    "d": "dush f-d-dar.",
+    "f": "La douche est dans la maison.",
+    "l": 408,
+    "ar": "دش فالدار."
+  },
+  {
+    "d": "il-kersh kbira.",
+    "f": "Le ventre est grand.",
+    "l": 408,
+    "ar": "الكرش كبيرة."
+  },
+  {
+    "d": "rani mrid.",
+    "f": "Je suis malade.",
+    "l": 414,
+    "ar": "راني مريض."
+  },
+  {
+    "d": "il-yed sghira.",
+    "f": "La main est petite.",
+    "l": 420,
+    "ar": "اليد صغيرة."
+  },
+  {
+    "d": "3andek wje3 f-ras?",
+    "f": "As-tu mal à la tête ?",
+    "l": 426,
+    "ar": "عندك وجع فالرأس؟"
+  },
+  {
+    "d": "ana m-emin.",
+    "f": "Je suis en sécurité.",
+    "l": 432,
+    "ar": "أنا في أمان."
+  },
+  {
+    "d": "is-sba3 twil.",
+    "f": "Le doigt est long.",
+    "l": 438,
+    "ar": "الصبع طويل."
+  },
+  {
+    "d": "ir-ra9ba twila.",
+    "f": "Le cou est long.",
+    "l": 444,
+    "ar": "الرقبة طويلة."
+  },
+  {
+    "d": "wje3 f-il-kersh.",
+    "f": "Mal au ventre.",
+    "l": 450,
+    "ar": "وجع فالكرش."
+  },
+  {
+    "d": "lazem nro7 l-sbitar.",
+    "f": "Je dois aller à l'hôpital.",
+    "l": 456,
+    "ar": "لازم نروح السبيطار."
+  },
+  {
+    "d": "rani t3ban, rye7.",
+    "f": "Je suis fatigué, repose-toi.",
+    "l": 462,
+    "ar": "راني تعبان، ريّح."
+  },
+  {
+    "d": "chmisa s5una el-yum.",
+    "f": "Le soleil est chaud aujourd'hui.",
+    "l": 468,
+    "ar": "شمسة سخونة اليوم."
+  },
+  {
+    "d": "tonobil jdida.",
+    "f": "La voiture est neuve.",
+    "l": 474,
+    "ar": "طونوبيل جديدة."
+  },
+  {
+    "d": "le-mdina kbira bizaaf.",
+    "f": "La ville est très grande.",
+    "l": 480,
+    "ar": "المدينة كبيرة بزاف."
+  },
+  {
+    "d": "le-b7ar b3id men hna.",
+    "f": "La mer est loin d'ici.",
+    "l": 486,
+    "ar": "البحر بعيد من هنا."
+  },
+  {
+    "d": "chejra sghera f-jerdina.",
+    "f": "Un petit arbre dans le jardin.",
+    "l": 492,
+    "ar": "شجرة صغيرة فالجردينة."
+  },
+  {
+    "d": "ana men fransa.",
+    "f": "Je viens de France.",
+    "l": 498,
+    "ar": "أنا من فرانسا."
+  },
+  {
+    "d": "il-ghaaba kbira.",
+    "f": "La forêt est grande.",
+    "l": 504,
+    "ar": "الغابة كبيرة."
+  },
+  {
+    "d": "il-jbil 3alya.",
+    "f": "Les montagnes sont hautes.",
+    "l": 510,
+    "ar": "الجبال عالية."
+  },
+  {
+    "d": "il-waad f-waadee.",
+    "f": "La rivière est dans la vallée.",
+    "l": 516,
+    "ar": "الواد فالوادي."
+  },
+  {
+    "d": "ish-shta nazla.",
+    "f": "La pluie tombe.",
+    "l": 522,
+    "ar": "الشتا نازلة."
+  },
+  {
+    "d": "it-tilj abyad.",
+    "f": "La neige est blanche.",
+    "l": 528,
+    "ar": "التلج أبيض."
+  },
+  {
+    "d": "nro7 b-teyyara.",
+    "f": "Je vais en avion.",
+    "l": 534,
+    "ar": "نروح بالطيارة."
+  },
+  {
+    "d": "tran saree3.",
+    "f": "Le train est rapide.",
+    "l": 540,
+    "ar": "تران سريع."
+  },
+  {
+    "d": "nwara f-jerdina.",
+    "f": "Une fleur dans le jardin.",
+    "l": 546,
+    "ar": "نوارة فالجردينة."
+  },
+  {
+    "d": "qet sghir.",
+    "f": "Le chat est petit.",
+    "l": 684,
+    "ar": "قط صغير."
+  },
+  {
+    "d": "kelb kbir.",
+    "f": "Le chien est grand.",
+    "l": 690,
+    "ar": "كلب كبير."
+  },
+  {
+    "d": "gitno f-jbel.",
+    "f": "Le camping à la montagne.",
+    "l": 696,
+    "ar": "قيطنو فالجبل."
+  },
+  {
+    "d": "djaja f-d-dar.",
+    "f": "La poule à la maison.",
+    "l": 702,
+    "ar": "دجاجة فالدار."
+  },
+  {
+    "d": "asad f-ghaaba.",
+    "f": "Le lion dans la forêt.",
+    "l": 708,
+    "ar": "أسد فالغابة."
+  },
+  {
+    "d": "ghim f-sma.",
+    "f": "Des nuages dans le ciel.",
+    "l": 714,
+    "ar": "غمام فالسماء."
+  },
+  {
+    "d": "ana fer7an el-yum.",
+    "f": "Je suis heureux aujourd'hui.",
+    "l": 546,
+    "ar": "أنا فرحان اليوم."
+  },
+  {
+    "d": "el-mekla mli7a.",
+    "f": "La nourriture est bonne.",
+    "l": 552,
+    "ar": "الماكلة مليحة."
+  },
+  {
+    "d": "raajil kbir.",
+    "f": "L'homme est grand.",
+    "l": 558,
+    "ar": "راجل كبير."
+  },
+  {
+    "d": "sghir w s5un.",
+    "f": "Petit et chaud.",
+    "l": 564,
+    "ar": "صغير وسخون."
+  },
+  {
+    "d": "il-b7ar zre9.",
+    "f": "La mer est bleue.",
+    "l": 570,
+    "ar": "البحر أزرق."
+  },
+  {
+    "d": "sahel bizaaf.",
+    "f": "Très facile.",
+    "l": 576,
+    "ar": "ساهل بزاف."
+  },
+  {
+    "d": "kbir w tweel.",
+    "f": "Grand et long.",
+    "l": 582,
+    "ar": "كبير وطويل."
+  },
+  {
+    "d": "dayi9 mouch waase3.",
+    "f": "Étroit, pas large.",
+    "l": 588,
+    "ar": "ضيق موش واسع."
+  },
+  {
+    "d": "jdid mouch 9dim.",
+    "f": "Neuf, pas vieux.",
+    "l": 594,
+    "ar": "جديد موش قديم."
+  },
+  {
+    "d": "bared mouch s5un.",
+    "f": "Froid, pas chaud.",
+    "l": 600,
+    "ar": "بارد موش سخون."
+  },
+  {
+    "d": "ghali mouch ra5ees.",
+    "f": "Cher, pas bon marché.",
+    "l": 606,
+    "ar": "غالي موش رخيص."
+  },
+  {
+    "d": "mureba3 mouch muthalathee.",
+    "f": "Carré, pas triangulaire.",
+    "l": 612,
+    "ar": "مربع موش مثلث."
+  },
+  {
+    "d": "waa3ar mouch sahel.",
+    "f": "Difficile, pas facile.",
+    "l": 618,
+    "ar": "واعر موش ساهل."
+  },
+  {
+    "d": "t9eel mouch kfeef.",
+    "f": "Lourd, pas léger.",
+    "l": 624,
+    "ar": "ثقيل موش خفيف."
+  },
+  {
+    "d": "sghir mouch kbir.",
+    "f": "Petit, pas grand.",
+    "l": 630,
+    "ar": "صغير موش كبير."
+  },
+  {
+    "d": "mu7aal mouch yemken.",
+    "f": "Impossible, pas possible.",
+    "l": 636,
+    "ar": "محال موش ممكن."
+  },
+  {
+    "d": "a7sen men 9dim.",
+    "f": "Meilleur que vieux.",
+    "l": 642,
+    "ar": "أحسن من قديم."
+  },
+  {
+    "d": "na5dem fel-banka.",
+    "f": "Je travaille à la banque.",
+    "l": 642,
+    "ar": "نخدم فالبانكة."
+  },
+  {
+    "d": "ostad f-medresa.",
+    "f": "Le professeur à l'école.",
+    "l": 648,
+    "ar": "أستاذ فالمدرسة."
+  },
+  {
+    "d": "mashru3 jdid.",
+    "f": "Un nouveau projet.",
+    "l": 654,
+    "ar": "مشروع جديد."
+  },
+  {
+    "d": "birou f-likoul.",
+    "f": "Le bureau à l'école.",
+    "l": 660,
+    "ar": "بيرو فالليكول."
+  },
+  {
+    "d": "ma 3andich drahem.",
+    "f": "Je n'ai pas d'argent.",
+    "l": 666,
+    "ar": "ما عنديش دراهم."
+  },
+  {
+    "d": "souq kbira.",
+    "f": "Le marché est grand.",
+    "l": 672,
+    "ar": "سوق كبيرة."
+  },
+  {
+    "d": "roppa jdida.",
+    "f": "Une robe neuve.",
+    "l": 672,
+    "ar": "روفة جديدة."
+  },
+  {
+    "d": "sbabat f-sak.",
+    "f": "Les chaussures dans le sac.",
+    "l": 678,
+    "ar": "صبابط فالساك."
+  },
+  {
+    "d": "9amija w jins.",
+    "f": "Une chemise et un jean.",
+    "l": 696,
+    "ar": "قميجة وجينز."
+  },
+  {
+    "d": "nchuf l-film.",
+    "f": "Je regarde le film.",
+    "l": 678,
+    "ar": "نشوف الفيلم."
+  },
+  {
+    "d": "n9ra ktab.",
+    "f": "Je lis un livre.",
+    "l": 684,
+    "ar": "نقرا كتاب."
+  },
+  {
+    "d": "foto jmila.",
+    "f": "Une belle photo.",
+    "l": 684,
+    "ar": "فوتو جميلة."
+  },
+  {
+    "d": "internet saree3.",
+    "f": "Internet rapide.",
+    "l": 702,
+    "ar": "انترنت سريع."
   }
 ]
