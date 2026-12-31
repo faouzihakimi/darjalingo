@@ -6,27 +6,30 @@ Static web app for learning Algerian Arabic (darija) for French speakers.
 
 ## Features
 
-- **665 vocabulary cards** organized into 12 thematic units and 111 lessons
-- **116 useful phrases** with translations and transliterations
+- **732 vocabulary cards** organized into 16 thematic units and 120 lessons
+- **253 useful phrases** with translations and transliterations
 - **28 letters** of the Arabic alphabet with audio
 - **585 audio files**: 382 `develop` files (vocabulary, alphabet, grammar and conjugation MP3/Opus) plus 203 OmniVoice WAV files (14 grammar examples and 189 unique conjugation forms)
 - **Spaced repetition system** (SRS) for long-term retention
-- **Lesson and chapter validation** with at most two errors; chapter tests require 8 correct answers out of 10
+- **Lesson and chapter validation** with at most two errors; chapter tests require 8 correct answers out of 10, with a confirmation dialog before starting
 - **Conjugation** of 9 essential verbs at 3 tenses, with feminine forms
-- **Preserved `develop` exercises** with multiple-choice questions, immediate feedback, final score and restart
+- **Built-in exercises** (Grammar and Conjugation tabs) with multiple-choice questions, immediate feedback, final score and restart
 - **Progress saved** locally in the browser (key `darija-v3`)
 - **Optional daily reminder**: browser notification at 08:00, or on the first opening afterward, while the app is open and a streak is at risk
+- **Streak sharing** with a "Partager" button after completing the daily lesson
 - **PWA**: installable on mobile with splash screen and icons
 
 ## Tabs
 
 | Tab | Description |
 |-----|-------------|
-| **Lessons** | Structured path of 111 lessons; progression requires at most two errors |
+| **Lessons** | Structured path of 120 lessons across 16 units; progression requires at most two errors. Chapter skip button with confirmation dialog |
 | **Reviews** | Spaced repetition of due cards, with difficulty rating |
 | **Alphabet** | The 28 Arabic letters with audio pronunciation |
-| **Grammar** | 14 OmniVoice examples with Arabic transcriptions and WAV playback; `develop` exercises remain available separately |
-| **Conjugation** | OmniVoice tables for 9 verbs × 3 tenses, Arabic transcriptions and 189 WAV files covering 216 cells; 54 regenerated or new audios await listening; `develop` exercises remain available separately |
+| **Grammar** | 14 OmniVoice examples with Arabic transcriptions and WAV playback; exercises available via the button at the bottom |
+| **Conjugation** | OmniVoice tables for 9 verbs × 3 tenses, Arabic transcriptions and 189 WAV files covering 216 cells; exercises available via the button at the bottom |
+
+The 16 units: Salutations & politesse, Opinions & connecteurs, Verbes & actions, Nombres & temps, Nourriture & boisson, Famille & proches, Questions & communication, Maison & vie quotidienne, Corps & santé, Voyage ville & nature, Couleurs & qualités, Travail études & société, Shopping & argent, Vêtements & mode, Loisirs & divertissement, Technologie & médias.
 
 ## Usage
 
@@ -43,16 +46,6 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory darjalingo_src
 ```
 
 Then open [http://127.0.0.1:8080](http://127.0.0.1:8080).
-
-### Manual audio validation
-
-From the repository root, start a second server for the preserved `develop` MP3 validation page:
-
-```bash
-python3 -m http.server 8081 --bind 127.0.0.1
-```
-
-Then open [http://127.0.0.1:8081/controles/validation-grammar-conjugation.html](http://127.0.0.1:8081/controles/validation-grammar-conjugation.html). The OmniVoice review pages are `/grammar-test.html` and `/conjugation-test.html` on the application server.
 
 ### Deploy on Netlify Drop
 
@@ -82,15 +75,9 @@ darjalingo/
 │   ├── vendor/              # Preact + hooks (served locally)
 │   ├── audio/               # 382 develop files + 203 OmniVoice WAV files
 │   └── assets/              # PWA icons and splash screens
-├── controles/               # Active quality controls and manual validation
+├── controles/               # Quality controls (not deployed)
 │   ├── controle-app.mjs
-│   ├── RAPPORT-APP.json
-│   ├── RAPPORT-SRS.json
-│   ├── RAPPORT-CONJUGAISON-REFS.md
-│   ├── RAPPORT-GRAMMAR-OMNIVOICE.json
-│   ├── RAPPORT-CONJUGATION-OMNIVOICE.json
-│   ├── validation-grammar-conjugation.html
-│   └── validation-grammar-conjugation-data.json
+│   └── RAPPORT-APP.json
 ├── tts_generation/          # Local OmniVoice scripts and Jupyter notebook
 │   ├── generer-grammaire-omnivoice.py
 │   ├── generer-conjugaison-omnivoice.py
@@ -109,7 +96,7 @@ darjalingo/
 - **Frontend**: [Preact](https://preactjs.com/) + preact/hooks (vendored, no CDN)
 - **Data**: Static JSON files
 - **Storage**: `localStorage` (user progress)
-- **Audio**: MP3/Opus `develop` files and OmniVoice WAV files, with fallback to browser speech synthesis. The main Grammar and Conjugation tabs use OmniVoice; `develop` MP3 files remain declared and available through their manual validation page
+- **Audio**: MP3/Opus `develop` files and OmniVoice WAV files, with fallback to browser speech synthesis. The main Grammar and Conjugation tabs use OmniVoice; `develop` MP3 files power the built-in exercises
 - **Deployment**: Static, compatible with Netlify Drop, GitHub Pages, or any static file host
 - **Local generation**: [uv](https://docs.astral.sh/uv/) with `pyproject.toml` and `uv.lock`; scripts and notebook in `tts_generation/`
 
@@ -121,14 +108,7 @@ Run the automated checks with:
 node controles/controle-app.mjs
 ```
 
-The checks cover syntax, JSON data, integrity of both audio families, OmniVoice tab rendering and the preserved `develop` exercises.
-
-Reports and references are kept in `controles/`:
-
-- `RAPPORT-APP.json`: generated application report
-- `RAPPORT-SRS.json`: spaced repetition algorithm validation
-- `RAPPORT-CONJUGAISON-REFS.md`: conjugation reference audit
-- `validation-grammar-conjugation.html`: manual audio validation page
+The checks cover syntax, JSON data, integrity of both audio families, OmniVoice tab rendering, the `develop` exercises, SRS, notifications and streak sharing. The report is written to `controles/RAPPORT-APP.json`.
 
 > **Note**: Checks run under Node with Preact SSR and a simulated DOM. No testing on real browsers or physical devices has been performed. Some linguistic forms remain simplified and regional variants exist.
 
@@ -177,11 +157,11 @@ Both scripts resume idempotently: an existing WAV is reused when its SHA-256 mat
 
 - `darjalingo_src/audio/grammar/` and `darjalingo_src/audio/conjugation/`;
 - `darjalingo_src/data/audio.json` with path, SHA-256, byte size, duration and sample rate;
-- `controles/RAPPORT-GRAMMAR-OMNIVOICE.json` and `controles/RAPPORT-CONJUGATION-OMNIVOICE.json`.
+- report files in `controles/`.
 
-The 189 Conjugation WAV files cover 216 table cells because identical forms share one file. Future forms use `douk` / `دوك`. The 135 non-regenerated Conjugation audios are validated; the 14 regenerated Manger and 40 new « dire »/« venir » audios await listening.
+The 189 Conjugation WAV files cover 216 table cells because identical forms share one file. Future forms use `douk` / `دوك`.
 
-On **2026-12-27**, Manger was corrected to the infinitive `nakoul` / `ناكل` and to present/future forms using kaf (`nakoul`, `takoul`, `yakoul`, etc.). Fourteen WAV files were regenerated and the affected lessons were aligned. Existing IDs and filenames are retained for resumability. The past `klit` / `kal`, `develop` MP3 files and `develop` exercises are unchanged. The 14 new WAV files remain pending listening.
+On **2026-12-27**, Manger was corrected to the infinitive `nakoul` / `ناكل` and to present/future forms using kaf (`nakoul`, `takoul`, `yakoul`, etc.). Fourteen WAV files were regenerated and the affected lessons were aligned. Existing IDs and filenames are retained for resumability. The past `klit` / `kal`, `develop` MP3 files and `develop` exercises are unchanged.
 
 ### Interactive notebook
 
@@ -209,16 +189,15 @@ By explicit user decision on **2026-12-27**, every transcription used with OmniV
 - Current items use `textStatus: "valid"`; new OmniVoice items must use the same status.
 - No additional linguistic validation may be requested, and these items must not be moved back to `compose`, `ambigu` or `pending`.
 - `previousTextStatus` preserves the historical status only. `textValidation`, `textValidatedAt` and `textValidationSource` record the global approval.
-- Both generation scripts apply this policy. `grammar-test.html` and `conjugation-test.html` remain optional listening/comment tools, not mandatory linguistic-validation steps.
-- Audio pronunciation is tracked separately by `validationStatus`. The 14 Grammar and 135 Conjugation audios are user-validated; the other 54 Conjugation WAV files (14 regenerated Manger present/future and 40 new « dire »/« venir ») remain `pending` until listened to, without reopening their validated transcriptions.
+- Both generation scripts apply this policy.
 
 ### Current outputs and resource use
 
 - Grammar: 14 WAV files, 811,816 bytes and 16.9 seconds of audio. Initial generation took 243.733 seconds with a measured 2.443 GiB peak.
 - Conjugation: 189 WAV files, 10,408,956 bytes and 216.68 seconds of audio. The 14 Manger WAV files total 797,416 bytes and 16.6 seconds; the 40 new « dire »/« venir » files total 2,090,720 bytes and 43.52 seconds, with 260.504 seconds of generation. The merged report totals 1,981.095 seconds of generation and measured a 2.701 GiB peak; its cumulative generation time includes earlier attempts and is not an isolated benchmark.
-- A CPU-only machine is sufficient. Allow approximately 3 GiB of memory for the model and batches. The JSON reports contain the authoritative measurements. On Windows, `maxRssGiB` is `null` because the Unix `resource` module is unavailable; generation still works.
+- A CPU-only machine is sufficient. Allow approximately 3 GiB of memory for the model and batches. On Windows, `maxRssGiB` is `null` because the Unix `resource` module is unavailable; generation still works.
 
-To listen locally, run `python3 -m http.server 8080 --bind 127.0.0.1 --directory darjalingo_src` from the repository root, then open `http://127.0.0.1:8080/`. The optional review pages are `/grammar-test.html` and `/conjugation-test.html`.
+To listen locally, run `python3 -m http.server 8080 --bind 127.0.0.1 --directory darjalingo_src` from the repository root, then open `http://127.0.0.1:8080/`.
 
 ## License
 
