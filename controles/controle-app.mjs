@@ -294,7 +294,7 @@ try {
   grammarButtons[0].click(); await tick();
   check('Grammaire OmniVoice : le bouton lit le WAV déclaré',
     played.includes('./' + grammarOmnivoice[grammarTest.items[0].id].file), played.at(-1) || 'aucune lecture');
-  clickButton('Exercices version develop'); await tick();
+  clickButton('Exercices'); await tick();
   let exercise = root.querySelector('[data-topic-exercises="grammar"]');
   check('Exercices develop Grammaire : quiz ouvert avec 3 choix',
     exercise && root.querySelectorAll('[data-exercise-option]').length === 3 && exercise.getAttribute('data-exercise-step') === '1');
@@ -401,7 +401,7 @@ try {
   mangerButtons = [...root.querySelectorAll('[data-conjugation-audio]')];
   check('Manger OmniVoice : passé klit/kal inchangé et toujours validé',
     t.includes('klit') && t.includes('kal') && mangerButtons.every(button => button.dataset.validationStatus === 'valid'));
-  clickButton('Exercices version develop'); await tick();
+  clickButton('Exercices'); await tick();
   exercise = root.querySelector('[data-topic-exercises="conjugation"]');
   check('Exercices develop Conjugaison : quiz ouvert avec 3 choix',
     exercise && root.querySelectorAll('[data-exercise-option]').length === 3 && exercise.getAttribute('data-exercise-step') === '1');

@@ -787,7 +787,7 @@ return React.createElement("button",{key:i,"data-exercise-option":i,type:"button
 function TopicTab({kind,children}){
 const [exercising,setExercising]=useState(false);
 if(exercising)return React.createElement(TopicExercises,{kind,onExit:()=>setExercising(false)});
-return React.createElement(React.Fragment,null,React.createElement("div",{className:"max-w-2xl mx-auto px-4 pt-4"},React.createElement("button",{type:"button",onClick:()=>setExercising(true),"aria-label":kind==="grammar"?"Ouvrir les exercices de grammaire":"Ouvrir les exercices de conjugaison",className:"w-full rounded-2xl bg-[#58CC02] text-white font-extrabold uppercase tracking-wide py-4 shadow-[0_5px_0_#46a302]"},"Exercices version develop")),children);
+return React.createElement(React.Fragment,null,children,React.createElement("div",{className:"max-w-2xl mx-auto px-4 pb-4"},React.createElement("button",{type:"button",onClick:()=>setExercising(true),"aria-label":kind==="grammar"?"Ouvrir les exercices de grammaire":"Ouvrir les exercices de conjugaison",className:"w-full rounded-2xl bg-[#58CC02] text-white font-extrabold uppercase tracking-wide py-4 shadow-[0_5px_0_#46a302]"},"Exercices")));
 }
 function GrammarExample({darija,french}){
 const sample=GRAMMAR_OMNIVOICE_AUDIO[darija];
