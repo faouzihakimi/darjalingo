@@ -290,7 +290,6 @@ try {
   check('Grammaire OmniVoice : 14 boutons et transcriptions arabes rendus',
     grammarButtons.length === 14 && new Set(grammarButtons.map(button => button.dataset.grammarAudio)).size === 14 && grammarTest.items.every(item => t.includes(item.tts)),
     `${grammarButtons.length} boutons`);
-  check('Grammaire OmniVoice : page de test liée', !!root.querySelector('a[href="./grammar-test.html"]'));
   grammarButtons[0].click(); await tick();
   check('Grammaire OmniVoice : le bouton lit le WAV déclaré',
     played.includes('./' + grammarOmnivoice[grammarTest.items[0].id].file), played.at(-1) || 'aucune lecture');

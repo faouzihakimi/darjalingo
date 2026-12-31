@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-31T15:09:36.867Z",
+  "date": "2026-12-31T15:11:05.961Z",
   "node": "v22.14.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
-  "total": 77,
-  "reussis": 77,
+  "total": 76,
+  "reussis": 76,
   "echoues": 0,
   "resultats": [
     {
@@ -135,11 +135,6 @@
       "name": "Grammaire OmniVoice : 14 boutons et transcriptions arabes rendus",
       "ok": true,
       "detail": "14 boutons"
-    },
-    {
-      "name": "Grammaire OmniVoice : page de test liée",
-      "ok": true,
-      "detail": ""
     },
     {
       "name": "Grammaire OmniVoice : le bouton lit le WAV déclaré",
