@@ -75,8 +75,8 @@ const themes = new Set(UNIT_ORDER);
 const badTheme = VOCAB.filter(v => !themes.has(v.th));
 check('Thèmes des fiches présents dans unit-order.json', badTheme.length === 0,
   badTheme.length ? badTheme.slice(0, 5).map(v => v.i + ':' + v.th).join(', ') : `${VOCAB.length} fiches OK`);
-const badLs = VOCAB.filter(v => !Number.isInteger(v.ls) || v.ls < 0 || v.ls > 665);
-check('Index de leçon ls dans [0, 665]', badLs.length === 0,
+const badLs = VOCAB.filter(v => !Number.isInteger(v.ls) || v.ls < 0 || v.ls > 716);
+check('Index de leçon ls dans [0, 716]', badLs.length === 0,
   badLs.length ? badLs.slice(0, 5).map(v => v.i).join(', ') : 'OK');
 const vocabIds = new Set(VOCAB.map(v => v.i));
 // Une lettre est valide si son renvoi v pointe vers une fiche existante,
@@ -96,7 +96,7 @@ check('Fiches : formes « tahder » / « nahdersh » / « ahder » présentes',
 const arwa7Card = VOCAB.find(v => v.i === 'b1-131');
 const arwa7iCard = VOCAB.find(v => v.i === 'b1-131b');
 check('Leçon Verbes & actions : arwa7/أرواح « viens » ajouté sans renuméroter les fiches',
-  VOCAB.length === 666 && arwa7Card?.fr === 'viens (impératif, masculin) (variante 1)' && arwa7Card?.ar === 'أرواح' &&
+  VOCAB.length === 732 && arwa7Card?.fr === 'viens (impératif, masculin) (variante 1)' && arwa7Card?.ar === 'أرواح' &&
   arwa7Card?.la === 'arwa7' && arwa7Card?.th === 'Verbes & actions' && arwa7Card?.ls === 97 &&
   arwa7Card?.ex?.[0] === 'arwa7 wella nro7.' && arwa7Card?.ex?.[1] === 'Viens, sinon je pars.' &&
   VOCAB.find(v => v.i === 'alg-0159')?.ls === 96 && VOCAB.find(v => v.i === 'alg-0152')?.ls === 98 &&

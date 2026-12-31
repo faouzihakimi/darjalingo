@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-31T12:30:40.024Z",
+  "date": "2026-12-31T14:38:41.205Z",
   "node": "v22.14.0",
   "environnement": "Node + jsdom (DOM simulé) — PAS un test sur navigateur ou appareil réel",
   "total": 77,
@@ -29,7 +29,7 @@
     {
       "name": "Identifiants de fiches uniques",
       "ok": true,
-      "detail": "666 fiches"
+      "detail": "732 fiches"
     },
     {
       "name": "Manifeste audio : motif de fichier valide (miroir bootstrap.js)",
@@ -39,10 +39,10 @@
     {
       "name": "Thèmes des fiches présents dans unit-order.json",
       "ok": true,
-      "detail": "666 fiches OK"
+      "detail": "732 fiches OK"
     },
     {
-      "name": "Index de leçon ls dans [0, 665]",
+      "name": "Index de leçon ls dans [0, 716]",
       "ok": true,
       "detail": "OK"
     },
@@ -129,7 +129,7 @@
     {
       "name": "Démarrage startDarija + rendu initial (onglet Leçons)",
       "ok": true,
-      "detail": "1343 caractères rendus"
+      "detail": "1553 caractères rendus"
     },
     {
       "name": "Grammaire OmniVoice : 14 boutons et transcriptions arabes rendus",

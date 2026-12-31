@@ -5608,5 +5608,533 @@
     "i": "b1-130",
     "check": 1,
     "ls": 665
+  },
+  {
+    "i": "dar-0334",
+    "fr": "téléphone",
+    "ar": "تيليفون",
+    "la": "tilifoun",
+    "th": "Nombres & temps",
+    "ls": 185
+  },
+  {
+    "i": "dar-0335",
+    "fr": "journal",
+    "ar": "جرنان",
+    "la": "jornan",
+    "th": "Nombres & temps",
+    "ls": 185
+  },
+  {
+    "i": "dar-0336",
+    "fr": "papa",
+    "ar": "بابا",
+    "la": "baba",
+    "th": "Famille & proches",
+    "ls": 313
+  },
+  {
+    "i": "dar-0337",
+    "fr": "bébé",
+    "ar": "مومو",
+    "la": "moummou",
+    "th": "Famille & proches",
+    "ls": 313
+  },
+  {
+    "i": "dar-0338",
+    "fr": "douche",
+    "ar": "دوش",
+    "la": "dush",
+    "th": "Maison & vie quotidienne",
+    "ls": 410
+  },
+  {
+    "i": "dar-0339",
+    "fr": "docteur",
+    "ar": "دآتور",
+    "la": "doctor",
+    "th": "Corps & santé",
+    "ls": 463
+  },
+  {
+    "i": "dar-0340",
+    "fr": "jardin",
+    "ar": "جردينه",
+    "la": "jerdina",
+    "th": "Voyage, ville & nature",
+    "ls": 547
+  },
+  {
+    "i": "dar-0341",
+    "fr": "fleur",
+    "ar": "نواره",
+    "la": "nwara",
+    "th": "Voyage, ville & nature",
+    "ls": 547
+  },
+  {
+    "i": "dar-0342",
+    "fr": "place",
+    "ar": "پلاصا",
+    "la": "plasa",
+    "th": "Voyage, ville & nature",
+    "ls": 547
+  },
+  {
+    "i": "dar-0343",
+    "fr": "gris",
+    "ar": "رمادي",
+    "la": "ramaadi",
+    "th": "Couleurs & qualités",
+    "ls": 644
+  },
+  {
+    "i": "dar-0344",
+    "fr": "froid",
+    "ar": "بارد",
+    "la": "bared",
+    "th": "Couleurs & qualités",
+    "ls": 644
+  },
+  {
+    "i": "dar-0345",
+    "fr": "facile",
+    "ar": "ساهل",
+    "la": "sahel",
+    "th": "Couleurs & qualités",
+    "ls": 644
+  },
+  {
+    "i": "dar-0346",
+    "fr": "bureau",
+    "ar": "بيرو",
+    "la": "birou",
+    "th": "Travail, études & société",
+    "ls": 665
+  },
+  {
+    "i": "dar-0347",
+    "fr": "école",
+    "ar": "ليكول",
+    "la": "likoul",
+    "th": "Travail, études & société",
+    "ls": 665
+  },
+  {
+    "i": "dar-0348",
+    "fr": "professeur",
+    "ar": "أستاذ",
+    "la": "ostad",
+    "th": "Travail, études & société",
+    "ls": 665
+  },
+  {
+    "fr": "acheter",
+    "ar": "شرى",
+    "la": "chra",
+    "th": "Shopping & argent",
+    "i": "dar-0349",
+    "ls": 666
+  },
+  {
+    "fr": "vendre",
+    "ar": "بيع",
+    "la": "bi3",
+    "th": "Shopping & argent",
+    "i": "dar-0350",
+    "ls": 667
+  },
+  {
+    "fr": "payer",
+    "ar": "خلّص",
+    "la": "xelles",
+    "th": "Shopping & argent",
+    "i": "dar-0351",
+    "ls": 668
+  },
+  {
+    "fr": "cher (coûteux)",
+    "ar": "غالي",
+    "la": "ghaali",
+    "th": "Shopping & argent",
+    "i": "dar-0352",
+    "ls": 669
+  },
+  {
+    "fr": "bon marché",
+    "ar": "رخيس",
+    "la": "rakhis",
+    "th": "Shopping & argent",
+    "i": "dar-0353",
+    "ls": 670
+  },
+  {
+    "fr": "prix",
+    "ar": "سومه",
+    "la": "souma",
+    "th": "Shopping & argent",
+    "i": "dar-0354",
+    "ls": 671
+  },
+  {
+    "fr": "argent",
+    "ar": "فلوس",
+    "la": "flous",
+    "th": "Shopping & argent",
+    "i": "dar-0355",
+    "ls": 672
+  },
+  {
+    "fr": "monnaie",
+    "ar": "دراهم",
+    "la": "drahem",
+    "th": "Shopping & argent",
+    "i": "dar-0356",
+    "ls": 673
+  },
+  {
+    "fr": "marché",
+    "ar": "سوق",
+    "la": "souq",
+    "th": "Shopping & argent",
+    "i": "dar-0357",
+    "ls": 674
+  },
+  {
+    "fr": "robe",
+    "ar": "روپّه",
+    "la": "roppa",
+    "th": "Vêtements & mode",
+    "i": "dar-0358",
+    "ls": 675
+  },
+  {
+    "fr": "chaussures",
+    "ar": "صبابط",
+    "la": "sbabat",
+    "th": "Vêtements & mode",
+    "i": "dar-0359",
+    "ls": 676
+  },
+  {
+    "fr": "chaussure",
+    "ar": "صبّاط",
+    "la": "sebbat",
+    "th": "Vêtements & mode",
+    "i": "dar-0360",
+    "ls": 677
+  },
+  {
+    "fr": "porter (un vêtement)",
+    "ar": "رفد",
+    "la": "rfed",
+    "th": "Vêtements & mode",
+    "i": "dar-0361",
+    "ls": 678
+  },
+  {
+    "fr": "tenue",
+    "ar": "كسوة",
+    "la": "ksiwa",
+    "th": "Vêtements & mode",
+    "i": "dar-0362",
+    "ls": 679
+  },
+  {
+    "fr": "musique",
+    "ar": "موسيقى",
+    "la": "mousiqa",
+    "th": "Loisirs & divertissement",
+    "i": "dar-0363",
+    "ls": 680
+  },
+  {
+    "fr": "film",
+    "ar": "فيلم",
+    "la": "film",
+    "th": "Loisirs & divertissement",
+    "i": "dar-0364",
+    "ls": 681
+  },
+  {
+    "fr": "livre",
+    "ar": "كتاب",
+    "la": "ktab",
+    "th": "Loisirs & divertissement",
+    "i": "dar-0365",
+    "ls": 682
+  },
+  {
+    "fr": "lire",
+    "ar": "قرا",
+    "la": "qra",
+    "th": "Loisirs & divertissement",
+    "i": "dar-0366",
+    "ls": 683
+  },
+  {
+    "fr": "jouer",
+    "ar": "لعب",
+    "la": "l3eb",
+    "th": "Loisirs & divertissement",
+    "i": "dar-0367",
+    "ls": 684
+  },
+  {
+    "fr": "danser",
+    "ar": "رقص",
+    "la": "rgus",
+    "th": "Loisirs & divertissement",
+    "i": "dar-0368",
+    "ls": 685
+  },
+  {
+    "fr": "photo",
+    "ar": "تصويره",
+    "la": "tswira",
+    "th": "Technologie & médias",
+    "i": "dar-0369",
+    "ls": 686
+  },
+  {
+    "fr": "photo (variante)",
+    "ar": "صورة",
+    "la": "sowwara",
+    "th": "Technologie & médias",
+    "i": "dar-0370",
+    "ls": 687
+  },
+  {
+    "fr": "radio",
+    "ar": "راديو",
+    "la": "radio",
+    "th": "Technologie & médias",
+    "i": "dar-0371",
+    "ls": 688
+  },
+  {
+    "fr": "chat",
+    "ar": "قط",
+    "la": "qet",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0372",
+    "ls": 689
+  },
+  {
+    "fr": "chien",
+    "ar": "كلب",
+    "la": "kelb",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0373",
+    "ls": 690
+  },
+  {
+    "fr": "cheval",
+    "ar": "عود",
+    "la": "3ewd",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0374",
+    "ls": 691
+  },
+  {
+    "fr": "oiseau",
+    "ar": "زاوش",
+    "la": "zawech",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0375",
+    "ls": 692
+  },
+  {
+    "fr": "papillon",
+    "ar": "فرططو",
+    "la": "ferTeto",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0376",
+    "ls": 693
+  },
+  {
+    "fr": "ciel",
+    "ar": "سما",
+    "la": "sma",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0377",
+    "ls": 694
+  },
+  {
+    "fr": "camping",
+    "ar": "قيطنو",
+    "la": "gitno",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0378",
+    "ls": 695
+  },
+  {
+    "fr": "tente",
+    "ar": "قيطون",
+    "la": "gitone",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0379",
+    "ls": 696
+  },
+  {
+    "fr": "chemise",
+    "ar": "قميجة",
+    "la": "9amija",
+    "th": "Vêtements & mode",
+    "i": "dar-0380",
+    "ls": 697
+  },
+  {
+    "fr": "t-shirt",
+    "ar": "تيشيرت",
+    "la": "tichirt",
+    "th": "Vêtements & mode",
+    "i": "dar-0381",
+    "ls": 698
+  },
+  {
+    "fr": "jean",
+    "ar": "جينز",
+    "la": "jins",
+    "th": "Vêtements & mode",
+    "i": "dar-0382",
+    "ls": 699
+  },
+  {
+    "fr": "jupe",
+    "ar": "تنورة",
+    "la": "tanoura",
+    "th": "Vêtements & mode",
+    "i": "dar-0383",
+    "ls": 700
+  },
+  {
+    "fr": "veste",
+    "ar": "ڢيستة",
+    "la": "vista",
+    "th": "Vêtements & mode",
+    "i": "dar-0384",
+    "ls": 701
+  },
+  {
+    "fr": "internet",
+    "ar": "الإنترنت",
+    "la": "internet",
+    "th": "Technologie & médias",
+    "i": "dar-0385",
+    "ls": 702
+  },
+  {
+    "fr": "batterie",
+    "ar": "بطارية",
+    "la": "btarya",
+    "th": "Technologie & médias",
+    "i": "dar-0386",
+    "ls": 703
+  },
+  {
+    "fr": "poule",
+    "ar": "دجاجة",
+    "la": "djaja",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0387",
+    "ls": 704
+  },
+  {
+    "fr": "âne",
+    "ar": "حمار",
+    "la": "7mar",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0388",
+    "ls": 705
+  },
+  {
+    "fr": "mouton",
+    "ar": "كبش",
+    "la": "kbech",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0389",
+    "ls": 706
+  },
+  {
+    "fr": "moustique",
+    "ar": "نموس",
+    "la": "namus",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0390",
+    "ls": 707
+  },
+  {
+    "fr": "lion",
+    "ar": "أسد",
+    "la": "asad",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0391",
+    "ls": 708
+  },
+  {
+    "fr": "vache",
+    "ar": "بقرة",
+    "la": "bagra",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0392",
+    "ls": 709
+  },
+  {
+    "fr": "éléphant",
+    "ar": "فيل",
+    "la": "fil",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0393",
+    "ls": 710
+  },
+  {
+    "fr": "chameau / dromadaire",
+    "ar": "جمل",
+    "la": "jmel",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0394",
+    "ls": 711
+  },
+  {
+    "fr": "printemps",
+    "ar": "ربيع",
+    "la": "rbi3",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0395",
+    "ls": 712
+  },
+  {
+    "fr": "été",
+    "ar": "صيف",
+    "la": "saif",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0396",
+    "ls": 713
+  },
+  {
+    "fr": "automne",
+    "ar": "خريف",
+    "la": "5arif",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0397",
+    "ls": 714
+  },
+  {
+    "fr": "hiver",
+    "ar": "شتا",
+    "la": "chta",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0398",
+    "ls": 715
+  },
+  {
+    "fr": "nuage",
+    "ar": "غمام",
+    "la": "ghim",
+    "th": "Voyage, ville & nature",
+    "i": "dar-0399",
+    "ls": 716
   }
 ]
