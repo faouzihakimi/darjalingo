@@ -201,4 +201,4 @@ To listen locally, run `python3 -m http.server 8080 --bind 127.0.0.1 --directory
 
 ## License
 
-See the [LICENSE](LICENSE) file.
+This project is licensed under the [Apache License 2.0](LICENSE).
